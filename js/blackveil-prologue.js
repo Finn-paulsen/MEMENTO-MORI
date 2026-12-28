@@ -34,14 +34,23 @@ const BV_KAPS=[
   [24,'NIGHT-24','UNKNOWN','STATUS: VERSCHLUSS']
 ];
 
-// Die Kapseln werden auf drei getrennte Stationen verteilt: zentrale Silent Ward,
-// Westnische und Ostnische. Das Terminal bleibt in einer eigenen Bucht.
+/* Kryoanlage 07, Maße relativ zu KX/KZ. Alles muss westlich des Stollenbunkers bleiben (x < 20), dort liegen Treppe und Förderkorb.
+   Silent Ward  x -83..-16  Kapsel 1 am Westende, 2 bis 8 im Norden, 9 bis 16 im Süden, Terminal im Norden bei x=-20
+   Vorraum      x -13..19   Türen zu Ostnische, Generatorraum und Sicherheitsraum, TITAN-Gate im Osten
+   Ostnische    x -26..-3   z 17..51   Kapseln 17 bis 24
+   Generator    x 0..17     z 17..36   Notstromhebel
+   Sicherheit   x 0..17     z -34..-17 */
+const BV_TX=-20,BV_RAUM={nische:[-26,17,-3,51],generator:[0,17,17,36],sicher:[0,-34,17,-17]},
+  // Durchgänge: x0, z0, x1, z1
+  BV_TUER=[[-12,15,-7,16],[6,15,11,16],[6,-16,11,-15]];
 function bvPositions(n){
-  if(n===1)return [KWEST+8,KZ,'e'];
-  if(n<=8)return [KWEST+18+(n-2)*7,KZ-10,'s'];
-  if(n<=16)return [KWEST+18+(n-9)*7,KZ+10,'n'];
-  return [KX-12+(n-17)*6,KZ,'w'];
+  if(n===1)return [KWEST+3,KZ,'e'];
+  if(n<=8)return [KX-76+(n-2)*8,KZ-11,'s'];
+  if(n<=16)return [KX-76+(n-9)*8,KZ+11,'n'];
+  return n<=20?[KX-23,KZ+24+(n-17)*8,'e']:[KX-6,KZ+24+(n-21)*8,'w'];
 }
+// Im Vorraum bleiben die Wände für Türen frei
+const bvFrei=i=>i>-16;
 
 const BV_KLEID={WACHPERSONAL:[.13,.15,.17],SECURITY:[.13,.15,.17],MEDIZIN:[.74,.77,.76],WARTUNG:[.50,.33,.10],MINING:[.42,.30,.16],MILITARY:[.20,.23,.15]};
 KAPS.splice(0,KAPS.length);
@@ -56,7 +65,7 @@ for(const[k,name,group,status]of BV_KAPS){
 }
 BV.k12=KAPS.find(k=>k.n===12);
 const bvSuche=()=>!BV.state.terminal||!BV.state.capsule12;
-const bvZiel=()=>BV.state.terminal?{x:BV.k12.x+4,y:KY+5,z:BV.k12.z+3}:{x:KX-76+BV_TERM*8,y:KY+5,z:KZ+9};
+const bvZiel=()=>BV.state.terminal?{x:BV.k12.x+4,y:KY+5,z:BV.k12.z+PN[BV.k12.s][2]*3}:{x:KX+BV_TX,y:KY+5,z:KZ-9};
 
 function bvTerminalOverlay(){
   let root=document.getElementById('bv-terminal');
@@ -138,54 +147,52 @@ document.addEventListener('keydown',e=>{
   if(!e.repeat&&['Escape','KeyQ','KeyE'].includes(e.code)){e.preventDefault();bvTerminalClose()}
 });
 
-function bvBauKryo(){
-  const Y=KY;
-  box(KWEST-5,Y-3,KZ-22,KX+90,Y+17,KZ+22,CONC);
-  box(KWEST,Y,KZ-19,KX+90,Y+14,KZ+19,0);
-  // Drei räumlich erkennbare Kryozonen statt einer einzigen Kapselreihe.
-  for(const x of[KX+18,KX+43,KX+62]){
-    box(x,Y,KZ-19,x+2,Y+14,KZ+19,CONC);
-    box(x,Y,KZ-4,x+2,Y+14,KZ+4,0);
-  }
-  // Nischen öffnen sich in den zentralen Silent Ward.
-  for(const z of[KZ-13,KZ+13]){
-    box(KWEST+8,Y,KZ+(z>KZ?8:-8),KWEST+72,Y+12,KZ+(z>KZ?16:-16),CONC);
-    box(KWEST+10,Y,KZ+(z>KZ?9:-9),KWEST+70,Y+11,KZ+(z>KZ?15:-15),0);
-  }
-  for(const k of KAPS){
-    box(k.x-3,Y-1,k.z-3,k.x+3,Y-1,k.z+3,DUNKEL);
-    if(k.n===1)continue;
-    const N=PN[k.s],z=k.z+N[2]*3;
-    pult('knopf','kap'+k.n,'Kapsel '+k.n+': '+k.name,k.x+4,Y+4.4,z,k.s,{kurz:'Kapsel '+k.n,c:[.3,.8,1],f:()=>kapDruck(k)});
-    tafel(k.x+.5,Y+10.3,k.z+.5+N[2]*3,k.s,3.6,.5,String(k.n).padStart(2,'0')+' · '+k.name,{at:-1,bg:'#0c1418',fg:'#9fe4ff',weit:60,e:.8});
-  }
-  // Zentrale Terminalbucht.
-  const tx=KWEST+78;
-  box(tx-5,Y,KZ-5,tx+5,Y+10,KZ+5,DUNKEL);
-  pult('knopf','bv_terminal','ASCENSION-Terminal',tx,Y+5.2,KZ+5.98,'n',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
-  tafel(tx,Y+8,KZ+5.97,'n',8,3,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
-  // Wartungs-/Generatorraum, Sicherheitsraum und mehrteilige Druckschleuse.
-  const gx=KX+30;
-  pult('hebel','notstrom','CRYO-07 Notstrom',gx,Y+5,KZ-8,'s',{kurz:'Notstrom',c:[1,.75,.1],f:notstrom});
-  tafel(gx,Y+8,KZ-8.03,'s',8,2,'NOTSTROM\nHYDRAULIK / DRUCK / GATE',{at:-1,bg:'#182226',fg:'#ffda7a',weit:70});
-  const sx=KX+52;
-  tafel(sx,Y+8,KZ+0.03,'n',9,2.3,'SICHERHEITSRAUM\nZUGRIFF / ÜBERWACHUNG',{at:-1,bg:'#1b1820',fg:'#f1e4d3',weit:70});
-  for(let i=0;i<6;i++){
-    const z=KZ-12+i*4;
-    box(KX+70,Y,z,KX+72,Y+13,z+2.5,i%2?STEEL:DUNKEL);
-  }
-  pult('knopf','bv_gate','TITAN-Druckschleuse',KX+65,Y+5.2,KZ+8,'n',{kurz:'Gate',c:[.9,.35,.12],f:()=>{if(!HABE.kryo)return say('Die Druckschleuse wartet auf Notstrom.',3);kaltTorStart()}});
-  bvBauKalt();
-  return;
+// Läuft in bauKryo nach der Halle und vor deren Sicherung. q ist die Panzerung der Halle
+function bvAfterBauKryo(q){
+  const Y=KY,R0=[];
+  // Trennwand mit breitem Durchgang zwischen Silent Ward und Vorraum
+  box(KX-15,Y,KZ-14,KX-14,Y+9,KZ+14,CONC);box(KX-15,Y,KZ-5,KX-14,Y+8,KZ+5,0);
+  tafel(KX-15.02,Y+8.9,KZ+.5,'w',8,.9,'DRUCKBEREICH  /  TITAN-GATE',{at:-1,bg:'#112532',fg:'#ffe197',e:1,weit:90});
+  tafel(KX-12.98,Y+8.9,KZ+.5,'e',8,.9,'THE SILENT WARD',{at:-1,bg:'#0c1c25',fg:'#88ffff',e:1,weit:70});
+  // Erst alle Schalen, dann alle Innenräume, weil sich Nachbarn eine Wand teilen
+  for(const id in BV_RAUM){const[a,b,c,d]=BV_RAUM[id],A=[KX+a-2,Y-2,KZ+(b>0?b:b-2),KX+c+2,Y+12,KZ+(b>0?d+2:d)],p=pzNeu(...A);p.kryo=true;box(...A,CONC);R0.push([p,A,[KX+a,Y,KZ+b,KX+c,Y+10,KZ+d]])}
+  for(const[,,I]of R0){box(...I,0);box(I[0],Y-1,I[2],I[3],Y-1,I[5],DUNKEL)}
+  for(const[a,b,c,d]of BV_TUER)box(KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
+  // Lampen gehen mit dem Notstrom an
+  for(const[x,z]of[[-15,24],[-15,34],[-15,44],[8,22],[8,31],[8,-22],[8,-30]]){const l=[KX+x-2,Y+10,KZ+z,KX+x+2,Y+10,KZ+z];KRYO.lampen.push(l);box(...l,DGLASS)}
+  const tuer=(x,z,n,t,o)=>tafel(KX+x,Y+9.1,KZ+z,n,6.4,.9,t,{at:-1,bg:'#182226',fg:'#ffda7a',e:.9,weit:70,...o});
+  tuer(-9,14.97,'n','OSTNISCHE 17–24');tuer(9,14.97,'n','GENERATORRAUM');tuer(9,-13.97,'s','SICHERHEITSRAUM');
+  // Terminalbucht in der Nordreihe
+  const x=KX+BV_TX;
+  box(x-3,Y,KZ-14,x+3,Y+9,KZ-12,DUNKEL);box(x-3,Y,KZ-11,x+3,Y+2,KZ-9,STEEL);
+  pult('knopf','bv_terminal','ASCENSION-Terminal',x+.5,Y+4.2,KZ-10.98,'s',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
+  tafel(x+.5,Y+7,KZ-10.97,'s',6.8,3.7,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
+  // Generatorraum: Block mit Hebel an der Südwand
+  box(KX+2,Y,KZ+24,KX+4,Y+5,KZ+34,STEEL);box(KX+13,Y,KZ+24,KX+15,Y+5,KZ+34,STEEL);box(KX+6,Y,KZ+35,KX+11,Y+8,KZ+36,DUNKEL);
+  pult('hebel','notstrom','CRYO-07 Notstrom',KX+8.5,Y+4.6,KZ+34.98,'n',{kurz:'Notstrom',c:[1,.75,.1],sperr:()=>HABE.kryo?'Der Notstrom läuft.':'',f:notstrom});
+  tafel(KX+8.5,Y+7.3,KZ+34.97,'n',5.6,1.8,'NOTSTROM\nHYDRAULIK / DRUCK / GATE',{at:-1,bg:'#182226',fg:'#ffda7a',weit:70,e:.7});
+  // Sicherheitsraum: Pult und Bildschirmwand
+  box(KX+3,Y,KZ-31,KX+14,Y+2,KZ-29,STEEL);
+  tafel(KX+9,Y+9,KZ-33.97,'s',11,1.2,'SICHERHEITSRAUM   ZUGRIFF / ÜBERWACHUNG',{at:-1,bg:'#1b1820',fg:'#f1e4d3',weit:70,e:.6});
+  for(const[i,t,nur]of[['SILENT WARD\n07-A: AKTIV',0],['TITAN-GATE\nVERRIEGELT',1,()=>!bvTorAuf()],['KAM 03\nKEIN SIGNAL',2],['TITAN-GATE\nOFFEN',1,bvTorAuf]].map(a=>[a[1],a[0],a[2]]))tafel(KX+4.2+i*4.8,Y+6,KZ-33.97,'s',4.3,2.8,t,{at:-1,bg:i===2?'#1a0c0c':'#06202a',fg:i===2?'#ff8a70':'#88ffff',weit:60,e:1,...(nur?{nur}:{})});
+  // Durchgänge aus der Panzerung nehmen, Räume für spätere Reparatur sichern
+  for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0);p.v=new Uint8Array(p.m.length);for(let y=p.y0,i=0;y<=p.y1;y++)for(let z=p.z0;z<=p.z1;z++)for(let X=p.x0;X<=p.x1;X++,i++)p.v[i]=V[idx(X,y,z)]}
+  for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
 }
 
-function bvBauKalt(){
-  const css=document.createElement('style');
-  css.textContent='body.imEis :is(#weap,#mun,#hp,#cross,#goal,#mark,#geld,#fok){display:none!important}@keyframes kaltAtem{0%,100%{opacity:.94}45%{opacity:.72}}';
-  document.head.append(css);
-}
+// Strom allein öffnet das Tor nicht. Erst der Hebel im Generatorraum, dann die Druckschleuse
+const bvTorAuf=()=>!!(HABE.bv_tor||HABE.wach);
+function bvTor(){if(!HABE.kryo||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal()}
 
-function bvAfterBauKryo(){bvBauKryo()}
+// Generator in der Raummitte, dreht sich mit Strom
+function bvBild(){
+  if(kryoFern(cx0,cz0)>50||cy0>KY+16)return;
+  const an=HABE.kryo,w=an?performance.now()*.004:.3,x=KX+9,z=KZ+28.5,m=[.21,.29,.34],d=[.05,.07,.08],c=[.51,.21,.08];
+  cube(x,KY+.4,z,6.4,.8,9,QT,d);
+  for(let i=-1;i<=1;i++)kugel(x,KY+3.4,z+i*2.6,5.2,5.2,2.9,QT,i?m:c);
+  for(let i=0;i<6;i++){const a=w+i*Math.PI/3;cube(x+Math.cos(a)*1.4,KY+3.4+Math.sin(a)*1.4,z-4.4,2.6,.5,.3,qz(a),an?[.9,.65,.2]:m,an?.5:0)}
+  cube(x,KY+6.4,z,1.2,.3,5,QT,an?[.4,1,.5]:[1,.2,.1],an?1.6:.9);
+}
 
 // Medizinische Sperre: Die Kapseln lassen sich im Prolog befragen, aber nicht öffnen
 function bvKapDruck(k){
