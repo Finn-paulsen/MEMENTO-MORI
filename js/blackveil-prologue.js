@@ -76,7 +76,7 @@ const BV_AKTE={
   3:['Letzter Eintrag: „07-A träumt. Das dürfte er nicht.“'],
   4:['Letzte Wartung am Notstromaggregat N-07, 2081. Hauptsicherung ausgebaut, Ersatz im Spind im Sicherheitsraum.','Vermerk: „Code am Generatorraum bleibt <mark>2079</mark>. Das Jahr, in dem 07-A kam. Merkt sich jeder.“'],
   5:['Keine Herkunft hinterlegt.'],6:['Bergmann. Stollen drei wurde nach seinem Trupp benannt.'],
-  7:['Kapsel leer. Kein Öffnungsprotokoll. Laut System fehlt niemand.'],8:['Zugriff auf Forschungsnotizen gesperrt.'],
+  7:['Kapsel leer. Kein Öffnungsprotokoll. Laut System fehlt niemand.','Zuständig für die Wacheinheiten. Dienstausweis nicht zurückgegeben.'],8:['Zugriff auf Forschungsnotizen gesperrt.'],
   9:['Anomalie: Das Protokoll sagt Tod 2081. Der lokale Medienindex enthält eine Aufnahme aus 2142.'],
   10:['Sensoren antworten nicht. Gewicht in der Kapsel: vorhanden.'],11:['Letzte Abfrage der Akte: heute.'],
   12:['Risiko unbestimmt. Energie unzureichend. Medizinische Freigabe verweigert.'],
@@ -86,7 +86,7 @@ const BV_AKTE={
 // Farbklasse je Kapsel: ok, warn, weg, rot, zu
 const bvArt=n=>n===7?'weg':n===12?'rot':n===21||n===24?'zu':[4,9,10,15,19].includes(n)?'warn':n===1?'ich':'ok';
 const BV_FARBE={ok:'#6fe3e6',warn:'#ffbf57',weg:'#5b7377',rot:'#ff5b4a',zu:'#a77bd8',ich:'#e9fbfb'};
-const bvLage=()=>bvTorAuf()?['TITAN-GATE OFFEN','ok']:HABE.kryo?['NOTSTROM AKTIV','ok']:['RESTENERGIE 4 %','rot'];
+const bvLage=()=>bvTorAuf()?['TITAN-GATE OFFEN','ok']:BW.alarm?['SICHERHEITSALARM','rot']:HABE.bv_frei?['PROTOKOLL 07 AUSGESETZT','ok']:HABE.kryo?['PROTOKOLL 07 AKTIV','warn']:['RESTENERGIE 4 %','rot'];
 
 function bvTerminalOverlay(){
   let root=document.getElementById('bv-terminal');
@@ -115,6 +115,7 @@ function bvTerminalOverlay(){
 #bv-terminal .kap:hover rect{fill:#1b4650}#bv-terminal .kap.an rect{fill:var(--f);stroke-width:1}#bv-terminal .kap.an text{fill:#041013}
 #bv-terminal .kap.weg rect{stroke-dasharray:1 .8}#bv-terminal .kap.rot:not(.an) rect{animation:bvpuls 1.3s infinite}@keyframes bvpuls{50%{fill:#5a1512}}
 #bv-terminal .leg{display:flex;flex-wrap:wrap;gap:4px 20px;color:#86abad;font-size:14px}#bv-terminal .leg i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;background:var(--f)}
+#bv-terminal .wacht{align-items:center;gap:18px;margin-bottom:12px;padding:10px 14px;border:1px solid #6b2a22;background:#200d0b;color:#ffd9d4}#bv-terminal .wacht button{margin-left:auto;flex:none}
 #bv-terminal .akte{min-height:0;overflow:hidden auto;scrollbar-color:#2f5a61 #0000;border-left:1px solid #24484e;padding-left:28px;display:flex;flex-direction:column;gap:12px}
 #bv-terminal .nr{font-size:66px;line-height:.9;font-weight:600;color:var(--f)}#bv-terminal .name{font-size:25px;line-height:1.2;color:#f0fdfd}
 #bv-terminal dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}#bv-terminal dt{color:#6f979a}#bv-terminal dd{margin:0}
@@ -125,7 +126,7 @@ function bvTerminalOverlay(){
 #bv-terminal button:hover{filter:brightness(1.35)}#bv-terminal button:focus-visible{outline:2px solid #fff}
 #bv-terminal footer{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24484e;padding-top:12px;color:#86abad}
 </style><div class="glas"><header><h2>ASCENSION</h2><span>CRYO-07, Saal A. 17. März 2194</span><span class="lage"></span></header>
-<div class="plan"><svg class="karte" viewBox="-87 -37 118 92">${karte}</svg><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
+<div class="plan"><svg class="karte" viewBox="-87 -37 118 92">${karte}</svg><div class="wacht"></div><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
 <div class="akte"></div><footer><span>Kapsel anklicken oder mit den Pfeiltasten blättern</span><button id="bv-zu" class="still">Terminal verlassen (E)</button></footer></div>`;
   document.body.append(root);
   root.querySelector('#bv-zu').onclick=()=>bvTerminalClose();
@@ -165,7 +166,7 @@ function bvTerminalOpen(n=1){
   const root=bvTerminalOverlay(),l=bvLage(),e=root.querySelector('.lage');
   BV.open=true;BV.state.terminal=true;bvSave();
   e.textContent=l[0];e.className='lage '+l[1];root.classList.toggle('offen',bvTorAuf());
-  root.style.display='grid';bvTerminalSelect(n);requestAnimationFrame(bvPuls);
+  bwKonsole(root);root.style.display='grid';bvTerminalSelect(n);requestAnimationFrame(bvPuls);
   // Erst anhalten, dann die Maus freigeben. Sonst klappt das Pausenmenü auf
   running=false;mouse=false;for(const k in keys)keys[k]=false;
   if(document.pointerLockElement)document.exitPointerLock();
@@ -221,38 +222,59 @@ function bvAfterBauKryo(q){
   const pa=(typ,id,l,i,o)=>pult(typ,id,l,KX+1.58,Y+4.6,BV_SCHRANK[2]-i*3.25,'e',o);
   pa('knopf','bv_sicherung','Hauptsicherung',-1,{kurz:'Einsetzen',c:[.75,.8,.85],sperr:()=>HABE.kryo||HABE.bv_drin?'Die Sicherung sitzt.':HABE.bv_sich?'':'Der Halter ist leer. Ersatz müsste im Sicherheitsraum liegen.',f:()=>{HABE.bv_drin=true;merke();ton('schlag_metall',undefined,0,0,{v:.6,r:1.5});say('Die Sicherung rastet ein.',3)}});
   pa('hebel','bv_sprit','Kraftstoffhahn',0,{kurz:'Kraftstoff',c:[.95,.65,.1],sperr:()=>HABE.kryo?'Der Motor läuft. Lass ihn trinken.':'',f:v=>{HABE.bv_sprit=!!v;merke();if(v){ton('zischen',KX+5,KY+3,KZ+49,{v:.7,ref:25});say('In der Leitung gluckert es.',3)}}});
-  pa('hebel','notstrom','Aggregat starten',1,{kurz:'Start',c:[.3,.9,.4],sperr:()=>HABE.kryo?'Der Notstrom läuft.':!HABE.bv_drin?'Nichts. Links fehlt die Hauptsicherung.':!HABE.bv_sprit?'Der Anlasser dreht, aber es kommt kein Kraftstoff.':'',f:notstrom});
+  pa('hebel','notstrom','Aggregat starten',1,{kurz:'Start',c:[.3,.9,.4],sperr:()=>HABE.kryo?'Der Notstrom läuft.':!HABE.bv_drin?'Nichts. Links fehlt die Hauptsicherung.':!HABE.bv_kuehl?'Eine rote Lampe: KEIN KÜHLWASSER. Das Handrad sitzt weiter hinten an derselben Wand.':!HABE.bv_sprit?'Der Anlasser dreht, aber es kommt kein Kraftstoff.':'',f:notstrom});
   for(const[i,n]of['1  SICHERUNG','2  KRAFTSTOFF','3  START'].entries())tafel(KX+1.66,Y+7.25,BV_SCHRANK[2]-(i-1)*3.25,'e',2.5,.75,n,{at:-1,bg:'#d7a11c',fg:'#14181a',weit:60,e:.35});
   tafel(KX+17.97,Y+7.6,KZ+31,'w',7,2,'NOTSTROMAGGREGAT N-07\nLETZTE WARTUNG 2081',{at:-1,bg:'#182226',fg:'#ffda7a',weit:60,e:.6});
   // Sicherheitsraum: Pult und Bildschirmwand
-  box(KX+3,Y,KZ-31,KX+14,Y+2,KZ-29,STEEL);box(KX,Y,KZ-27,KX,Y+7,KZ-25,DUNKEL);
+  box(KX+4,Y,KZ-32,KX+13,Y+1,KZ-31,DUNKEL);box(KX,Y,KZ-27,KX,Y+7,KZ-25,DUNKEL);
   pult('knopf','bv_spind','Spind der Wartung',KX+1.5,Y+4.8,KZ-25.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.bv_sich?'Leer. Nur noch ein Paar Handschuhe in Größe Kind.':'',f:bvSpind});
-  tafel(KX+9,Y+9,KZ-33.97,'s',11,1.2,'SICHERHEITSRAUM   ZUGRIFF / ÜBERWACHUNG',{at:-1,bg:'#1b1820',fg:'#f1e4d3',weit:70,e:.6});
-  for(const[i,t,nur]of[['SILENT WARD\n07-A: AKTIV',0],['TITAN-GATE\nVERRIEGELT',1,()=>!bvTorAuf()],['KAM 03\nKEIN SIGNAL',2],['TITAN-GATE\nOFFEN',1,bvTorAuf]].map(a=>[a[1],a[0],a[2]]))tafel(KX+4.2+i*4.8,Y+6,KZ-33.97,'s',4.3,2.8,t,{at:-1,bg:i===2?'#1a0c0c':'#06202a',fg:i===2?'#ff8a70':'#88ffff',weit:60,e:1,...(nur?{nur}:{})});
+  pult('knopf','bv_kam','Kameras der Anlage',KX+9,Y+6.6,KZ-33.5,'s',{zahlen:1,schild:{},f:()=>kamera(BV_KAMS)});
+  for(let i=0;i<6;i++)tafel(KX+9+(i%3-1)*4.1,Y+(i<3?8.25:5.75),KZ-32.66,'s',3.5,2,(g,w,h)=>bvMonitor(g,w,h,i),{at:-1,weit:45,e:1.15,px:80,neu:180+i*17});
+  bwBau(q);
   // Durchgänge aus der Panzerung nehmen. Gesichert wird erst, wenn auch die Kapselsockel stehen
   for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0)}
   for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
-  LICHTM.push(BV.gl=[KX+5,KY+8,KZ+30,24,.3,.1,.05]);
+  LICHTM.push(BV.gl=[KX+5,KY+8,KZ+30,24,.3,.1,.05],[KX+9,KY+6,KZ-28,13,.34,.62,.7]);
   return ()=>{for(const[p]of R0){p.v=new Uint8Array(p.m.length);for(let y=p.y0,i=0;y<=p.y1;y++)for(let z=p.z0;z<=p.z1;z++)for(let X=p.x0;X<=p.x1;X++,i++)p.v[i]=V[idx(X,y,z)]}}
 }
+// Echte Kameras: x, y, z, Blickpunkt, Name. E schaltet weiter, W führt zurück an den Platz
+const BV_KAMS=[[KX-17,KY+8.4,KZ+3,KX-55,KY+2,KZ,'Silent Ward'],[KX-66,KY+8.4,KZ+4,KWEST+3,KY+4,KZ,'Kapsel 01'],[KX-12,KY+8.4,KZ-10,KX+20,KY+3,KZ+2,'Vorraum und TITAN-Gate'],[KX-14.5,KY+9.4,KZ+18,KX-14.5,KY+3,KZ+42,'Ostnische'],[KX+27,KY+9,KZ+11,KX+52,KY+2,KZ-6,'Maschinenraum']];
+// Monitor 5 ist tot, die anderen zeigen Standbilder ihrer Kamera
+const BV_MON=[0,1,2,3,-1,4],bvBilder=[];
+function bvMonitor(g,w,h,i){
+  const k=BV_MON[i],t=performance.now()*.001,q=k>=0&&typeof BV_KAMBILD!=='undefined'&&BV_KAMBILD[k];
+  g.fillStyle='#04090b';g.fillRect(0,0,w,h);
+  if(q){const b=bvBilder[k]||(bvBilder[k]=Object.assign(new Image(),{src:q}));if(b.complete&&b.width){const s=R()<.04?(R()-.5)*w*.06:0;g.globalAlpha=.86+R()*.14;g.drawImage(b,s,0,w,h);g.globalAlpha=1}}
+  else for(let n=0;n<420;n++){const v=R()*150|0;g.fillStyle=`rgb(${v},${v+8},${v+12})`;g.fillRect(R()*w,R()*h,w*.035,h*.014)}
+  g.fillStyle='#0003';for(let y=0;y<h;y+=4)g.fillRect(0,y,w,2);g.fillStyle='#ffffff0c';g.fillRect(0,(t*.35+i*.3)%1*h,w,h*.14);
+  g.font=`600 ${h*.095}px Consolas,monospace`;g.textBaseline='middle';g.fillStyle='#e8f4f4';g.textAlign='left';g.fillText('KAM 0'+(i+1),w*.04,h*.1);
+  if(k<0){g.textAlign='center';g.fillStyle='#000a';g.fillRect(w*.2,h*.42,w*.6,h*.18);g.fillStyle='#ff6a55';g.fillText('KEIN SIGNAL',w/2,h*.51)}
+  else{g.fillText(BV_KAMS[k][6].split(' und')[0].toUpperCase(),w*.04,h*.9);if(t%1.4<.8){g.fillStyle='#ff4a3a';g.beginPath();g.arc(w*.93,h*.1,h*.035,0,7);g.fill()}}
+}
 function bvSpind(){HABE.bv_sich=true;ton('leder',undefined,0,0,{v:.7});ton('schlag_metall',undefined,0,0,{v:.5,r:1.3});
-  if(pl.wp<0){pl.has[0]=true;pl.wp=0;weap()}merke();setGoal();say('Eine Hauptsicherung, noch in Wachspapier. Daneben ein Wartungshammer.',5)}
+  if(!pl.has[0]){pl.has[0]=true;if(pl.wp<0)pl.wp=0;weap()}merke();setGoal();say('Eine Hauptsicherung, noch in Wachspapier. Daneben ein Wartungshammer.',5)}
 // Nächster Handgriff bis zum Strom: Titel, Hinweis, Ort
 function bvSchritt(){
+  if(!HABE.bv_waffe&&!HABE.bv_sich)return['Dem Licht nachgehen',HABE.bv_platte?'In der Nische hinter der Wand brennt noch eine Lampe.':'Im Vorraum steht links eine Wandplatte schief. Dahinter brennt noch Licht.',{x:BW_NX,y:KY+4,z:HABE.bv_platte?KZ-23:KZ-14}];
   if(!HABE.auf_kryogen&&!HABE.pin_kryogen)return['Notstrom herstellen','Der Generatorraum ist verriegelt. Im Terminal steht, wer für die Wartung zuständig war.',{x:KX+BV_TX,y:KY+6,z:KZ-10}];
   if(!HABE.bv_sich&&!HABE.bv_drin)return['Notstrom herstellen','Die Hauptsicherung fehlt. Ersatz liegt im Spind im Sicherheitsraum, links vor dem Tor.',{x:KX+1,y:KY+5,z:KZ-25}];
   if(!HABE.auf_kryogen)return['Notstrom herstellen','Der Generatorraum liegt rechts vor dem Tor. Code: 2079.',{x:KX+13.6,y:KY+5,z:KZ+15}];
-  const L=[!HABE.bv_drin&&'Sicherung einsetzen',!HABE.bv_sprit&&'Kraftstoffhahn öffnen','Aggregat starten'].filter(Boolean);
+  if(HABE.bv_drin&&!HABE.bv_kuehl)return['Notstrom herstellen','Der Motor braucht Kühlwasser. Dreh das rote Handrad hinten an der Wand auf.',{x:KX+2,y:KY+5,z:KZ+42.5}];
+  const L=[!HABE.bv_drin&&'Sicherung einsetzen',!HABE.bv_sprit&&'Kraftstoffhahn öffnen',HABE.bv_kuehl&&'Aggregat starten'].filter(Boolean);
   return['Notstrom herstellen','Am Schaltschrank: '+L.join(', dann ')+'.',{x:KX+2,y:KY+5,z:BV_SCHRANK[2]}]}
 // Feste Modelle ohne Voxel schieben von Hand weg. x0, z0, x1, z1
-function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1+r-pl.z;if(a<=0||b<=0||c<=0||d<=0)return;const m=Math.min(a,b,c,d);if(m===a)pl.x-=a;else if(m===b)pl.x+=b;else if(m===c)pl.z-=c;else pl.z+=d}
+// Der kürzeste freie Weg zählt, nie in eine Wand hinein
+function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1+r-pl.z;if(a<=0||b<=0||c<=0||d<=0)return;
+  for(const[,x,z]of[[a,-a,0],[b,b,0],[c,0,-c],[d,0,d]].sort((p,q)=>p[0]-q[0]))if(!hitBox(pl.x+x,pl.y+.1,pl.z+z,1.1,6.9)){pl.x+=x;pl.z+=z;return}}
 let bvZielT='';
 function bvStep(dt){
+  bwStep(dt);
+  const kam=KAM.an&&KAM.l===BV_KAMS;if(kam!==BV.kam){BV.kam=kam;cv.style.filter=kam?'grayscale(.85) contrast(1.15) brightness(1.1)':''}
   BV.hub=HABE.auf_kryogen?Math.min(1,(BV.hub??1)+dt/1.2):0;
   if(mission===0&&tick%30===5){const s=GOAL[0].t+GOAL[0].s;if(s!==bvZielT){bvZielT=s;setGoal()}}
   if(KRYO.in||pl.y>KY+9||kryoFern(pl.x,pl.z)>45)return;
   const G=BV_AGG,t=KALT.tor,m=KZ+.5;
-  bvWeg(G[0]-3.1,G[2]-9.2,G[0]+3.1,G[2]+10.3);bvWeg(KX+.4,KZ+47.2,KX+9,KZ+52);bvWeg(KX+12.2,KZ+17.4,KX+18,KZ+22.6);bvWeg(KX+12,KZ-23.6,KX+18,KZ-18.4);
+  bvWeg(G[0]-3.1,G[2]-9.2,G[0]+3.1,G[2]+10.3);bvWeg(KX+.4,KZ+47.2,KX+9,KZ+52);bvWeg(KX+12.2,KZ+17.4,KX+18,KZ+22.6);bvWeg(KX+12,KZ-22.6,KX+18,KZ-17.4);bvWeg(KX+15.8,KZ-30.5,KX+18,KZ-23.5);bvWeg(KX,KZ-21.8,KX+2.1,KZ-19.2);
   // Tor: zu, in Bewegung, offen
   if(t<7.3){if(pl.x>KX+(t?13.6:16.1)&&pl.x<KX+21.5&&pl.z>m-6.4&&pl.z<m+(t>2?15:6.4))pl.x=t?Math.max(KX+13.6,pl.x-60*dt):KX+16.1;else if(pl.x>=KX+21.5&&pl.x<KX+24&&Math.abs(pl.z-m)<6)pl.x=KX+24}
   else{bvWeg(KX+14.9,m+KTORR-5.1,KX+19.5,KZ+15);if(pl.x>KX+18.8&&pl.x<KX+24.2&&Math.abs(pl.z-m)<6)pl.z=clamp(pl.z,m-2.3,m+2.3)}
@@ -261,7 +283,7 @@ function bvStep(dt){
 
 // Strom allein öffnet das Tor nicht. Erst der Hebel im Generatorraum, dann die Druckschleuse
 const bvTorAuf=()=>!!(HABE.bv_tor||HABE.wach);
-function bvTor(){if(!HABE.kryo||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal()}
+function bvTor(){if(!HABE.kryo||!HABE.bv_frei||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal();if(bwHier())bwSag('SUBJEKT 07-A VERLÄSST DIE ANLAGE. … BITTE BLEIBEN SIE.',6)}
 
 const BV_AGG=[KX+12.3,KY,KZ+37],BV_SCHRANK=[KX,KY,KZ+34];
 const bvTeil=(n,m,p,q)=>{BV.teil[n]=riTeil(BV.teil[n],m,p,q,1)};
@@ -270,10 +292,15 @@ function bvBild(){
   kaltTor();
   // Transportkisten im Maschinenraum
   const B=BUNKER.stollen;for(const[i,[x,z]]of[[-15,-31],[-15,-14],[11,-31],[11,-25]].entries())if(V[idx(B.x+x+2,KY,B.z+z+2)])bvTeil('k'+i,'kiste',[B.x+x+2.5,KY,B.z+z+2.5],i&1?RIQ.n:RIQ.s);
-  if(cy0>KY+13)return;
+  if(cy0>KY+14.5)return;
+  bwBild();
   const an=HABE.kryo,t=performance.now()*.001,G=BV_AGG,z=an?Math.sin(t*61)*.018:0;
   bvTeil('terminal','terminal',[KX+BV_TX+.5,KY,KZ-12],RIQ.s);
-  bvTeil('spind','spind',[KX,KY,KZ-25.5],RIQ.e);bvTeil('ks','kiste',[KX+14.6,KY,KZ-21],RIQ.w);
+  bvTeil('spind','spind',[KX,KY,KZ-25.5],RIQ.e);bvTeil('ks','kiste',[KX+15,KY,KZ-20],RIQ.w);
+  bvTeil('wache','wache',[KX+9,KY,KZ-34],RIQ.s);bvTeil('st1','drehstuhl',[KX+8.2,KY,KZ-26.8],qy(-.5));bvTeil('st2','drehstuhl',[KX+12.6,KY+1.1,KZ-25],qmul(qy(1.1),qz(1.5)));
+  bvTeil('waffen','waffengitter',[KX+18,KY,KZ-27],RIQ.w);bvTeil('akten','aktenschrank',[KX,KY,KZ-20.5],RIQ.e);
+  // Verstreute Papiere
+  for(let i=0;i<9;i++)cube(KX+2.4+i*1.37%5,KY+.03+i*.004,KZ-22.5+i*2.3%5,.62,.012,.86,qy(i*1.9),[.72,.72,.66]);
   Object.assign(BV.gl,an?{4:1.05,5:.95,6:.72}:{4:.34+.1*Math.sin(t*2.4),5:.1,6:.05});
   // Hubtür zum Generatorraum fährt in die Wand hinauf
   const auf=HABE.auf_kryogen,h=BV.hub??(auf?1:0),gelb=[.85,.6,.08];

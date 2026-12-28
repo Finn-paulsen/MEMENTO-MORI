@@ -1,5 +1,6 @@
 """Kryoanlage 07: Druckschleuse, Aggregat, Terminal, Schränke. Maße in Spielvoxeln, vorn ist -z.
-Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -- titanrahmen|titantuer|titanrad|aggregat|schwungrad|terminal|schaltschrank|spind|kiste|tank|wartungstor
+Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -- titanrahmen|titantuer|titanrad|aggregat|schwungrad|terminal|schaltschrank|spind|kiste|tank|wartungstor|wache|drehstuhl|waffengitter|aktenschrank|
+   platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel
 Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet in bvBild (js/blackveil-prologue.js)."""
 import sys,math
 from pathlib import Path
@@ -9,7 +10,10 @@ for o in list(bpy.data.objects):bpy.data.objects.remove(o)
 TYP=sys.argv[sys.argv.index('--')+1]
 orig=[(0,0,0)];g=bpy.data.objects.new('Teil',None);bpy.context.collection.objects.link(g);g['joint']=0;groups=[g]
 bpy.context.scene['typ']=TYP
-exec(compile((root/'teile.py').read_text(encoding='utf8'),'teile.py','exec'))
+# Technische Schrift statt der runenhaften Standardschrift, falls vorhanden
+teile=(root/'teile.py').read_text(encoding='utf8');SCHRIFT='C:/Windows/Fonts/arialbd.ttf'
+if Path(SCHRIFT).exists():teile=teile.replace("c.body=text;","c.body=text;c.font=bpy.data.fonts.load(SCHRIFT,check_existing=True);")
+exec(compile(teile,'teile.py','exec'))
 gr=mat('Stahl.gehaeuse','56636b');hell=mat('Stahl.hell','8b979d');dk=mat('Stahl.dunkel','1d2428');bl=mat('Lack.blau','2d4a58');gb=mat('Lack.gelb','d7a11c');rt=mat('Lack.rot','a5231a')
 ws=mat('Lack.weiss','c9d2d2');gn=mat('Lack.gruen','34534a');tin=mat('Lack.schrift','14181a');ku=mat('Messing.kupfer','b0703a');lc=mat('Glut.eis','7fe2ff');la=mat('Glut.gelb','ffb52e');oel=mat('Lack.oel','2a2622')
 def dz(m,cx,cy,prof,n=56,rund=True):
@@ -179,6 +183,70 @@ if TYP=='wartungstor':
     for s in(-1,1):
         for y in(.7,2.2,3.3,5.1,6.2,8.2):stab(0,chrom,(s*2.35,y,-.42),(s*2.35,y,-.48),.09,.07,8)
         quader(0,dk,s*1.6-.45,s*1.6+.45,1.2,1.5,-.62,-.4,.05)
+if TYP=='wache':
+    # Überwachungsplatz, 13 breit. Sechs Bildflächen 3.5 x 2.0 bei x -4.1/0/4.1, y 5.75/8.25, z -1.32
+    quader(0,dk,-6.6,6.6,3.0,9.75,-.45,0,.06)
+    for x in(-6.3,-2.05,2.05,6.3):quader(0,gr,x-.14,x+.14,3.0,9.7,-.75,-.3,.03)
+    for y in(4.35,7.0,9.6):quader(0,gr,-6.5,6.5,y-.1,y+.1,-.7,-.3,.03)
+    for i,x in enumerate((-4.1,0,4.1)):
+        for j,y in enumerate((5.75,8.25)):
+            for a,b,c,d in((-1.98,1.98,1.0,1.18),(-1.98,1.98,-1.2,-1.0),(-1.98,-1.75,-1.05,1.05),(1.75,1.98,-1.05,1.05)):quader(0,kst2:=gr,x+a,x+b,y+c,y+d,-1.5,-.5,.05)
+            quader(0,black,x-1.8,x+1.8,y-1.05,y+1.05,-1.3,-.5,0);quader(0,dk,x-1.3,x+1.3,y-.8,y+.8,-.7,-.3,.05)
+            quader(0,lc if (i+j)%3 else la,x+1.5,x+1.7,y-1.14,y-1.07,-1.53,-1.49,0);schrift(0,ws,'0%d'%(j*3+i+1 if j else i+1),(x-1.6,y-1.11,-1.51),.16,'v',.006)
+    # Tisch mit Bedienschräge
+    huelle(0,gr,[[(x,.25,-1.9),(x,.25,-4.4),(x,2.7,-4.4),(x,2.95,-5.0),(x,3.12,-5.0),(x,3.65,-2.4),(x,3.65,-1.9)] for x in(-6.4,6.4)],False)
+    quader(0,dk,-6.2,6.2,0,.28,-4.2,-1.9,.02)
+    for x in(-6.45,6.45):huelle(0,dk,[[(q,0,-1.85),(q,0,-4.6),(q,2.7,-4.6),(q,2.9,-5.15),(q,3.25,-5.15),(q,3.85,-2.3),(q,3.85,-1.85)] for q in(x-.12,x+.12)],False)
+    for k in(-4.2,0,4.2):
+        quader(0,hell,k-1.8,k+1.8,.6,2.5,-4.46,-4.38,.03)
+        for i in range(5):quader(0,dk,k-1.2,k+1.2,.9+i*.28,1.0+i*.28,-4.5,-4.44,0)
+    T=lambda x,t,h:(x,3.12+.53*t+h*.98,-5.0+2.6*t-h*.2)
+    def pl(m,x0,x1,t0,t1,h0,h1):huelle(0,m,[[T(x,t0,h0),T(x,t1,h0),T(x,t1,h1),T(x,t0,h1)] for x in(x0,x1)],False)
+    pl(dk,-1.7,1.7,.12,.62,0,.05)
+    for r in range(4):
+        for k in range(12):x=-1.6+k*.268;pl(ws,x,x+.215,.15+r*.115,.24+r*.115,.04,.11)
+    for s in(-1,1):
+        pl(dk,s*3.9-1.5,s*3.9+1.5,.12,.85,0,.05)
+        for r in range(3):
+            for k in range(7):x=s*3.9-1.25+k*.38;pl([lc,hell,la,hell,hell,rt,hell][(k*2+r*3)%7],x,x+.24,.2+r*.22,.31+r*.22,.05,.11)
+    p=T(2.15,.35,.05);stab(0,dk,p,(p[0],p[1]+.12,p[2]),.24,.2,14);stab(0,hell,(p[0],p[1]+.1,p[2]),(p[0]+.08,p[1]+.62,p[2]-.1),.05,.05,8);stab(0,rt,(p[0]+.08,p[1]+.6,p[2]-.1),(p[0]+.1,p[1]+.78,p[2]-.12),.1,.07,10)
+    # Schwanenhalsmikrofon, Telefon, Becher
+    rohr(0,dk,[(-2.15,3.4,-3.9),(-2.15,4.0,-3.9),(-2.1,4.35,-4.15),(-2.05,4.45,-4.5)],.04,8);stab(0,dk,(-2.05,4.45,-4.5),(-2.02,4.42,-4.8),.09,.07,10)
+    quader(0,rt,5.55,6.15,3.4,3.75,-3.9,-2.9,.06);quader(0,rt,5.5,6.2,3.8,3.95,-3.95,-3.65,.05);quader(0,rt,5.5,6.2,3.8,3.95,-3.15,-2.85,.05);quader(0,rt,5.7,6.0,3.9,4.02,-3.9,-2.9,.04)
+    stab(0,ws,(-5.7,3.5,-2.9),(-5.7,3.98,-2.9),.19,.22,16);stab(0,oel,(-5.7,3.97,-2.9),(-5.7,3.985,-2.9),.18,.18,14)
+    for i in range(5):rohr(0,[rub,ku,rub,rt,rub][i],[(-5+i*2.4,9.6,-.35),(-5+i*2.4,10.3,-.3),(-4.7+i*2.4,11.0,-.2)],.1,6)
+if TYP=='drehstuhl':
+    le=mat('Stoff.sitz','23282b')
+    for k in range(5):
+        a=2*pi*k/5;stab(0,stahl,(0,.35,0),(1.15*cos(a),.22,1.15*sin(a)),.1,.07,8);stab(0,rub,(1.15*cos(a)-.08,.12,1.15*sin(a)),(1.15*cos(a)+.08,.12,1.15*sin(a)),.12,.12,10)
+    stab(0,chrom,(0,.3,0),(0,1.85,0),.12,.09,12);quader(0,le,-1.0,1.0,1.85,2.2,-1.0,.95,.14);quader(0,dk,-.15,.15,1.8,3.0,.95,1.1,.03);quader(0,le,-.95,.95,2.7,4.7,.85,1.15,.14)
+    for s in(-1,1):rohr(0,stahl,[(s*.95,1.95,.5),(s*1.2,2.0,.5),(s*1.2,2.95,.4),(s*1.2,2.95,-.5)],.07,8);quader(0,rub,s*1.2-.12,s*1.2+.12,2.95,3.08,-.6,.5,.04)
+if TYP=='waffengitter':
+    # Geräumter Waffenschrank, 7 breit, 8.6 hoch, 2.2 tief, rechte Gittertür steht offen
+    quader(0,dk,-3.5,3.5,0,.3,-2.2,0,.03);quader(0,dk,-3.5,3.5,8.3,8.6,-2.2,0,.03);quader(0,gr,-3.5,3.5,.3,8.3,-.15,0,0)
+    for x in(-3.4,0,3.4):quader(0,dk,x-.1,x+.1,.3,8.3,-2.15,-1.95,.02);quader(0,dk,x-.1,x+.1,.3,8.3,-.3,-.1,0)
+    for s in(-1,1):quader(0,gr,s*3.42-.06,s*3.42+.06,.3,8.3,-2.1,0,0)
+    # Leere Halterungen, dahinter sieht man an der Wand, was hier hing
+    quader(0,holz,-3.2,3.2,1.0,1.3,-1.3,-.2,.03);quader(0,holz,-3.2,3.2,4.6,4.85,-1.0,-.2,.03)
+    for i in range(8):
+        x=-2.8+i*.8;quader(0,rub,x-.2,x-.1,1.3,1.6,-1.25,-.4,.02);quader(0,rub,x+.1,x+.2,1.3,1.6,-1.25,-.4,.02);quader(0,tin,x-.09,x+.09,1.4,6.0,-.17,-.14,0);stab(0,rub,(x-.2,4.95,-.95),(x+.2,4.95,-.95),.05,.05,6)
+    quader(0,hell,-3.2,3.2,6.6,6.72,-1.9,-.15,.01)
+    for x in(-2.6,-1.7):quader(0,gn,x-.4,x+.35,6.72,7.3,-1.4,-.6,.04)
+    def gitter(x0,x1,z0,z1):
+        P=lambda t,y:(x0+(x1-x0)*t,y,z0+(z1-z0)*t)
+        for t in(0,1):stab(0,dk,P(t,.35),P(t,8.25),.09,.09,8)
+        for y in(.35,4.3,8.25):stab(0,dk,P(0,y),P(1,y),.08,.08,8)
+        for i in range(1,9):stab(0,stahl,P(i/9,.35),P(i/9,8.25),.035,.035,5)
+    gitter(-3.35,-.1,-2.2,-2.2);gitter(3.35,4.55,-2.2,-5.1)
+    quader(0,gb,-2.7,-.8,5.2,6.0,-2.3,-2.24,0);schrift(0,tin,'WAFFEN',(-1.75,5.6,-2.31),.46,'v',.008)
+if TYP=='aktenschrank':
+    quader(0,gr,-1.3,1.3,.15,5.4,-2.0,0,.05);quader(0,dk,-1.2,1.2,0,.2,-1.9,0,0)
+    for i in range(4):
+        y=.3+i*1.27;o=-1.25 if i==2 else 0;quader(0,hell,-1.2,1.2,y,y+1.17,-2.1+o,-1.98+o,.03);stab(0,chrom,(-.35,y+.7,-2.2+o),(.35,y+.7,-2.2+o),.05,.05,8);quader(0,ws,-.3,.3,y+.85,y+1.05,-2.13+o,-2.09+o,0)
+        if o:
+            for s in(-1,1):quader(0,gr,s*1.12-.04,s*1.12+.04,y+.1,y+.95,-2.0+o,-1.9,0)
+            quader(0,gr,-1.1,1.1,y+.08,y+.14,-2.0+o,-1.9,0)
+            for k in range(6):quader(0,[ivory,gb,ivory,ws,ivory,rt][k],-.95,.95,y+.15,y+1.0+.05*(k%3),-3.1+k*.17,-3.03+k*.17,0)
 if TYP=='kiste':
     # Zwei gestapelte Transportkisten auf 5 x 5 Grundfläche
     def kiste(y,w,h,t,m,dx=0,dz_=0):
@@ -190,6 +258,66 @@ if TYP=='kiste':
         for k in(-.35,.35):quader(0,dk,dx+w*k*1.9-.09,dx+w*k*1.9+.09,y+.1,y+h*.66,dz_-t-.08,dz_-t+.02,0)
     kiste(0,2.55,4.05,2.55,bl);kiste(4.05,1.75,2.1,1.3,gn,-.3,.5)
     quader(0,ws,-.95,.95,1.0,2.1,-2.62,-2.54,0);schrift(0,tin,'CRYO-07',(0,1.72,-2.63),.36,'v',.01);quader(0,rt,-.95,.95,1.05,1.2,-2.63,-2.55,0)
+if TYP=='platte':
+    # Lose Wandplatte vor der Wartungsnische, unten Mitte ist der Drehpunkt. 5.6 breit, 8 hoch, rechts unten aufgebogen
+    P=[(-2.8,0),(-2.8,8),(2.8,8),(2.8,3.4),(1.5,2.9),(.9,1.7),(.3,1.2),(.1,0)]
+    huelle(0,gr,[[(x,y,z) for x,y in P] for z in(-.22,0)],False)
+    huelle(0,dk,[[(x*.9,.35+y*.88,z) for x,y in P[:4]+[(1.6,3.3),(.6,2.0),(0,1.5),(-.1,0)]] for z in(-.27,-.2)],False)
+    # Der aufgebogene Zipfel
+    huelle(0,hell,[[(2.8,3.4,-.2),(1.5,2.9,-.2),(.9,1.7,-.2),(1.0,1.6,-.05),(1.6,2.8,-.05),(2.8,3.3,-.05)],[(2.9,2.5,-1.1),(2.0,1.9,-1.35),(1.5,1.1,-1.2),(1.55,1.05,-1.1),(2.05,1.8,-1.25),(2.9,2.4,-1.0)]],False)
+    for x,y in((-2.5,.4),(-2.5,4),(-2.5,7.6),(2.5,7.6),(2.5,4.3),(0,7.6)):stab(0,hell,(x,y,-.36),(x,y,-.2),.13,.13,6)
+    for k in range(6):quader(0,[gb,tin][k%2],-2.2+k*.75,-1.45+k*.75,6.55,6.85,-.3,-.25,0)
+    schrift(0,ws,'WARTUNG',(0,5.6,-.29),.72,'v',.012)
+    for k in range(4):quader(0,tin,-1.6,1.4,4.0+k*.3,4.12+k*.3,-.29,-.25,0)
+if TYP=='luke':
+    # Rahmen der Deckenluke, 7 x 9, y 0 ist die Decke. Klappen kommen einzeln
+    for s in(-1,1):
+        quader(0,dk,s*3.5-.35,s*3.5+.35,-.35,.1,-4.85,4.85,.05);quader(0,dk,-3.85,3.85,-.35,.1,s*4.5-.35,s*4.5+.35,.05)
+        for k in range(10):quader(0,[gb,tin][k%2],s*3.5-.25,s*3.5+.25,-.4,-.34,-4.5+k*.9,-3.6+k*.9,0)
+        stab(0,la,(s*3.5,-.35,4.5),(s*3.5,-.75,4.5),.28,.2,12);stab(0,la,(-s*3.5,-.35,-4.5),(-s*3.5,-.75,-4.5),.28,.2,12)
+        for z in(-2.6,2.6):rohr(0,stahl,[(s*3.3,2.2,z),(s*3.3,.2,z)],.14,8)
+if TYP=='lukenklappe':
+    # Halbe Klappe, Scharnier entlang z bei x 0, reicht bis x 3.3
+    quader(0,gr,.02,3.28,-.2,.02,-4.1,4.1,.04)
+    for z in(-3,-1,1,3):quader(0,dk,.15,3.1,-.34,-.18,z-.14,z+.14,.03)
+    quader(0,dk,2.9,3.28,-.34,-.18,-4.1,4.1,.02);stab(0,stahl,(0,-.1,-4.1),(0,-.1,4.1),.16,.16,10)
+    schrift(0,ws,'07-D',(1.6,-.05,-4.12),.18,'v',.01)
+if TYP=='funkenpfosten':
+    # Pfosten der Entladeschleuse, vorn (-z) zeigt zum Durchgang. 8 hoch
+    quader(0,dk,-.9,.9,0,.5,-.9,.9,.06);quader(0,gr,-.55,.55,.5,8.2,-.2,.8,.06);quader(0,dk,-.7,.7,8.0,8.5,-.6,.9,.05)
+    for i in range(7):
+        y=1.2+i*1.02;dz_=.0
+        for k in range(3):reif(0,ku,(0,y+k*.13,-.45),.36-.02*k,.36-.02*k,.06,'y',18,6)
+        stab(0,ws,(0,y-.2,-.45),(0,y+.5,-.45),.2,.2,12);stab(0,hell,(0,y+.13,-.7),(0,y+.13,-1.05),.12,.05,8)
+    rohr(0,gummi,[(.35,.5,.85),(.35,4,.95),(.2,7.9,.95)],.12,8);rohr(0,rt,[(-.35,.5,.85),(-.35,4.2,1.0),(-.2,7.9,.95)],.1,8)
+    quader(0,gb,-.5,.5,3.9,4.7,.8,.88,0)
+if TYP=='kuehlventil':
+    # Kühlleitung an der Wand (z 0), das Handrad kommt einzeln. Höhe der Achse 4.8
+    rohr(0,bl,[(-.0,10.5,-.75),(0,6.6,-.75),(0,5.6,-.75)],.42,14);rohr(0,bl,[(0,4.0,-.75),(0,1.2,-.75),(.35,.75,-.75),(4.0,.6,-.75)],.42,14)
+    for y in(5.75,3.85,8.6,2.1):stab(0,dk,(0,y-.16,-.75),(0,y+.16,-.75),.64,.64,18)
+    dz(gr,0,4.8,[(-1.35,.001),(-1.35,.5),(-1.15,.82),(-.35,.82),(-.2,.5),(-.2,.001)],28);stab(0,hell,(0,4.8,-1.3),(0,4.8,-1.95),.16,.16,10)
+    for y in(8.6,2.1):quader(0,dk,-.7,.7,y-.12,y+.12,-.75,0,.03)
+    quader(0,gb,-1.0,1.0,6.75,7.45,-1.24,-1.16,0);schrift(0,tin,'KÜHLUNG',(0,7.1,-1.25),.42,'v',.01)
+if TYP=='ventilrad':
+    reif(0,rt,(0,0,0),1.0,1.0,.13,'z',32,8);stab(0,dk,(0,0,-.14),(0,0,.16),.26,.26,14)
+    for k in range(5):
+        a=2*pi*k/5+.3;stab(0,rt,(.15*cos(a),.15*sin(a),0),(.95*cos(a),.95*sin(a),0),.09,.08,8)
+if TYP=='dienstpistole':
+    # Etwa 1.5 lang, Lauf nach -z, Mitte im Griffansatz
+    quader(0,dk,-.075,.075,.08,.27,-.62,.36,.02);quader(0,gr,-.07,.07,-.04,.09,-.5,.32,.015)
+    huelle(0,tin,[[(x,.06,.05),(x,.06,.34),(x,-.5,.47),(x,-.52,.2)] for x in(-.07,.07)],False)
+    rohr(0,dk,[(0,-.02,-.16),(0,-.2,-.14),(0,-.21,.03),(0,-.05,.08)],.025,6)
+    stab(0,tin,(0,.17,-.62),(0,.17,-1.35),.1,.1,14);stab(0,dk,(0,.17,-1.35),(0,.17,-1.38),.1,.07,14)
+    quader(0,hell,-.02,.02,.27,.32,-.58,-.52,0);quader(0,hell,-.05,.05,.27,.32,.26,.32,0)
+if TYP=='taschenlampe':
+    # Liegt auf dem Boden, Licht nach -z
+    stab(0,dk,(0,.17,-.35),(0,.17,.85),.15,.15,16);stab(0,tin,(0,.17,.05),(0,.17,.6),.165,.165,16);stab(0,dk,(0,.17,-.75),(0,.17,-.35),.27,.17,18)
+    stab(0,mat('Glut.lampe','fff0cc'),(0,.17,-.77),(0,.17,-.74),.235,.235,18);quader(0,rt,-.05,.05,.31,.37,-.2,-.05,.01);stab(0,hell,(0,.17,.85),(0,.17,.92),.16,.12,14)
+if TYP=='schutzhebel':
+    # Tafel hinter dem Protokollhebel, Mitte ist der Hebel, Wand bei z 0
+    quader(0,dk,-1.5,1.5,-1.9,2.1,-.18,0,.05);quader(0,rt,-1.35,1.35,1.35,1.95,-.22,-.16,.02);schrift(0,ws,'PROTOKOLL 07',(0,1.65,-.23),.36,'v',.01)
+    for s in(-1,1):
+        for k in range(6):quader(0,[gb,tin][k%2],s*1.25-.12,s*1.25+.12,-1.75+k*.5,-1.25+k*.5,-.21,-.16,0)
 bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/(TYP+'.blend')))
 exec(compile((root/'export.py').read_text(encoding='utf8'),'export.py','exec'))

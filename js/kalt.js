@@ -16,7 +16,7 @@ function kaltBau(){
  pult('knopf','foerder32','Förderkorb nach unten',KFX,KY+22.7,KFZ+4.47,'n',{kurz:'Abwärts',c:[1,.63,.1],sperr:()=>KALT.fahrt?'Korb in Fahrt.':'',f:()=>kaltFahrt(0)});
  tafel(KFX,KY+24.9,KFZ+4.44,'n',6.6,1,'03    /    MASCHINENRAUM',{at:-1,bg:'#243038',fg:'#ffda7a',e:.65,weit:50});
  // Links neben dem Tor. Nach rechts rollt die Scheibe weg.
- pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?'':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
+ pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?HABE.bv_frei?'':'„Subjekt 07-A verbleibt in der Anlage.“ Protokoll 07 hält das Tor zu. Aufheben kann man es im Sicherheitsraum.':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
  LICHTM.push([KX+15,KY+6,KZ,12,.87,.61,.35])
 }
 function kaltReset(){Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:pl.y>KY+12,y:pl.y>KY+12?18:0})}
@@ -71,16 +71,18 @@ function kaltBild(){
  if(cy0<KY+13&&cx0<KX+(a.tor?62:20)){
   for(const s of [-1,1]){
    for(const z of [1.1,3.6,6.6]){
-    teil(-32,9.95,z*s,102,.68,.68,z===3.6?kupfer:stahl,QT,0,true);
-    for(let i=-80;i<=16;i+=4)teil(i,9.95,z*s,.24,.84,.84,g,QT,0,true)
+    const c=z===3.6?kupfer:stahl;
+    // Vor der Deckenluke knicken die inneren Rohre nach oben weg
+    if(z>5)teil(-32,9.95,z*s,102,.68,.68,c,QT,0,true);else{teil(-45.6,9.95,z*s,74.8,.68,.68,c,QT,0,true);teil(9.8,9.95,z*s,18.4,.68,.68,c,QT,0,true);for(const x of[-8.4,.8])teil(x,10.5,z*s,.68,1.5,.68,c,QT,0,true)}
+    for(let i=-80;i<=16;i+=4)if(z>5||i!==-4)teil(i,9.95,z*s,.24,.84,.84,g,QT,0,true)
    }
    teil(-32,.026,s*6.2,102,.048,.12,gelb);
    for(let i=-82;i<19;i++)teil(i,.036,s*6.8,.73,.06,.65,g);
    for(let i=-76;i<=12;i+=8){
-    teil(i,9.48,s*5,5,.15,.58,licht,QT,HABE.kryo?2.3:1.15);
+    {const l=bwRoehre((i+76)/8,licht);teil(i,9.48,s*5,5,.15,.58,l[0],QT,l[1])}
     teil(i,9.3,s*8.15,6,.52,.65,stahl,QT,0,true);
     if(bvFrei(i,s))continue;
-    teil(i,.19,s*7.5,5.7,.32,.6,licht,QT,2)
+    teil(i,.19,s*7.5,5.7,.32,.6,licht,QT,HABE.kryo?2:.8)
    }
   }
   for(const k of KAPS)if(k.n>1)kaltKapsel(k,T,stahl,g,frost,licht,gelb);

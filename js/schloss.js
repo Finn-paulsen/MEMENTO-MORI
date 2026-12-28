@@ -105,7 +105,7 @@ function feldAuf(l){if(drive||DLG||KAM.an)return;if(Math.hypot(l.feld[0]-pl.x,l.
   PINF.an=l;PINF.z='';mouse=false;$('#pin').style.display='block';feldText()}
 function feldZu(){PINF.an=null;$('#pin').style.display='none'}
 function feldText(s){const l=PINF.an;if(!l)return;$('#pin b').textContent=l.name;const c=$('#pin div');c.textContent='';for(let i=0;i<4;i++){const e=document.createElement('i');e.textContent=PINF.z[i]||'';c.append(e)}
-  $('#pin').className=s||'';$('#pin p').textContent=s==='falsch'?'Falsch.':HABE['pin_'+l.id]?'Du kennst den Code: '+l.pin:l.id==='kryogen'?'Nur Wartung. Das Terminal weiß, wer hier Dienst hatte.':'Den Code kennt jemand. Oder dein Gerät findet ihn.'}
+  $('#pin').className=s||'';$('#pin small').textContent=l.id==='kryogen'&&!HABE.wach?'Ziffern tippen · Q weg':'Ziffern tippen · E Gerät anklemmen · Q weg';$('#pin p').textContent=s==='falsch'?'Falsch.':HABE['pin_'+l.id]?'Du kennst den Code: '+l.pin:l.id==='kryogen'?'Nur Wartung. Das Terminal weiß, wer hier Dienst hatte.':'Den Code kennt jemand. Oder dein Gerät findet ihn.'}
 // true: Taste ist verbraucht
 function schlossTaste(code,wdh){const l=PINF.an;if(!l)return false;if('KeyW KeyA KeyS KeyD'.includes(code)){if(!wdh)feldZu();return false}if(wdh)return true;const d=/^(?:Digit|Numpad)(\d)$/.exec(code);
   if(d&&PINF.z.length<4){PINF.z+=d[1];ton('pin_taste',undefined,0,0,{v:.5,r:.85+d[1]*.04,str:0});l.pult.p=1;feldText();if(PINF.z.length===4)feldPruef()}

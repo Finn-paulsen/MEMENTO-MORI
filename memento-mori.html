@@ -193,6 +193,21 @@
 <script src="js/kiste-mesh.js"></script>
 <script src="js/tank-mesh.js"></script>
 <script src="js/wartungstor-mesh.js"></script>
+<script src="js/sable-mesh.js"></script>
+<script src="js/platte-mesh.js"></script>
+<script src="js/luke-mesh.js"></script>
+<script src="js/lukenklappe-mesh.js"></script>
+<script src="js/funkenpfosten-mesh.js"></script>
+<script src="js/kuehlventil-mesh.js"></script>
+<script src="js/ventilrad-mesh.js"></script>
+<script src="js/dienstpistole-mesh.js"></script>
+<script src="js/taschenlampe-mesh.js"></script>
+<script src="js/schutzhebel-mesh.js"></script>
+<script src="js/wache-mesh.js"></script>
+<script src="js/drehstuhl-mesh.js"></script>
+<script src="js/waffengitter-mesh.js"></script>
+<script src="js/aktenschrank-mesh.js"></script>
+<script src="js/bv-kameras.js"></script>
 <script src="js/haut.js"></script>
 <script src="js/auto.js"></script>
 <script src="js/wagen.js"></script>
@@ -224,6 +239,7 @@
 <script src="js/schloss.js"></script>
 <script src="js/sprache.js"></script>
 <script src="js/stimmen-kalt.js"></script>
+<script src="js/stimmen-bunker.js"></script>
 <script src="js/moebel.js"></script>
 <script src="js/flughafen.js"></script>
 <script src="js/grossflug.js"></script>
@@ -231,6 +247,7 @@
 <script src="js/kryo.js"></script>
 <script src="js/kalt.js"></script>
 <script src="js/blackveil-prologue.js"></script>
+<script src="js/bv-wacht.js"></script>
 <script src="js/sperren.js"></script>
 <script src="js/denkmal.js"></script>
 <script src="js/foto.js"></script>
@@ -326,7 +343,7 @@ const $=s=>document.querySelector(s);
 if(!gl)$('#story').textContent='Dieser Browser stellt kein WebGL2 bereit. Bitte in Chrome oder Edge öffnen und dort die Hardwarebeschleunigung einschalten.';
 const SM=3072;
 const LIGHT=`
-uniform highp sampler2DShadow uSh;uniform mat4 uLVP;uniform vec3 uCam,uSun;uniform vec4 uPL[8];uniform vec3 uPC[8],uHo,uZe,uSC,uA0,uA1,uSg;uniform float uFog;uniform vec3 uStr;
+uniform highp sampler2DShadow uSh;uniform mat4 uLVP;uniform vec3 uCam,uSun;uniform vec4 uPL[8],uTa;uniform vec3 uPC[8],uHo,uZe,uSC,uA0,uA1,uSg;uniform float uFog;uniform vec3 uStr;
 ${LICHTG}${FERNG}float lamp(vec3 p){return p.x>776.&&p.x<824.&&p.z>761.&&p.z<809.?uStr.z:distance(p.xz,vec2(800.,800.))<92.?uStr.y:uStr.x;}
 vec3 sky(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHo,uZe,pow(min(h*1.5,1.),.55));float s=max(dot(d,uSun),0.);
  return c+uSg*(pow(s,6.)*.35+pow(s,60.)*.3+smoothstep(.9988,.9994,s)*5.);}
@@ -338,7 +355,7 @@ vec3 shade(vec3 a,vec3 n,vec3 p,float ao,float em){float nl=max(dot(n,uSun),0.);
  vec3 la;vec2 sb;raum(p+n*1.6,la,sb);float hi=sb.r*sb.r;
  vec3 L=mix(uA0,uA1,n.y*.5+.5)*ao*mix(.10,1.,hi)+(uSC*sb.g*.26*(1.-.8*hi)+la*.36)*(.35+.65*ao)+uSC*nl*sh*(.65+.35*ao);
  for(int i=0;i<8;i++){if(uPL[i].w<.1)continue;vec3 v=uPL[i].xyz-p;float d=length(v);float k=max(0.,1.-d/max(uPL[i].w,.01));L+=uPC[i]*k*k*(.35+.65*max(dot(n,v/max(d,.01)),0.));}
- vec3 v=p-uCam;float d=length(v);vec3 c=a*L+a*max(em,0.);if(em<0.)c+=glanz(v/max(d,.01),n,p,-em)*(.25+.75*ao)*(.12+.88*hi)*mix(vec3(1.),a*2.2,.5)+uSC*sh*pow(max(dot(reflect(v/max(d,.01),n),uSun),0.),40.)*-em*.8;float f=max(1.-exp(-pow(d/uFog,1.6)),smoothstep(${SICHT*.68|0}.,${SICHT-20}.,d));return tone(mix(c,sky(normalize(vec3(v.x,max(v.y,0.)*.6,v.z))),f))+a*max(em-.5,0.)*.5*(1.-f);}
+ vec3 v=p-uCam;float d=length(v);if(uTa.w>0.){float q=dot(v/max(d,.01),uTa.xyz);L+=vec3(1.5,1.38,1.16)*uTa.w*(smoothstep(.86,.985,q)*.8+smoothstep(.975,.998,q)*.55)*(.3+.7*max(dot(n,-v/max(d,.01)),0.))/(1.+d*d*.0011);}vec3 c=a*L+a*max(em,0.);if(em<0.)c+=glanz(v/max(d,.01),n,p,-em)*(.25+.75*ao)*(.12+.88*hi)*mix(vec3(1.),a*2.2,.5)+uSC*sh*pow(max(dot(reflect(v/max(d,.01),n),uSun),0.),40.)*-em*.8;float f=max(1.-exp(-pow(d/uFog,1.6)),smoothstep(${SICHT*.68|0}.,${SICHT-20}.,d));return tone(mix(c,sky(normalize(vec3(v.x,max(v.y,0.)*.6,v.z))),f))+a*max(em-.5,0.)*.5*(1.-f);}
 float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h3(i.xyx),h3((i+vec2(1,0)).xyx),f.x),mix(h3((i+vec2(0,1)).xyx),h3((i+vec2(1,1)).xyx),f.x),f.y);}`;
 const FSH='#version 300 es\nprecision highp float;precision highp int;\n', PALU=`uniform vec3 uPal[${PAL.length}];uniform float uMat[${PAL.length}];`;
@@ -838,7 +855,7 @@ let stat={draw:0,quads:0},warm=false;
 const tq=gl.getExtension('EXT_disjoint_timer_query_webgl2');let tqs=[],gpuMs=0;
 function common(P){gl.uniformMatrix4fv(P.u.uVP,false,VP);gl.uniformMatrix4fv(P.u.uLVP,false,LVP);light(P)}
 const plA=new Float32Array(32),pcA=new Float32Array(24);
-function light(P){moodU(P);lichtU(P);weitU(P);gl.uniform3f(P.u.uCam,cx0,cy0,cz0);gl.uniform3fv(P.u.uSun,sun);if(P.u.uPL)gl.uniform4fv(P.u.uPL,plA);if(P.u.uPC)gl.uniform3fv(P.u.uPC,pcA);if(P.u.uSh)gl.uniform1i(P.u.uSh,0)}
+function light(P){moodU(P);lichtU(P);weitU(P);gl.uniform3f(P.u.uCam,cx0,cy0,cz0);gl.uniform3fv(P.u.uSun,sun);if(P.u.uPL)gl.uniform4fv(P.u.uPL,plA);if(P.u.uPC)gl.uniform3fv(P.u.uPC,pcA);if(P.u.uTa)gl.uniform4fv(P.u.uTa,lampeU());if(P.u.uSh)gl.uniform1i(P.u.uSh,0)}
 let cx0=0,cy0=0,cz0=0;
 function draw(){weitStep();if(GF.an){szene(1);szene(2)}else{if(KR.m||!krB){KR.m=0;krSende()}szene(0)}}
 // kr: 0 alles, 1 die Welt aus dem fliegenden Flugzeug gesehen, 2 das Flugzeug davor (siehe js/grossflug.js)

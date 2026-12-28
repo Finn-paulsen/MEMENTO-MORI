@@ -28,7 +28,7 @@ function werkzeugBild(){statikBild();for(const p of PLATTE)if(!p.weg&&Math.abs(p
 /* ------------------------------------------------------- Spielstand der Welt */
 const WELTBAU=8; // hochzählen, wenn sich die gebaute Welt ändert: alte Weltstände passen dann nicht mehr
 // Hochzählen, wenn sich Kryoanlage 07 ändert: nur dort werden alte Weltstücke dann verworfen, der Rest des Tals bleibt
-const KRYOBAU=2,imKryo=ci=>{const c=chunks[ci];return c.y<32&&c.x+31>=KWEST-20&&c.x<=KX+62&&c.z+31>=KZ-40&&c.z<=KZ+55};
+const KRYOBAU=4,imKryo=ci=>{const c=chunks[ci];return c.y<32&&c.x+31>=KWEST-20&&c.x<=KX+62&&c.z+31>=KZ-40&&c.z<=KZ+55};
 const GEAEND=new Set(),BASIS={turm:0,stadt:0};let spDB=null,spLauf=null,spT=0;
 const spOpen=()=>new Promise(ok=>{try{const r=indexedDB.open('schutt',1);r.onupgradeneeded=()=>r.result.createObjectStore('welt');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
 const spTx=(m,f)=>new Promise(ok=>{if(!spDB)return ok(null);const t=spDB.transaction('welt',m),r=f(t.objectStore('welt'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ok(null)});
