@@ -34,13 +34,13 @@ const BV_KAPS=[
   [24,'NIGHT-24','UNKNOWN','STATUS: VERSCHLUSS']
 ];
 
-// Kapsel 1 steht am Westende. Davor zwölf Plätze je Seite im Abstand von 8 Voxeln, 2 bis 13 im Norden, 14 bis 24 im Süden.
-// Ein Platz im Süden bleibt für das Terminal frei. Das Drucktor im Osten muss frei bleiben.
-const BV_TERM=5;
+// Die Kapseln werden auf drei getrennte Stationen verteilt: zentrale Silent Ward,
+// Westnische und Ostnische. Das Terminal bleibt in einer eigenen Bucht.
 function bvPositions(n){
-  if(n===1)return [KWEST+3,KZ,'e'];
-  const nord=n<=13,c=nord?n-2:n-14+(n-14>=BV_TERM?1:0);
-  return [KX-76+c*8,KZ+(nord?-11:11),nord?'s':'n'];
+  if(n===1)return [KWEST+8,KZ,'e'];
+  if(n<=8)return [KWEST+18+(n-2)*7,KZ-10,'s'];
+  if(n<=16)return [KWEST+18+(n-9)*7,KZ+10,'n'];
+  return [KX-12+(n-17)*6,KZ,'w'];
 }
 
 const BV_KLEID={WACHPERSONAL:[.13,.15,.17],SECURITY:[.13,.15,.17],MEDIZIN:[.74,.77,.76],WARTUNG:[.50,.33,.10],MINING:[.42,.30,.16],MILITARY:[.20,.23,.15]};
@@ -138,13 +138,54 @@ document.addEventListener('keydown',e=>{
   if(!e.repeat&&['Escape','KeyQ','KeyE'].includes(e.code)){e.preventDefault();bvTerminalClose()}
 });
 
-// Terminal im freien Platz der Südreihe
-function bvAfterBauKryo(){
-  const x=KX-76+BV_TERM*8,Y=KY;
-  box(x-4,Y,KZ+12,x+4,Y+9,KZ+14,DUNKEL);box(x-3,Y,KZ+9,x+3,Y+2,KZ+11,STEEL);
-  pult('knopf','bv_terminal','ASCENSION-Terminal',x+.5,Y+4.2,KZ+11.98,'n',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
-  tafel(x+.5,Y+7,KZ+11.97,'n',7.4,3.7,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
+function bvBauKryo(){
+  const Y=KY;
+  box(KWEST-5,Y-3,KZ-22,KX+90,Y+17,KZ+22,CONC);
+  box(KWEST,Y,KZ-19,KX+90,Y+14,KZ+19,0);
+  // Drei räumlich erkennbare Kryozonen statt einer einzigen Kapselreihe.
+  for(const x of[KX+18,KX+43,KX+62]){
+    box(x,Y,KZ-19,x+2,Y+14,KZ+19,CONC);
+    box(x,Y,KZ-4,x+2,Y+14,KZ+4,0);
+  }
+  // Nischen öffnen sich in den zentralen Silent Ward.
+  for(const z of[KZ-13,KZ+13]){
+    box(KWEST+8,Y,KZ+(z>KZ?8:-8),KWEST+72,Y+12,KZ+(z>KZ?16:-16),CONC);
+    box(KWEST+10,Y,KZ+(z>KZ?9:-9),KWEST+70,Y+11,KZ+(z>KZ?15:-15),0);
+  }
+  for(const k of KAPS){
+    box(k.x-3,Y-1,k.z-3,k.x+3,Y-1,k.z+3,DUNKEL);
+    if(k.n===1)continue;
+    const N=PN[k.s],z=k.z+N[2]*3;
+    pult('knopf','kap'+k.n,'Kapsel '+k.n+': '+k.name,k.x+4,Y+4.4,z,k.s,{kurz:'Kapsel '+k.n,c:[.3,.8,1],f:()=>kapDruck(k)});
+    tafel(k.x+.5,Y+10.3,k.z+.5+N[2]*3,k.s,3.6,.5,String(k.n).padStart(2,'0')+' · '+k.name,{at:-1,bg:'#0c1418',fg:'#9fe4ff',weit:60,e:.8});
+  }
+  // Zentrale Terminalbucht.
+  const tx=KWEST+78;
+  box(tx-5,Y,KZ-5,tx+5,Y+10,KZ+5,DUNKEL);
+  pult('knopf','bv_terminal','ASCENSION-Terminal',tx,Y+5.2,KZ+5.98,'n',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
+  tafel(tx,Y+8,KZ+5.97,'n',8,3,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
+  // Wartungs-/Generatorraum, Sicherheitsraum und mehrteilige Druckschleuse.
+  const gx=KX+30;
+  pult('hebel','notstrom','CRYO-07 Notstrom',gx,Y+5,KZ-8,'s',{kurz:'Notstrom',c:[1,.75,.1],f:notstrom});
+  tafel(gx,Y+8,KZ-8.03,'s',8,2,'NOTSTROM\nHYDRAULIK / DRUCK / GATE',{at:-1,bg:'#182226',fg:'#ffda7a',weit:70});
+  const sx=KX+52;
+  tafel(sx,Y+8,KZ+0.03,'n',9,2.3,'SICHERHEITSRAUM\nZUGRIFF / ÜBERWACHUNG',{at:-1,bg:'#1b1820',fg:'#f1e4d3',weit:70});
+  for(let i=0;i<6;i++){
+    const z=KZ-12+i*4;
+    box(KX+70,Y,z,KX+72,Y+13,z+2.5,i%2?STEEL:DUNKEL);
+  }
+  pult('knopf','bv_gate','TITAN-Druckschleuse',KX+65,Y+5.2,KZ+8,'n',{kurz:'Gate',c:[.9,.35,.12],f:()=>{if(!HABE.kryo)return say('Die Druckschleuse wartet auf Notstrom.',3);kaltTorStart()}});
+  bvBauKalt();
+  return;
 }
+
+function bvBauKalt(){
+  const css=document.createElement('style');
+  css.textContent='body.imEis :is(#weap,#mun,#hp,#cross,#goal,#mark,#geld,#fok){display:none!important}@keyframes kaltAtem{0%,100%{opacity:.94}45%{opacity:.72}}';
+  document.head.append(css);
+}
+
+function bvAfterBauKryo(){bvBauKryo()}
 
 // Medizinische Sperre: Die Kapseln lassen sich im Prolog befragen, aber nicht öffnen
 function bvKapDruck(k){

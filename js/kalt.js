@@ -3,6 +3,7 @@
 const KALT={u:0,tor:0,fahrt:0,y:0,oben:false},KFX=BUNKER.stollen.x+12.5,KFZ=BUNKER.stollen.z+4.5;
 const kaltS=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function kaltBau(){
+ if(typeof bvBauKalt==='function'){bvBauKalt();return}
  const css=document.createElement('style');css.textContent='body.imEis :is(#weap,#mun,#hp,#cross,#goal,#mark,#geld,#fok){display:none!important}@keyframes kaltAtem{0%,100%{opacity:.94}45%{opacity:.72}}';document.head.append(css);
  for(const k of KAPS.slice(1)){
    const s=PN[k.s][2];

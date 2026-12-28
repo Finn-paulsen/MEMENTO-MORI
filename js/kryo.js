@@ -21,7 +21,7 @@ const KAPS=[
  kapNeu(9,KX+12,KZ+11,'n',{id:'kap_leser',name:'Der Vorleser',ves:[.42,.20,.16],coat:[.28,.22,.16],fund:'Ein Märchenbuch. Bei einer Seite ist die Ecke umgeknickt. Es ist deine.',geb:()=>{RUF.angst+=6;merk('Der Vorleser','Er hat den Kindern von dir erzählt. Thorn fand das zu genau.')}})];
 const kapN=id=>KAPS.find(k=>k.id===id);
 /* -------------------------------------------------------------------- Bauen */
-function bauKryo(){const r=PZ.find(r=>r.x0===BUNKER.stollen.x-21&&r.z0===BUNKER.stollen.z-39);if(!r)return;const Y=KY;
+function bauKryo(){if(typeof bvBauKryo==='function')return bvBauKryo();const r=PZ.find(r=>r.x0===BUNKER.stollen.x-21&&r.z0===BUNKER.stollen.z-39);if(!r)return;const Y=KY;
   // Die Panzerung des Bunkers wächst um die Halle nach Westen
   const q=pzNeu(KWEST-3,Y-2,KZ-16,r.x0-1,Y+13,KZ+16),A=[KWEST-2,Y-2,KZ-16,r.x0-1,Y+13,KZ+16],W0=[KX-22,Y+13,KZ+16],I=[KWEST,Y,KZ-14,KX+19,Y+10,KZ+14];q.kryo=true;
   // Der lange Westteil liegt flacher unter der Wiese: dünnere Decke, Erde darüber
