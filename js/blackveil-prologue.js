@@ -366,13 +366,3 @@ function bvAfterKryoSchlag(){
     if(typeof weap==='function')weap();
   }
 }
-
-function bvApplyText(){
-  document.title='MEMENTO MORI';
-  const h=document.querySelector('#menu h1');if(h)h.textContent='MEMENTO MORI';
-  const story=document.getElementById('story');
-  if(story)story.textContent='2194. Nach 115 Jahren Kryostase erwacht Subject 07-A in CRYO-07. Der Codename WRAITH gehört zu THE SEVEN - und ehemalige Kameraden regieren inzwischen Teile der Welt.';
-  const story2=document.getElementById('story2');
-  if(story2)story2.textContent='24 Kapseln stehen still. Eine davon enthält einen potenziellen Begleiter. Die Anlage zeigt widersprüchliche Identitäten und korrigierte Erinnerungen.';
-}
-bvApplyText();
