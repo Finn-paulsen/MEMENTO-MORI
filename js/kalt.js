@@ -82,7 +82,7 @@ function kaltBild(){
     {const l=bwRoehre((i+76)/8,licht);teil(i,9.48,s*5,5,.15,.58,l[0],QT,l[1])}
     teil(i,9.3,s*8.15,6,.52,.65,stahl,QT,0,true);
     if(bvFrei(i,s))continue;
-    teil(i,.19,s*7.5,5.7,.32,.6,licht,QT,HABE.kryo?2:.8)
+    teil(i,.19,s*7.5,5.7,.32,.6,licht,QT,HABE.kryo?HABE.bv_licht||HABE.bv_frei?2:.3:.8)
    }
   }
   for(const k of KAPS)if(k.n>1)kaltKapsel(k,T,stahl,g,frost,licht,gelb);

@@ -216,6 +216,13 @@
 <script src="js/lukenklappe-mesh.js"></script>
 <script src="js/funkenpfosten-mesh.js"></script>
 <script src="js/kuehlventil-mesh.js"></script>
+<script src="js/steuerung-mesh.js"></script>
+<script src="js/lasttafel-mesh.js"></script>
+<script src="js/sicherkasten-mesh.js"></script>
+<script src="js/patrone-mesh.js"></script>
+<script src="js/pumpe-mesh.js"></script>
+<script src="js/trennschalter-mesh.js"></script>
+<script src="js/bv-aufnahme.js"></script>
 <script src="js/ventilrad-mesh.js"></script>
 <script src="js/dienstpistole-mesh.js"></script>
 <script src="js/taschenlampe-mesh.js"></script>
@@ -265,6 +272,7 @@
 <script src="js/kalt.js"></script>
 <script src="js/blackveil-prologue.js"></script>
 <script src="js/bv-wacht.js"></script>
+<script src="js/bv-energie.js"></script>
 <script src="js/titel.js"></script>
 <script src="js/sperren.js"></script>
 <script src="js/denkmal.js"></script>
@@ -955,7 +963,7 @@ function hudFrame(){const VP=krVP||window_VP(),W0=GF.an&&GF.drin?gfWelt([pl.x,pl
   m.style.display='block';m.style.left=clamp((x/w*.5+.5)*100,4,96)+'%';m.style.top=clamp((.5-y/w*.5)*100,8,88)+'%';m.firstElementChild.textContent=Math.round(Math.hypot(W0[0]-g.x,W0[2]-g.z)/4)+' m'}
 const window_VP=()=>VP;
 function frame(now){requestAnimationFrame(frame);const dms=Math.min(250,now-last);last=now;if(!ready)return;const t0=performance.now();
-  live=running;physMs=physN=0;if(running){if(BENCH)bench(dms);if(FOTO.an)fotoStep(dms);else if(REP.an)repTick(dms);else acc=Math.min(acc+dms/1000*FO.ts,.05);let n=0;while(!FOTO.an&&acc>=1/120&&n<6){if(n%2===0||acc<1/60){}update(1/120);acc-=1/120;n++}}
+  live=running;physMs=physN=0;if(running){if(BENCH)bench(dms);if(FOTO.an)fotoStep(dms);else if(EN.film)enFilmBild(dms);else if(REP.an)repTick(dms);else acc=Math.min(acc+dms/1000*FO.ts,.05);let n=0;while(!FOTO.an&&acc>=1/120&&n<6){if(n%2===0||acc<1/60){}update(1/120);acc-=1/120;n++}}
   let done=0;for(const c of dirty){dirty.delete(c);mesh(c);if(++done&&performance.now()-t0>5)break}
   // Das ferne Land entsteht im Hintergrund, das Nächste zuerst
   fernStep(performance.now(),running?3:10);

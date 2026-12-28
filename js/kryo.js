@@ -5,7 +5,7 @@
 const KX=BUNKER.stollen.x-41,KZ=BUNKER.stollen.z-22,KY=BUNKER.stollen.h-18;
 const KRYO={in:false,n:0,t:0,licht:null,lampen:[],eigen:{},bl:0,warn:0,schuss:0};
 // Westende des Kryosaals und Abstand eines Punkts zur Halle
-const KWEST=KX-83,kryoFern=(x,z)=>Math.hypot(Math.max(KWEST-x,0,x-KX-19),Math.max(Math.abs(z-KZ)-14,0));
+const KWEST=KX-83,kryoFern=(x,z)=>Math.hypot(Math.max(KWEST-x,0,x-KX-19),Math.max(Math.abs(z-KZ)-(z>KZ&&x>KX-3?40:14),0));
 // Rundes Tor. Das Loch ist etwas größer als die sichtbare Öffnung, den Rand deckt der Stahlrahmen ab
 const KTUER=[KX+20,KY,KZ-5,KX+20,KY+9,KZ+5];
 function kTorLoch(x0,x1,f){for(let y=0;y<=9;y++)for(let z=-5;z<=5;z++){const a=Math.max(0,Math.abs(y-4)-.5),b=Math.max(0,Math.abs(z)-.5);if(a*a+b*b<20.7)for(let x=x0;x<=x1;x++)f(x,KY+y,KZ+z)}}
@@ -67,8 +67,8 @@ function initKryo(){Object.assign(D_,{
 // Stellt Halle, Insassen und Sperre passend zum Spielstand her
 function kryoStand(){kaltReset();for(let i=foes.length-1;i>=0;i--)if(foes[i].kap)foes.splice(i,1);
   for(const k of KAPS){if(k.id)delete NPC[k.id];k.t=k.leer||k.n===1&&HABE.kap_1?1:0;k.mensch=null;if(!k.id||k.t)continue;const N=PN[k.s],e=mensch(k.id,k.name,k.x+.5,KY+1.02,k.z+.5,k.ves,k.coat,{fest:true,kap:k.n,eis:true,yaw:Math.atan2(-N[0],-N[2])});e.x=e.hx=k.x+.5;e.z=e.hz=k.z+.5;e.y=KY-.2;k.mensch=e}
-  if(bvTorAuf()===!!V[idx(KTUER[0],KY+4,KZ)])kTorSetz(bvTorAuf()?0:STEEL);setz('notstrom',HABE.kryo?1:0);setz('bv_sprit',HABE.kryo||HABE.bv_sprit?1:0);bwStand();kryoLampen(HABE.kryo);seeStand();if(D_.geist)geistStand();if(D_.nachttor)nachtStand()}
-function kryoLampen(an){const voll=HABE.bv_frei||HABE.wach;for(const[i,l]of KRYO.lampen.entries()){const m=an&&(voll||i>=24||!(i>>1&1))?NEONB:DGLASS;if(V[idx(l[0],l[1],l[2])]===m)continue;for(let x=l[0];x<=l[3];x++){const i=idx(x,l[1],l[2]);if(V[i]===NEONB||V[i]===DGLASS)V[i]=m}markBox(...l)}}
+  if(bvTorAuf()===!!V[idx(KTUER[0],KY+4,KZ)])kTorSetz(bvTorAuf()?0:STEEL);setz('notstrom',HABE.kryo?1:0);bwStand();enStand();kryoLampen(HABE.kryo);seeStand();if(D_.geist)geistStand();if(D_.nachttor)nachtStand()}
+function kryoLampen(an){const voll=HABE.bv_frei||HABE.wach;for(const[i,l]of KRYO.lampen.entries()){const m=an&&!(HABE.bv_sich==='nische'&&i>=24&&i<27)&&(voll||(HABE.bv_licht?i>=24||!(i>>1&1):i===28||i===31))?NEONB:DGLASS;if(V[idx(l[0],l[1],l[2])]===m)continue;for(let x=l[0];x<=l[3];x++){const i=idx(x,l[1],l[2]);if(V[i]===NEONB||V[i]===DGLASS)V[i]=m}markBox(...l)}}
 /* ----------------------------------------------------- Aufwachen, Ausbruch */
 const kryoTest=()=>Qs.has('test')&&!Qs.has('kryo');
 // Vom ersten Kapitel aufgerufen. Wer schon draußen war, fängt am Hof an
@@ -88,7 +88,7 @@ function kryoSchlag(){if(!KRYO.in||KRYO.t<1.4||KRYO.t-(KRYO.tz||0)<.42)return;KR
   if(KRYO.n===1)kaltKlopfen();if(KRYO.n<5)return;const k=KAPS[0];Object.assign(KRYO,{in:false,tz:0});document.getElementById('frost').style.opacity=0;ruck=.6;ton('bruch_glas',undefined,0,0,{v:1.3,r:.8});ton('zischen',undefined,0,0,{v:1});for(let i=0;i<46;i++)debris(k.x+3,KY+2+R()*6,k.z-2+R()*5,8+R()*22,R()*10,(R()-.5)*14,.3+R()*.4,i%3?EIS:GLASS);
   for(let i=0;i<16;i++)puff(k.x+3,KY+1+R()*3,k.z-2+R()*5,5+R()*9,R()*2,(R()-.5)*8,2,5,2.4,[.34,.38,.41],.2);pl.x=k.x+5.2;pl.y=KY+.05;pl.vx=6;HABE.kap_1=true;k.t=1;setGoal();weap();
 if(typeof bvAfterKryoSchlag==='function')bvAfterKryoSchlag()}
-function notstrom(){if(HABE.kryo)return;HABE.kryo=true;setz('notstrom',1);setz('bv_sprit',1);merke();kryoLampen(true);ton('energie',undefined,0,0,{v:1});
+function notstrom(){if(HABE.kryo)return;HABE.kryo=true;setz('notstrom',1);enVorgabe();merke();kryoLampen(true);ton('energie',undefined,0,0,{v:1});
   // Ohne Werkzeug käme man draußen nicht weiter
   if(!pl.has[0]){pl.has[0]=true;if(pl.wp<0)pl.wp=0;weap();talk(['Neben dem Hebel hängt ein Wartungshammer. Schwer genug.',4])}
   bwErwacht();
@@ -121,8 +121,8 @@ function seeAuf(){HABE.seetor=true;HABE.seekarte=true;merke();ton('pin_auf',725,
 function seeAbwehr(dt){const p=FLIEG.an&&FLIEG.an.p?FLIEG.an.p:[pl.x,pl.y,pl.z],drin=seeZu()&&!GF.an&&p[0]>SEEZ[0]-2&&p[0]<SEEZ[2]+2&&p[2]>SEEZ[1]-1&&p[2]<SEEZ[3]+2&&p[1]<WK.g+170;if(!drin){KRYO.warn=0;return}
   if(!KRYO.warn){ton('hupe',740,WK.g+20,930,{v:1.3,ref:160,str:0});say('Das Seewerk schießt auf alles, was keine Karte hat. Raus hier!',4)}KRYO.warn+=dt;KRYO.schuss-=dt;if(KRYO.warn<1.6||KRYO.schuss>0)return;KRYO.schuss=.32;ton('gewehr',740,WK.g+40,930,{v:1,ref:120,r:.6});funken(p[0]+(R()-.5)*5,p[1]+R()*5,p[2]+(R()-.5)*5,9,26);hurt(13)}
 /* -------------------------------------------------------------------- Ablauf */
-{const G=GOAL[0],a={t:G.t,s:G.s,at:G.at},w=()=>!HABE.wach,h=()=>!HABE.heim;Object.defineProperties(G,{t:{get:()=>w()?bvTorAuf()?'Raus aus dem Bunker':HABE.kryo?HABE.bv_frei?'Das TITAN-Gate öffnen':'Protokoll 07 aufheben':KRYO.in?'Erwachen':bvSuche()?'Den Kryosaal untersuchen':bvSchritt()[0]:h()?'Geh nach Hause':a.t},s:{get:()=>w()?bvTorAuf()?pl.y<KY+12?'Der Förderkorb hinten rechts bringt dich nach oben.':'Der grüne Knopf öffnet die Bunkertür.':HABE.kryo?HABE.bv_frei?'Das Tor ist frei. Der Knopf der Druckschleuse sitzt links daneben.':bwLebt()?'Die Anlage hält das Tor zu. Der Hebel dafür hängt im Sicherheitsraum. Komm an der Drohne vorbei, oder schalte sie aus.':'Die Anlage hält das Tor zu. Der Hebel dafür hängt im Sicherheitsraum.':KRYO.in?'Das Kryoglas hat einen Sprung. E oder Linksklick.':bvSuche()?'Das ASCENSION-Terminal weiß, wer hier liegt. Aus Kapsel 12 klopft es.':bvSchritt()[1]:h()?'Dein Hof liegt gleich im Norden, hinter dem Bunker.':a.s}});
- G.at=()=>w()?bvTorAuf()?pl.y<KY+12?{x:KFX,y:KY+5,z:KFZ-3}:{x:BUNKER.stollen.x+5,y:BUNKER.stollen.h+4,z:BUNKER.stollen.z+12}:!KRYO.in&&bvSuche()?bvZiel():HABE.kryo?HABE.bv_frei?{x:KX+19,y:KY+5,z:KZ-8}:{x:KX+1.75,y:KY+5,z:KZ-33}:bvSchritt()[2]:h()?{x:300,y:30,z:792}:a.at()}
+{const G=GOAL[0],a={t:G.t,s:G.s,at:G.at},w=()=>!HABE.wach,h=()=>!HABE.heim;Object.defineProperties(G,{t:{get:()=>w()?bvTorAuf()?'Raus aus dem Bunker':HABE.kryo?HABE.bv_frei?'Das TITAN-Gate öffnen':'Protokoll 07 aufheben':KRYO.in?'Erwachen':bvSuche()?'Den Kryosaal untersuchen':bvSchritt()[0]:h()?'Geh nach Hause':a.t},s:{get:()=>w()?bvTorAuf()?pl.y<KY+12?'Der Förderkorb hinten rechts bringt dich nach oben.':'Der grüne Knopf öffnet die Bunkertür.':HABE.kryo?HABE.bv_frei?'Das Tor ist frei. Der Knopf der Druckschleuse sitzt links daneben.':!HABE.bv_secu?'Der Hebel dafür hängt im Sicherheitsraum, aber der hat keinen Strom. Leg an der Lastverteilung im Generatorraum um. Vorher kannst du dich in Ruhe umsehen.':bwLebt()?'Die Anlage hält das Tor zu. Der Hebel dafür hängt im Sicherheitsraum. Komm an der Drohne vorbei, oder schalte sie aus.':'Die Anlage hält das Tor zu. Der Hebel dafür hängt im Sicherheitsraum.':KRYO.in?'Das Kryoglas hat einen Sprung. E oder Linksklick.':bvSuche()?'Das ASCENSION-Terminal weiß, wer hier liegt. Aus Kapsel 12 klopft es.':bvSchritt()[1]:h()?'Dein Hof liegt gleich im Norden, hinter dem Bunker.':a.s}});
+ G.at=()=>w()?bvTorAuf()?pl.y<KY+12?{x:KFX,y:KY+5,z:KFZ-3}:{x:BUNKER.stollen.x+5,y:BUNKER.stollen.h+4,z:BUNKER.stollen.z+12}:!KRYO.in&&bvSuche()?bvZiel():HABE.kryo?HABE.bv_frei?{x:KX+19,y:KY+5,z:KZ-8}:HABE.bv_secu?{x:KX+1.75,y:KY+5,z:KZ-33}:{x:KX+2.75,y:KY+5,z:KZ+17.5}:bvSchritt()[2]:h()?{x:300,y:30,z:792}:a.at()}
 // Hält vor den Kapseln auf. Reihen wirken wie eine Wand: Wer in eine Lücke gerät, kommt immer nach vorn auf den Gang zurück
 const kapIn=(k,x,z)=>{const N=PN[k.s],dx=x-k.x-.5,dz=z-k.z-.5;return[dx*N[0]+dz*N[2],dx*N[3]+dz*N[5]]};
 function kapWeg(){const V0=k=>k.n===1?4.6:4.85,S=4.25;for(const k of KAPS){const[a,l]=kapIn(k,pl.x,pl.z),N=PN[k.s];if(a>=V0(k)||a<-5||Math.abs(l)>=S)continue;

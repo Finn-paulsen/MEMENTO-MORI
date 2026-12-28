@@ -1,6 +1,7 @@
 """Kryoanlage 07: Druckschleuse, Aggregat, Terminal, Schränke. Maße in Spielvoxeln, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -- titanrahmen|titantuer|titanrad|aggregat|schwungrad|terminal|schaltschrank|spind|kiste|tank|wartungstor|wache|drehstuhl|waffengitter|aktenschrank|
-   platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel
+   platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel|
+   steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter
 Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet in bvBild (js/blackveil-prologue.js)."""
 import sys,math
 from pathlib import Path
@@ -318,6 +319,60 @@ if TYP=='schutzhebel':
     quader(0,dk,-1.5,1.5,-1.9,2.1,-.18,0,.05);quader(0,rt,-1.35,1.35,1.35,1.95,-.22,-.16,.02);schrift(0,ws,'PROTOKOLL 07',(0,1.65,-.23),.36,'v',.01)
     for s in(-1,1):
         for k in range(6):quader(0,[gb,tin][k%2],s*1.25-.12,s*1.25+.12,-1.75+k*.5,-1.25+k*.5,-.21,-.16,0)
+if TYP=='steuerung':
+    # Steuerpult N-07 an der Wand (z 0). Bildfläche 5.6 x 3.2 um y 6.6, z -1.02, wird im Spiel beschrieben
+    quader(0,gr,-3.3,3.3,4.6,8.7,-.9,0,.12)
+    for a,b,c,d in((-3.3,3.3,8.25,8.7),(-3.3,3.3,4.55,5.0),(-3.3,-2.85,5.0,8.25),(2.85,3.3,5.0,8.25)):quader(0,dk,a,b,c,d,-1.15,-.85,.05)
+    huelle(0,gr,[[(x,0,0),(x,0,-1.5),(x,2.9,-1.5),(x,3.5,-2.3),(x,3.75,-2.3),(x,4.6,-.9),(x,4.6,0)] for x in(-2.9,2.9)],False)
+    q=lambda x,t,h:(x,3.75+.85*t+h*.85,-2.3+1.4*t-h*.52)
+    def pl(m,x0,x1,t0,t1,h0,h1):huelle(0,m,[[q(x,t0,h0),q(x,t1,h0),q(x,t1,h1),q(x,t0,h1)] for x in(x0,x1)],False)
+    pl(dk,-2.5,2.5,.12,.85,0,.05)
+    for r in range(2):
+        for k in range(8):pl([ws,ws,gb,ws,rt,ws,gn,ws][(k+r*3)%8],-2.2+k*.42,-1.92+k*.42,.2+r*.3,.4+r*.3,.05,.17)
+    for k in range(3):x=1.5+k*.35;stab(0,[rt,gb,gn][k],q(x,.5,.04),q(x,.5,.24),.12,.1,12)
+    for x in(-2.6,2.6):rohr(0,gummi,[(x,8.6,-.4),(x,10.5,-.4)],.16,8)
+    quader(0,gb,-2.0,2.0,1.1,1.9,-1.55,-1.48,0);schrift(0,tin,'N-07 STEUERUNG',(0,1.5,-1.56),.36,'v',.01)
+if TYP=='lasttafel':
+    # Lastverteilung an der Wand (z 0), 5 breit. Drei Hebel bei x -1.55, 0, 1.55, Höhe 4.9
+    quader(0,gr,-2.5,2.5,2.5,8.3,-.35,0,.1);quader(0,dk,-2.35,2.35,2.7,8.1,-.4,-.3,.04)
+    for x in(-1.55,0,1.55):
+        quader(0,gr,x-.68,x+.68,3.6,6.3,-.5,-.36,.05);quader(0,ws,x-.62,x+.62,6.42,6.95,-.48,-.38,.02)
+        stab(0,dk,(x,3.2,-.36),(x,3.2,-.56),.2,.2,14)
+        rohr(0,gummi,[(x,8.1,-.2),(x,10.5,-.2)],.13,8)
+    quader(0,gb,-2.2,2.2,7.2,7.95,-.46,-.38,0);schrift(0,tin,'LASTVERTEILUNG',(0,7.57,-.47),.4,'v',.01)
+    for s in(-1,1):
+        for y in(2.75,8.05):stab(0,hell,(s*2.2,y,-.36),(s*2.2,y,-.46),.09,.09,6)
+if TYP=='sicherkasten':
+    # Offener Sicherungskasten, Mitte ist die Patrone, Wand bei z 0
+    quader(0,gr,-1.0,1.0,-1.3,1.3,-.12,0,.04)
+    for a,b,c,d in((-1.0,1.0,1.15,1.3),(-1.0,1.0,-1.3,-1.15),(-1.0,-.86,-1.15,1.15),(.86,1.0,-1.15,1.15)):quader(0,gr,a,b,c,d,-.6,0,.03)
+    huelle(0,gr,[[(.96,y,-.58),(1.02,y,-.5),(2.5,y,-1.5),(2.46,y,-1.6)] for y in(-1.3,1.3)],False)
+    for y in(-.62,.62):quader(0,ws,-.42,.42,y-.16,y+.16,-.3,-.1,.03);quader(0,ku,-.26,.26,y-.09,y+.09,-.46,-.28,.02)
+    rohr(0,rt,[(-.3,.7,-.2),(-.6,1.0,-.2),(-.5,1.3,-.3),(-.5,6,-.2)],.09,8);rohr(0,gummi,[(.3,.7,-.2),(.5,1.0,-.2),(.4,1.3,-.3),(.4,6,-.2)],.09,8)
+if TYP=='patrone':
+    stab(0,ws,(0,-.5,0),(0,.5,0),.24,.24,18);stab(0,ku,(0,-.78,0),(0,-.46,0),.27,.27,18);stab(0,ku,(0,.46,0),(0,.78,0),.27,.27,18);stab(0,rt,(0,-.12,0),(0,.12,0),.25,.25,18)
+if TYP=='pumpe':
+    # Kreiselpumpe auf Sockel, Ansaugkorb vorn unten. Manometer 1.9 x 1.9 um (0, 6.4, -1.42), Zifferblatt kommt aus dem Spiel
+    quader(0,dk,-3.0,3.0,0,.6,-1.9,3.0,.08)
+    dz(bl,0,2.6,[(-1.0,.001),(-1.0,1.55),(-.7,1.9),(.5,1.9),(.8,1.55),(.8,.001)],40)
+    stab(0,dk,(0,2.6,.8),(0,2.6,1.2),.6,.6,16);stab(0,gn,(0,2.6,1.2),(0,2.6,3.2),1.35,1.35,24)
+    for k in range(12):a=2*pi*k/12;stab(0,gn,(1.35*cos(a),2.6+1.35*sin(a),1.4),(1.35*cos(a),2.6+1.35*sin(a),3.0),.1,.1,6)
+    for k in range(10):a=2*pi*k/10;stab(0,hell,(1.7*cos(a),2.6+1.7*sin(a),-.72),(1.7*cos(a),2.6+1.7*sin(a),-.95),.12,.12,6)
+    # Ansaugstutzen mit Gitter
+    dz(dk,0,2.6,[(-1.75,.62),(-1.75,.98),(-.95,.98),(-.95,.62)],28);stab(0,tin,(0,2.6,-1.02),(0,2.6,-1.08),.62,.62,20)
+    for k in range(-2,3):quader(0,hell,k*.24-.035,k*.24+.035,2.05,3.15,-1.78,-1.7,0)
+    # Druckleitung zur Decke
+    rohr(0,bl,[(1.6,3.2,0),(2.2,3.6,0),(2.3,5,0),(2.3,10.5,0)],.42,14)
+    for y in(5.0,8.0):stab(0,dk,(2.3,y-.16,0),(2.3,y+.16,0),.62,.62,18)
+    rohr(0,ku,[(2.3,5.6,-.3),(1.2,5.2,-.8),(0,5.0,-1.0),(0,5.5,-1.1)],.1,8)
+    quader(0,dk,-1.15,1.15,5.25,7.55,-1.36,-.95,.12);stab(0,dk,(0,4.3,-.6),(0,5.4,-1.1),.18,.18,8)
+    for s in(-1,1):stab(0,gr,(s*2.2,.6,2.2),(s*.9,1.9,2.2),.2,.2,8)
+    quader(0,gb,-2.4,-.9,.75,1.35,-1.96,-1.9,0);schrift(0,tin,'P-07',(-1.65,1.05,-1.97),.4,'v',.01)
+if TYP=='trennschalter':
+    # Hinter dem Hebel der Notbatterie, Mitte ist der Hebel, Wand bei z 0
+    quader(0,gr,-1.5,1.5,-1.9,2.1,-.18,0,.05);quader(0,gb,-1.35,1.35,1.35,1.95,-.22,-.16,.02);schrift(0,tin,'NOTBATTERIE',(0,1.65,-.23),.34,'v',.01)
+    huelle(0,gb,[[(-.35,-1.75,z),(.35,-1.75,z),(0,-1.15,z)] for z in(-.22,-.17)],False)
+    for x in(-1.1,1.1):rohr(0,gummi,[(x,-1.8,-.1),(x,-3.5,-.15),(x,-6.8,-.2)],.13,8)
 bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/(TYP+'.blend')))
 exec(compile((root/'export.py').read_text(encoding='utf8'),'export.py','exec'))

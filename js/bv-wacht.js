@@ -27,10 +27,10 @@ function bwBau(q){const Y=KY;
   const an=(c,x,y,z)=>{c.at=idx(x,y,z);return c};
   an(pult('knopf','bv_platte','Lose Wandplatte',BW_NX,Y+3.4,KZ-13.8,'s',{zahlen:1,schild:{},sperr:()=>HABE.bv_platte?'Dahinter geht es in die Nische.':'',f:bwPlatte}),KX-12,Y+3,KZ-15);
   an(pult('knopf','bv_fund','Der Mann in Uniform',BW_NX,Y+3.1,KZ-24.2,'s',{zahlen:1,schild:{},sperr:()=>HABE.bv_waffe?'Er hat nichts mehr. Nur die Kapsel, die auf keinem Plan steht.':'',f:bwFund}),KX-8,Y+3,KZ-28);
-  pult('knopf','bv_kuehl','Kühlventil',KX+1.7,Y+4.8,KZ+42.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.kryo||HABE.bv_kuehl?'Offen. Kaltes Wasser läuft durch die Leitung.':'',f:()=>{HABE.bv_kuehl=true;BW.rad=.001;merke();ton('schlag_metall',KX+1,KY+5,KZ+42,{v:.5,r:.6});ton('zischen',KX+1,KY+5,KZ+42,{v:.8,r:.7,ref:25});say('Das Rad klemmt, dann gibt es nach. In der Wand rauscht Wasser.',4);setGoal()}}).at=idx(KX-1,Y+4,KZ+42);
-  pult('hebel','bv_protokoll','Protokoll 07',KX+1.75,Y+5,KZ-33.78,'s',{kurz:'',c:[1,.18,.1],txt:v=>v?'aufgehoben':'aktiv',sperr:()=>!HABE.kryo?'Ohne Strom bleibt die Tafel dunkel.':HABE.bv_frei?'Aufgehoben. Das Tor gehorcht dir wieder.':'',f:bwFrei}).at=idx(KX+1,Y+5,KZ-35);
-  pult('hebel','bv_falle','Entladeschleuse',KX-12.98,Y+4.8,KZ+10.5,'e',{kurz:'',c:[.35,.75,1],txt:v=>v?'geladen':'leer',sperr:()=>HABE.kryo?'':'Kein Strom. Die Spulen am Durchgang sind tot.',f:v=>{BW.falle=v?1:0;if(v){ton('energie',BW_PX,KY+5,KZ,{v:.8,r:1.5,ref:30});if(!BW.gesagt.falle){BW.gesagt.falle=1;say('Zwischen den Pfosten knistert es. Da sollte jetzt niemand durchgehen.',5)}}else ton('energie_aus',BW_PX,KY+5,KZ,{v:.6,ref:30})}});
-  tafel(KX-12.98,Y+7,KZ+10.5,'e',4.4,1.1,'ENTLADESCHLEUSE\nDURCHGANG FREIHALTEN',{at:-1,bg:'#d7a11c',fg:'#14181a',weit:45,e:.5});
+  pult('knopf','bv_kuehl','Kühlventil',KX+1.7,Y+4.8,KZ+42.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.kryo||HABE.bv_kuehl?'Offen. Kaltes Wasser läuft durch die Leitung.':HABE.bv_pumpe?'':'Das Rad dreht sich viel zu leicht. Hier kommt kein Wasser an. Die blaue Leitung führt nach hinten in den Pumpenraum.',f:()=>{HABE.bv_kuehl=true;BW.rad=.001;merke();ton('schlag_metall',KX+1,KY+5,KZ+42,{v:.5,r:.6});ton('zischen',KX+1,KY+5,KZ+42,{v:.8,r:.7,ref:25});say('Das Rad klemmt, dann gibt es nach. In der Wand rauscht Wasser.',4);setGoal()}}).at=idx(KX-1,Y+4,KZ+42);
+  pult('hebel','bv_protokoll','Protokoll 07',KX+1.75,Y+5,KZ-33.78,'s',{kurz:'',c:[1,.18,.1],txt:v=>v?'aufgehoben':'aktiv',sperr:()=>!enSecu()?HABE.kryo?'Die Tafel ist dunkel. Der Stromkreis Sicherheit ist an der Lastverteilung abgeschaltet.':'Ohne Strom bleibt die Tafel dunkel.':HABE.bv_frei?'Aufgehoben. Das Tor gehorcht dir wieder.':'',f:bwFrei}).at=idx(KX+1,Y+5,KZ-35);
+  pult('hebel','bv_falle','Entladeschleuse',KX-12.98,Y+4.8,KZ+10.5,'e',{kurz:'',c:[.35,.75,1],txt:v=>v?'geladen':'leer',sperr:()=>HABE.bv_sich==='falle'?'Tot. Ihre Sicherung steckt jetzt im Generator.':enSecu()?'':'Kein Strom. Die Spulen am Durchgang sind tot.',f:v=>{BW.falle=v?1:0;if(v){ton('energie',BW_PX,KY+5,KZ,{v:.8,r:1.5,ref:30});if(!BW.gesagt.falle){BW.gesagt.falle=1;say('Zwischen den Pfosten knistert es. Da sollte jetzt niemand durchgehen.',5)}}else ton('energie_aus',BW_PX,KY+5,KZ,{v:.6,ref:30})}});
+  tafel(KX-12.98,Y+7,KZ+9.9,'e',3.9,1,'ENTLADESCHLEUSE\nDURCHGANG FREIHALTEN',{at:-1,bg:'#d7a11c',fg:'#14181a',weit:45,e:.5});
 }
 // Aus kryoStand: nach Laden oder Kapitelwechsel alles auf Anfang
 function bwStand(){for(let i=foes.length-1;i>=0;i--)if(foes[i].typ==='wache07')foes.splice(i,1);
@@ -45,8 +45,8 @@ function bwFund(){Object.assign(HABE,{bv_waffe:true,bv_lampe:true,bv_ausweis:tru
 function bwErwacht(){if(!bwHier()||BW.start)return;BW.start=true;const T=(t,f)=>spaeter(t,()=>{if(HABE.kryo&&bwHier())f()}),l=()=>ton('relais',undefined,0,0,{v:.7,r:.7});
   for(const[t,an]of[[.35,0],[.62,1],[.95,0],[1.75,1]])T(t,()=>{kryoLampen(!!an);l()});
   T(1.1,()=>{ton('grollen',undefined,0,0,{v:1.1,r:.7});ruck=Math.max(ruck,.4);for(let i=0;i<22;i++)puff(pl.x+(R()-.5)*22,KY+9,pl.z+(R()-.5)*22,0,-3-R()*3,0,.7,2,2.4,[.45,.45,.42],.3)});
-  T(2.4,()=>{BW.pause=0;bwSag('NOTSTROMVERSORGUNG AKTIVIERT.',4);bwSag('SICHERHEITSPROTOKOLL 07 REAKTIVIERT.',4.5);bwSag('NICHT AUTORISIERTE BIOLOGISCHE EINHEIT ERKANNT.',5,()=>spaeter(3.4,bwLos))})}
-function bwFrei(){HABE.bv_frei=true;merke();kryoLampen(true);setGoal();ton('relais',undefined,0,0,{v:1});ton('energie',undefined,0,0,{v:.7,r:.8});BW.q=[];
+  T(2.4,()=>{BW.pause=0;bwSag('NOTSTROMVERSORGUNG AKTIVIERT.',4);bwSag('SICHERHEITSPROTOKOLL 07 REAKTIVIERT.',4.5);bwSag('NICHT AUTORISIERTE BIOLOGISCHE EINHEIT ERKANNT.',5,()=>spaeter(3.4,()=>{if(enSecu())return bwLos();BW.gesagt.schlaf=1;bwSag('WACHEINHEIT 07-D OHNE STROM. STROMKREIS SICHERHEIT ERFORDERLICH.',5);setGoal()}))})}
+function bwFrei(){HABE.bv_frei=true;enAlle();merke();kryoLampen(true);setGoal();ton('relais',undefined,0,0,{v:1});ton('energie',undefined,0,0,{v:.7,r:.8});BW.q=[];
   bwSag('PROTOKOLL 07 AUSGESETZT. TITAN-GATE FREIGEGEBEN.',5);if(!HABE.bv_los)bwSag('WACHEINHEIT 07-D VERWEIGERT DEN BEFEHL.',5,()=>{if(!BW.d)bwLos()});
   merk('Protokoll 07','Die Anlage sperrt das Tor nicht gegen Eindringlinge. Sie sperrt es gegen dich.')}
 /* ------------------------------------------------------------ Wachdrohne 07-D
@@ -66,7 +66,7 @@ function bwModus(e,m){if(e.m===m)return;const alt=e.m;e.m=m;e.mt=0;BW.alarm=m===
   if(m==='jagt'){e.cool=.9;ton('hupe',e.x,e.y+4,e.z,{v:.7,r:1.5,ref:45});if(!BW.gesagt.alarm){BW.gesagt.alarm=1;bwSag('SICHERHEITSALARM. SUBJEKT 07-A, BLEIBEN SIE STEHEN.',4.5)}setGoal()}
   if(m==='streife'&&alt==='sucht'&&BW.gesagt.alarm&&!BW.gesagt.weg){BW.gesagt.weg=1;bwSag('KONTAKT VERLOREN. DIE SUCHE WIRD FORTGESETZT.',4.5)}}
 // Sichtweite: im Dunkeln kurz, mit eingeschalteter Lampe weit
-const bwWeite=()=>LAMPE.u[3]>0?64:42;
+const bwWeite=()=>LAMPE.u[3]>0?64:HABE.bv_licht?42:26;
 function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=pl.eye-1-(e.y+3.8),unten=pl.y<KY+9;e.mt+=dt;e.a+=dt;e.cool-=dt;
   if((tick+3)%6===0){const L=Math.hypot(l,hoch)||1,c=(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz)/(l||1);
     e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1);
@@ -96,7 +96,7 @@ function bwTot(e){const wie=BW.wie||'schuss';BW.wie=null;for(let i=0;i<12;i++)de
 // Abschalten am ASCENSION-Terminal, dafür braucht es SABLEs Ausweis
 function bwRufen(){HABE.bv_los='konsole';merke();const e=BW.d;if(bwLebt()){bwModus(e,'heim');e.see=false;e.sus=0}BW.alarm=false;ton('relais',undefined,0,0,{v:.8});BW.q=BW.q.filter(q=>q.dann);bwSag('WARTUNG ANGEFORDERT DURCH: SABLE. … WILLKOMMEN ZURÜCK, SABLE.',6);setGoal()}
 function bwKonsole(root){const w=root.querySelector('.wacht');if(!w)return;const da=HABE.kryo&&bwHier();w.style.display=da?'flex':'none';if(!da)return;const los=HABE.bv_los;
-  w.innerHTML='<span>'+(los==='konsole'?'<b>Wacheinheit 07-D</b> in Wartung, angefordert durch SABLE.':los?'<b>Wacheinheit 07-D</b> antwortet nicht.':'<b>Wacheinheit 07-D</b> sucht im Saal und im Vorraum.'+(HABE.bv_ausweis?'':' Rückruf nur mit Ausweis der Sicherheit.'))+'</span>'+(!los&&HABE.bv_ausweis&&BW.d?'<button id="bw-ruf">Mit SABLEs Ausweis zur Wartung rufen</button>':'');
+  w.innerHTML='<span>'+(los==='konsole'?'<b>Wacheinheit 07-D</b> in Wartung, angefordert durch SABLE.':los?'<b>Wacheinheit 07-D</b> antwortet nicht.':!BW.d?'<b>Wacheinheit 07-D</b> steht still.'+(HABE.bv_secu?'':' Der Stromkreis Sicherheit ist abgeschaltet.'):'<b>Wacheinheit 07-D</b> sucht im Saal und im Vorraum.'+(HABE.bv_ausweis?'':' Rückruf nur mit Ausweis der Sicherheit.'))+'</span>'+(!los&&HABE.bv_ausweis&&BW.d?'<button id="bw-ruf">Mit SABLEs Ausweis zur Wartung rufen</button>':'');
   const b=w.querySelector('#bw-ruf');if(b)b.onclick=()=>{bwRufen();bwKonsole(root)}}
 /* ------------------------------------------------------------------- Ablauf */
 function bwStep(dt){if(HABE.wach){if(BW.d){const i=foes.indexOf(BW.d);if(i>=0)foes.splice(i,1);BW.d=null}BW.alarm=false;BW.falle=0;return}
@@ -116,10 +116,10 @@ function bwSaallicht(l,t){const s=bvStufe(),set=(r,g,b)=>{l[4]=r;l[5]=g;l[6]=b};
   if(s==='aus'){const p=.25+.75*Math.max(0,Math.sin(t*3.2));set(.10+.13*p,.25+.03*p,.38+.03*p)}
   else if(s==='alarm'){const p=.5+.5*Math.sin(t*5.2);set(.35+.95*p,.10+.05*p,.10+.05*p)}
   else if(s==='evak'){const p=.5+.5*Math.sin(t*2.6);set(.85+.3*p,.62+.1*p,.36)}
-  else if(s==='not')set(.44+.03*Math.sin(t*23)*Math.sin(t*7),.55,.66);else set(.75,.95,1.1)}
+  else if(s==='not'&&!HABE.bv_licht)set(.05,.07,.10);else if(s==='not')set(.44+.03*Math.sin(t*23)*Math.sin(t*7),.55,.66);else set(.75,.95,1.1)}
 // Leuchtröhren: Feld i von Westen gezählt. Liefert Farbe und Helligkeit
 const BW_ROT=[1,.12,.06],BW_GELB=[1,.62,.16];
-function bwRoehre(i,licht){const s=bvStufe(),t=performance.now()*.001;if(s==='aus')return[licht,i%4===1?(Math.sin(t*37+i)*Math.sin(t*5.3)>.55?1.1:.12):.12];if(s==='alarm')return[BW_ROT,1+1.5*Math.max(0,Math.sin(t*5.2))];if(s==='evak')return i%2?[licht,1.7]:[BW_GELB,.9+1.4*Math.max(0,Math.sin(t*2.6-i*.7))];if(s==='not')return[licht,i%2?.14:2.1];return[licht,2.3]}
+function bwRoehre(i,licht){const s=bvStufe(),t=performance.now()*.001;if(s==='aus')return[licht,i%4===1?(Math.sin(t*37+i)*Math.sin(t*5.3)>.55?1.1:.12):.12];if(s==='alarm')return[BW_ROT,1+1.5*Math.max(0,Math.sin(t*5.2))];if(s==='evak')return i%2?[licht,1.7]:[BW_GELB,.9+1.4*Math.max(0,Math.sin(t*2.6-i*.7))];if(s==='not')return HABE.bv_licht?[licht,i%2?.14:2.1]:[BW_ROT,i%4?.06:.9];return[licht,2.3]}
 // Zusätzliche Lichter neben dem nächsten festen Licht: Taschenlampe am Boden, Suchlicht der Drohne
 function bwLicht(L){if(!bwHier()||cy0>KY+12||kryoFern(cx0,cz0)>50)return L;if(!HABE.bv_waffe){L.push([BW_NX-.6,KY+2.4,KZ-19.6,HABE.bv_platte?17:13,1.25,1.05,.76]);if(!HABE.bv_platte)L.push([BW_NX-1.9,KY+1.6,KZ-12.2,11,1.5+.12*Math.sin(performance.now()*.019),1.12,.66])}
   const e=BW.d;if(bwLebt()){const j=e.m==='jagt',d=Math.min(9,j?9:7);L.push([e.x-Math.sin(e.yaw)*d,KY+3,e.z-Math.cos(e.yaw)*d,20,j?2:1.15,j?.22:.36,j?.12:.2])}return L}
