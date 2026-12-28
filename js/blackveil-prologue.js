@@ -125,7 +125,7 @@ function bvTerminalOverlay(){
 #bv-terminal button{font:600 15px Bahnschrift,"Segoe UI",sans-serif;padding:11px 14px;text-align:left;cursor:pointer;color:#ffd9d4;background:#3a1411;border:1px solid #ff5b4a;border-radius:4px}#bv-terminal button.still{color:#cbe6e7;background:#0e2930;border-color:#4b7d84}
 #bv-terminal button:hover{filter:brightness(1.35)}#bv-terminal button:focus-visible{outline:2px solid #fff}
 #bv-terminal footer{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24484e;padding-top:12px;color:#86abad}
-</style><div class="glas"><header><h2>ASCENSION</h2><span>CRYO-07, Saal A. 17. März 2194</span><span class="lage"></span></header>
+</style><div class="glas"><header><h2>ASCENSION</h2><span>CRYO-07, Saal A. 17. März 2194</span><span class="lage"></span><span class="elic"></span></header>
 <div class="plan"><svg class="karte" viewBox="-87 -37 118 117">${karte}</svg><div class="wacht"></div><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
 <div class="akte"></div><footer><span>Kapsel anklicken oder mit den Pfeiltasten blättern</span><button id="bv-zu" class="still">Terminal verlassen (E)</button></footer></div>`;
   document.body.append(root);
@@ -167,7 +167,7 @@ function bvK12Decision(choice){BV.state.capsule12=choice;bvSave();ton('relais',u
 function bvTerminalOpen(n=1){
   const root=bvTerminalOverlay(),l=bvLage(),e=root.querySelector('.lage');
   BV.open=true;BV.state.terminal=true;bvSave();
-  e.textContent=l[0];e.className='lage '+l[1];root.classList.toggle('offen',bvTorAuf());
+  e.textContent=l[0];e.className='lage '+l[1];root.classList.toggle('offen',bvTorAuf());{const h=elHaltung(),s=root.querySelector('.elic');s.textContent='ELIC: '+h;s.className='elic status '+{hilfsbereit:'ok',misstrauisch:'warn',feindlich:'rot'}[h]}
   root.querySelectorAll('.kap').forEach(g=>g.setAttribute('class','kap '+bvArt(+g.dataset.n)));bwKonsole(root);root.style.display='grid';bvTerminalSelect(n);requestAnimationFrame(bvPuls);
   // Erst anhalten, dann die Maus freigeben. Sonst klappt das Pausenmenü auf
   running=false;mouse=false;for(const k in keys)keys[k]=false;
@@ -232,7 +232,7 @@ function bvAfterBauKryo(q){
   pult('knopf','bv_spind','Spind der Wartung',KX+1.5,Y+4.8,KZ-25.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.bv_spind?'Leer. Nur noch ein Paar Handschuhe in Größe Kind.':'',f:bvSpind});
   pult('knopf','bv_kam','Kameras der Anlage',KX+9,Y+8.1,KZ-33.5,'s',{zahlen:1,schild:{},f:()=>kamera(BV_KAMS)});
   for(let i=0;i<6;i++)tafel(KX+9+(i%3-1)*4.1,Y+(i<3?8.25:5.75),KZ-32.66,'s',3.5,2,(g,w,h)=>bvMonitor(g,w,h,i),{at:-1,weit:45,e:1.15,px:80,neu:180+i*17});
-  bwBau(q);enBau();
+  bwBau(q);enBau();elBau();
   // Durchgänge aus der Panzerung nehmen. Gesichert wird erst, wenn auch die Kapselsockel stehen
   for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0)}
   for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
@@ -279,7 +279,7 @@ function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1
   for(const[,x,z]of[[a,-a,0],[b,b,0],[c,0,-c],[d,0,d]].sort((p,q)=>p[0]-q[0]))if(!hitBox(pl.x+x,pl.y+.1,pl.z+z,1.1,6.9)){pl.x+=x;pl.z+=z;return}}
 let bvZielT='';
 function bvStep(dt){
-  bwStep(dt);enStep(dt);
+  bwStep(dt);enStep(dt);elStep(dt);
   const kam=KAM.an&&KAM.l===BV_KAMS;if(kam!==BV.kam){BV.kam=kam;cv.style.filter=kam?'grayscale(.85) contrast(1.15) brightness(1.1)':''}
   BV.hub=HABE.auf_kryogen?Math.min(1,(BV.hub??1)+dt/1.2):0;
   if(mission===0&&tick%30===5){const s=GOAL[0].t+GOAL[0].s;if(s!==bvZielT){bvZielT=s;setGoal()}}
@@ -304,7 +304,7 @@ function bvBild(){
   // Transportkisten im Maschinenraum
   const B=BUNKER.stollen;for(const[i,[x,z]]of[[-15,-31],[-15,-14],[11,-31],[11,-25]].entries())if(V[idx(B.x+x+2,KY,B.z+z+2)])bvTeil('k'+i,'kiste',[B.x+x+2.5,KY,B.z+z+2.5],i&1?RIQ.n:RIQ.s);
   if(cy0>KY+14.5)return;
-  bwBild();enBild();
+  bwBild();enBild();elBild();
   const an=HABE.kryo,t=performance.now()*.001,G=BV_AGG,z=an?Math.sin(t*61)*.018:0;
   bvTeil('terminal','terminal',[KX+BV_TX+.5,KY,KZ-12],RIQ.s);
   bvTeil('spind','spind',[KX,KY,KZ-25.5],RIQ.e);bvTeil('ks','kiste',[KX+15,KY,KZ-20],RIQ.w);
@@ -329,6 +329,7 @@ function bvBild(){
 function bvKapDruck(k){
   if(k.n===12){rede('bv_k12');return true}
   if(k.n===9){bvTerminalOpen(9);return true}
+  if(k.n===19&&el19())return true;
   ton('klick',undefined,0,0,{v:.6});
   say(bvNot(k.n)?`${k.name}. Die Anzeige steht auf Gelb. Notkühlung.`:k.n===7?'Kapsel 7. Leer. Laut Protokoll fehlt niemand.':k.n===21?'OMEGA-21. Zugriff verweigert. Das Glas ist von innen schwarz.':`${k.name}. ${k.bvStatus}. Medizinische Freigabe fehlt.`,4);
   return true;
@@ -342,7 +343,7 @@ function bvAfterInitKryo(){
       ruhe:{t:'Die Anzeige wird rot, wenn Sie näher kommen. Vielleicht ist das keine Warnung für mich.',f:()=>bvSave(),o:[['(Zurücktreten)',null]]},
       delay:{t:'Dann lassen Sie mich nicht allein. Nicht wieder.',f:()=>bvSave(),o:[['(Zurücktreten)',null]]},
       aus:{t:'Die Entscheidung ist getroffen. Die Anlage erinnert sich besser als ich.',o:[['(Zurücktreten)',null]]}
-    }};enRede();
+    }};enRede();elRede();
   }
 }
 

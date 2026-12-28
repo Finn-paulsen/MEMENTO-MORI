@@ -75,7 +75,7 @@
   #geld{position:absolute;left:32px;bottom:50px;font-size:15px;text-shadow:0 1px 3px #000}
   #pin{position:absolute;left:50%;top:56%;transform:translateX(-50%);width:340px;text-align:center;color:#e9e2c8;background:#0c1110e6;border:1px solid #4d5a50;padding:14px 18px;display:none}
   #pin b{display:block;font-size:16px}#pin div{display:flex;gap:8px;justify-content:center;margin:12px 0}#pin i{width:44px;height:56px;line-height:56px;font:700 34px/56px Consolas,monospace;background:#06100a;color:#4dff86;border:1px solid #2c3a30}#pin.falsch i{border-color:#ff4a2e}#pin p{margin:0 0 6px;font-size:15px}#pin small{color:#a9ad9d}
-  #funk{position:absolute;left:50%;top:64px;transform:translateX(-50%);max-width:640px;text-align:center;font-size:17px;color:#ffd9a8;background:#0008;padding:7px 16px;display:none}
+  #funk{position:absolute;left:50%;top:64px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:clamp(300px,calc(100vw - 920px),640px);text-wrap:balance;text-align:center;font-size:17px;color:#ffd9a8;background:#0008;padding:7px 16px;display:none}
   #dlg{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:760px;box-sizing:border-box;background:#17131af0;border-left:4px solid #ffb35c;padding:20px 26px;display:none} #dlg b{color:#ffb35c;font-size:16px} #dlg p{font-size:20px;line-height:1.45;margin:8px 0 14px} #dlg span{display:block;font-size:17px;line-height:1.7}
   #bild{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:14px;margin:0 0 18px;max-width:460px} #bild input{accent-color:#ff6a4d}
   #notiz{position:absolute;right:32px;top:130px;width:300px;text-align:right;font-size:14px;line-height:1.4;opacity:0;transition:opacity .4s;text-shadow:0 1px 4px #000} #notiz b{display:block;color:#ffb35c;font-size:17px}
@@ -217,6 +217,10 @@
 <script src="js/funkenpfosten-mesh.js"></script>
 <script src="js/kuehlventil-mesh.js"></script>
 <script src="js/steuerung-mesh.js"></script>
+<script src="js/schott-mesh.js"></script>
+<script src="js/sprechstelle-mesh.js"></script>
+<script src="js/elauge-mesh.js"></script>
+<script src="js/elhalter-mesh.js"></script>
 <script src="js/lasttafel-mesh.js"></script>
 <script src="js/sicherkasten-mesh.js"></script>
 <script src="js/patrone-mesh.js"></script>
@@ -273,6 +277,7 @@
 <script src="js/blackveil-prologue.js"></script>
 <script src="js/bv-wacht.js"></script>
 <script src="js/bv-energie.js"></script>
+<script src="js/bv-elic.js"></script>
 <script src="js/titel.js"></script>
 <script src="js/sperren.js"></script>
 <script src="js/denkmal.js"></script>

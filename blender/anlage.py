@@ -1,7 +1,7 @@
 """Kryoanlage 07: Druckschleuse, Aggregat, Terminal, Schränke. Maße in Spielvoxeln, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -- titanrahmen|titantuer|titanrad|aggregat|schwungrad|terminal|schaltschrank|spind|kiste|tank|wartungstor|wache|drehstuhl|waffengitter|aktenschrank|
    platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel|
-   steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter
+   steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter|schott|sprechstelle|elauge|elhalter
 Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet in bvBild (js/blackveil-prologue.js)."""
 import sys,math
 from pathlib import Path
@@ -342,6 +342,45 @@ if TYP=='lasttafel':
     quader(0,gb,-2.2,2.2,7.2,7.95,-.46,-.38,0);schrift(0,tin,'LASTVERTEILUNG',(0,7.57,-.47),.4,'v',.01)
     for s in(-1,1):
         for y in(2.75,8.05):stab(0,hell,(s*2.2,y,-.36),(s*2.2,y,-.46),.09,.09,6)
+if TYP=='schott':
+    # Notschott zum Sicherheitsraum, 6 breit, 9 hoch, Mitte x 0, vorn z -.45. Griffleiste unten zum Hochstemmen
+    quader(0,dk,-2.98,2.98,0,8.98,-.3,.35,.05)
+    for s in(-1,1):quader(0,gr,*sorted((s*.12,s*2.7)),.75,8.6,-.44,-.25,.1)
+    for y in(2.1,4.4,6.7):quader(0,hell,-2.98,2.98,y-.22,y+.22,-.56,-.28,.06)
+    for y in(2.1,4.4,6.7):
+        for x in(-2.6,-1.3,0,1.3,2.6):stab(0,dk,(x,y,-.55),(x,y,-.64),.11,.1,6)
+    for i in range(12):
+        x=-2.98+i*.4967;huelle(0,gb if i%2==0 else tin,[[(x,.08,z),(x+.4967,.08,z),(x+.4967,.62,z),(x,.62,z)] for z in(-.42,-.28)],False)
+    quader(0,rt,-1.7,1.7,.95,1.2,-.95,-.72,.06)
+    for x in(-1.6,1.6):quader(0,rt,x-.1,x+.1,.95,1.2,-.8,-.3,.03)
+    quader(0,rt,-1.7,1.7,5.0,6.05,-.5,-.4,.04);schrift(0,ws,'GESPERRT',(0,5.32,-.52),.62,'v',.015)
+    schrift(0,tin,'S-07',(1.5,7.35,-.46),.8,'v',.015)
+if TYP=='sprechstelle':
+    # Sprechstelle, Mitte y 0 auf Höhe der Bedienung, Wand bei z 0. Auge bei y 1.35, Anzeige bei y 2.45, Handplatte bei y -.9
+    quader(0,gr,-1.3,1.3,-2.2,3.1,-.32,0,.14);quader(0,dk,-1.12,1.12,-1.95,2.95,-.42,-.28,.08)
+    dz(hell,0,1.35,[(-.62,.3),(-.62,.42),(-.5,.56),(-.38,.56),(-.38,.3)],40)
+    quader(0,dk,-1.05,1.05,2.05,2.85,-.46,-.4,.03)
+    for i in range(6):quader(0,tin,-.75,.75,.22+i*.1,.27+i*.1,-.45,-.4,0)
+    for a,b,c,d in((-.82,.82,-.12,-.02),(-.82,.82,-1.78,-1.68),(-.82,-.7,-1.7,-.1),(.7,.82,-1.7,-.1)):quader(0,hell,a,b,c,d,-.56,-.4,.02)
+    # Umriss einer Hand
+    quader(0,tin,-.3,.3,-1.45,-.95,-.64,-.6,.1)
+    for x,l in((-.24,.42),(-.08,.52),(.08,.5),(.24,.38)):quader(0,tin,x-.06,x+.06,-1.0,-.95+l,-.64,-.6,.03)
+    huelle(0,tin,[[(.26,-1.3,z),(.32,-1.38,z),(.54,-1.05,z),(.46,-.99,z)] for z in(-.64,-.6)],False)
+    rohr(0,gummi,[(-.9,3.0,-.15),(-.9,3.6,-.15),(-.9,5.6,-.12)],.09,8);rohr(0,gummi,[(-.6,3.0,-.15),(-.6,3.6,-.15),(-.6,5.6,-.12)],.07,8)
+if TYP=='elauge':
+    # Kugelauge, Mitte (0,0,0), Blick nach -z. Der Leuchtring kommt aus dem Spiel
+    dz(gr,0,0,[(-.62,.42),(-.55,.55),(-.35,.7),(0,.78),(.35,.7),(.62,.47),(.75,.2),(.78,.001),(-.62,.001)],40)
+    dz(dk,0,0,[(-.82,.3),(-.82,.36),(-.6,.5),(-.5,.5),(-.5,.3)],40)
+    for s in(-1,1):stab(0,hell,(s*.74,0,0),(s*.9,0,0),.16,.13,14)
+    for k in range(6):
+        a=2*pi*k/6;stab(0,dk,(.6*cos(a),.6*sin(a),.38),(.66*cos(a),.66*sin(a),.44),.05,.05,6)
+if TYP=='elhalter':
+    # Deckenhalter, Ursprung an der Decke, Augenmitte bei y -1.75
+    quader(0,dk,-.75,.75,-.16,0,-.75,.75,.05);stab(0,gr,(0,-.1,0),(0,-.75,0),.24,.2,16);quader(0,gr,-1.08,1.08,-.92,-.7,-.2,.2,.05)
+    for s in(-1,1):quader(0,gr,*sorted((s*.92,s*1.08)),-1.95,-.72,-.2,.2,.04)
+    for x in(-.55,.55):
+        for z in(-.55,.55):stab(0,hell,(x,-.14,z),(x,-.24,z),.08,.07,6)
+    rohr(0,gummi,[(.3,-.05,.3),(.5,-.5,.35),(.95,-.95,.25),(1.05,-1.5,.1)],.05,8)
 if TYP=='sicherkasten':
     # Offener Sicherungskasten, Mitte ist die Patrone, Wand bei z 0
     quader(0,gr,-1.0,1.0,-1.3,1.3,-.12,0,.04)

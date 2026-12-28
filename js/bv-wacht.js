@@ -17,8 +17,9 @@ function lampeU(){const d=fwd(),u=LAMPE.u;u[0]=d[0];u[1]=d[1];u[2]=d[2];u[3]=LAM
 document.addEventListener('keydown',e=>{if(e.code!=='KeyL'||e.repeat||!running||BV.open||DLG||PINF.an||!HABE.bv_lampe||pl.wp===7&&LADG.length)return;LAMPE.an=!LAMPE.an;ton('klick',undefined,0,0,{v:.7,r:1.4})});
 /* --------------------------------------------------------------- Durchsagen
    Eine nach der anderen, mit Pausen. dann läuft, sobald die Durchsage beginnt */
-function bwSag(t,s=4.5,dann){BW.q.push({t:'„'+t+'“',s,dann})}
-function bwRuf(dt){if(!BW.q.length||funkT>0||DLG||(BW.pause-=dt)>0)return;const q=BW.q.shift();BW.pause=1.1;ton('gong',KX+3,KY+9,KZ,{v:.35,r:.62,ref:60,str:0});funk(q.t,q.s);q.dann&&q.dann()}
+// Durchsagen der Anlage gehen vor, ELICs Bemerkungen warten
+function bwSag(t,s=4.5,dann){const i=BW.q.findIndex(q=>q.el),q={t:'„'+t+'“',s,dann};if(i<0)BW.q.push(q);else BW.q.splice(i,0,q)}
+function bwRuf(dt){if(!BW.q.length||funkT>0||DLG||(BW.pause-=dt)>0)return;const q=BW.q.shift();BW.pause=1.1;BW.jetztEl=!!q.el;if(q.el)ton('geraet',undefined,0,0,{v:.3,r:1.9});else ton('gong',KX+3,KY+9,KZ,{v:.35,r:.62,ref:60,str:0});funk(q.t,q.s);q.dann&&q.dann()}
 /* -------------------------------------------------------------------- Bauen
    Läuft in bvAfterBauKryo, nachdem die Räume stehen. q ist die Panzerung der Halle */
 function bwBau(q){const Y=KY;
@@ -66,13 +67,14 @@ function bwModus(e,m){if(e.m===m)return;const alt=e.m;e.m=m;e.mt=0;BW.alarm=m===
   if(m==='jagt'){e.cool=.9;ton('hupe',e.x,e.y+4,e.z,{v:.7,r:1.5,ref:45});if(!BW.gesagt.alarm){BW.gesagt.alarm=1;bwSag('SICHERHEITSALARM. SUBJEKT 07-A, BLEIBEN SIE STEHEN.',4.5)}setGoal()}
   if(m==='streife'&&alt==='sucht'&&BW.gesagt.alarm&&!BW.gesagt.weg){BW.gesagt.weg=1;bwSag('KONTAKT VERLOREN. DIE SUCHE WIRD FORTGESETZT.',4.5)}}
 // Sichtweite: im Dunkeln kurz, mit eingeschalteter Lampe weit
-const bwWeite=()=>LAMPE.u[3]>0?64:HABE.bv_licht?42:26;
+const bwWeite=()=>(LAMPE.u[3]>0?64:HABE.bv_licht?42:26)*elBlick();
 function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=pl.eye-1-(e.y+3.8),unten=pl.y<KY+9;e.mt+=dt;e.a+=dt;e.cool-=dt;
   if((tick+3)%6===0){const L=Math.hypot(l,hoch)||1,c=(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz)/(l||1);
     e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1);
     // Rennen und Schüsse hört sie auch von hinten
     if(e.m==='streife'&&unten&&(l<30&&Math.hypot(pl.vx,pl.vz)>24||e.alert>0)){e.alert=0;e.lk=[pl.x,0,pl.z];bwModus(e,'sucht');ton('geraet',e.x,e.y,e.z,{v:.8,r:1.2,ref:40})}}
   if(e.see){e.lk=[pl.x,0,pl.z];e.weg=0;e.sus+=dt*clamp(2.1-l/bwWeite()*1.5,.5,2);if((e.piep=(e.piep||0)-dt)<=0&&e.m!=='jagt'){e.piep=.42-Math.min(.3,e.sus*.3);ton('geraet',e.x,e.y+4,e.z,{v:.7,r:1.5+e.sus*.6,ref:40,min:.05})}}else{e.sus=Math.max(0,e.sus-dt*.4);e.weg=(e.weg||0)+dt}
+  elHaelt(e);
   const flug=(x,z,v)=>bwFlug(e,x,z,v,dt),nach=()=>Math.hypot(e.vx,e.vz)>1.5?Math.atan2(-e.vx,-e.vz):e.yaw;let hz=KY+1.75,s;
   if(e.m!=='jagt'&&e.m!=='heim'&&e.m!=='raus'&&e.sus>=1)bwModus(e,'jagt');
   switch(e.m){
