@@ -45,13 +45,14 @@ function bauBunker(id,B){const X=B.x,Z=B.z,G=B.h,Y=G-18,silo=id==='silo',geist=i
   if(geist)H0(-20,Y+12,-38,20,Y+16,-20,CONC);
   L(-18,Y,-36,18,Y+10,-9);if(geist)L(-18,Y+11,-36,18,Y+13,-23);P(-18,Y-1,-36,18,Y-1,-9,DUNKEL);
   L(-6,G,1,6,G+8,12);
-  for(let k=10;k>=-9;k--){const f=Math.max(Y,G-(10-k));L(-3,f,k,3,Math.min(G+8,f+9),k);P(-3,f-1,k,3,f-1,k,STEEL)}
+  // Im Schacht 3 führt nur der Förderkorb nach oben
+  if(id!=='stollen')for(let k=10;k>=-9;k--){const f=Math.max(Y,G-(10-k));L(-3,f,k,3,Math.min(G+8,f+9),k);P(-3,f-1,k,3,f-1,k,STEEL)}
   L(-3,G,13,3,G+8,15);P(-3,G,13,3,G+8,14,STEEL);frei.pop();
   // Dach mit Überstand, Warnstreifen, Lüfter
   P(-9,G+10,-2,9,G+11,17,CONC);huelle.push([-9,G+10,-2,9,G+11,17]);for(let i=-9;i<=9;i++)P(i,G+10,17,i,G+11,17,(i+99)%4<2?GELB:BLACK);
   for(const s of[-1,1])P(s*6-1,G+12,4,s*6+1,G+12,6,STEEL);
   if(id==='stollen'){
-    // Förderhaus neben der alten Treppe. Zugang unten im Norden, oben im Westen.
+    // Förderhaus. Zugang unten im Norden, oben im Westen.
     H0(7,Y-2,-10,17,G+10,9,CONC);
     L(8,Y,-10,16,Y+8,0);L(8,Y,0,16,G+8,8);L(6,G,1,8,G+8,7);
     P(8,Y-1,-10,16,Y-1,8,DUNKEL);
@@ -60,7 +61,7 @@ function bauBunker(id,B){const X=B.x,Z=B.z,G=B.h,Y=G-18,silo=id==='silo',geist=i
     LICHTM.push([X+12,Y+6,Z+1,19,.55,.76,.9],[X+12,G+6,Z+4,17,1,.75,.48])
   }
   // Licht: Streifen in Decke und Treppe
-  for(const x of[-12,0,12])P(x-1,Y+11,-33,x+1,Y+11,-13,NEONB);for(const k of[-1,-6])P(-2,G-(10-k)+10,k,2,G-(10-k)+10,k,NEONB);P(-2,G+9,3,2,G+9,4,NEONB);
+  for(const x of[-12,0,12])P(x-1,Y+11,-33,x+1,Y+11,-13,NEONB);if(id!=='stollen')for(const k of[-1,-6])P(-2,G-(10-k)+10,k,2,G-(10-k)+10,k,NEONB);P(-2,G+9,3,2,G+9,4,NEONB);
   if(silo){// Schacht mit Fenster zum Raum, oben Stahldeckel
     for(let q=Y;q<=G-1;q++)for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++)if(a*a+b*b<=38)V[idx(X+27+a,q,Z-22+b)]=q>=G-2?STEEL:0;
     P(19,Y+2,-27,20,Y+9,-17,DGLASS);for(const a of[-4,4])P(27+a,Y,-23,27+a,Y+1,-21,STEEL);
@@ -75,12 +76,12 @@ function bauBunker(id,B){const X=B.x,Z=B.z,G=B.h,Y=G-18,silo=id==='silo',geist=i
   // Einrichtung bleibt zerstörbar
   const nr=silo?2:3;
   if(geist){geistRaum(X,Y,Z,P,r);schlossNeu({id,name:'Bunker 4: Ohne Schild',pin:'0304',tuer:[X-3,G,Z+13,X+3,G+8,Z+14],m:STEEL,r,feld:[X+5.6,G+5.4,Z+16.02],n:'s',zu:()=>mission<9&&!wiese?'Das Feld ist dunkel. Hier schläft etwas.':''});return}
-  tafelB(X,G+10.4,Z+18.02,'s',13,1.6,'BUNKER '+nr+' · THORN BERGBAU',{bg:'#d9a21b',fg:'#14120e'});
+  tafelB(X,G+10.4,Z+18.02,'s',13,1.6,silo?'BUNKER 2 · THORN BERGBAU':'CRYO-07 · FÖRDERSCHACHT 3',{bg:'#d9a21b',fg:'#14120e'});
   if(silo){tisch(X-4,Y,Z-35,[['regler','siloz','Raketenziel',{kurz:'Ziel',v:0,st:1/7,txt:v=>SILOZ[Math.round(v*7)][0]}],['hebel','siloscharf','Zündschlüssel',{kurz:'Schlüssel',c:[1,.75,.1]}],['knopf','silostart','RAKETE STARTEN',{kurz:'Start',c:[1,.05,.03],sperr:()=>(HABE.silo_n||0)>2?'Drei Raketen, drei Krater. Der Schacht ist leer.':RAKETE.some(q=>q.atom)?'Eine nach der anderen.':strom()||(pv('siloscharf')?'':'Erst den Zündschlüssel umlegen.'),f:siloStart}]]);
     tafelB(X,Y+9.3,Z-35.98,'s',16,1.3,'EINE FÜR JEDEN, DER IHN GESEHEN HAT',{bg:'#1c2022',fg:'#ff8c5a'})}
   else{tisch(X-4,Y,Z-35,[['regler','gang','Stollen wählen',{kurz:'Stollen',v:0,st:1/3,txt:v=>GAENGE[Math.round(v*3)][0]}],['hebel','gangscharf','Zündkreis schließen',{kurz:'Zündkreis',c:[1,.75,.1]}],['knopf','gangzuend','STOLLEN SPRENGEN',{kurz:'Sprengen',c:[1,.05,.03],sperr:()=>HABE['gang_'+Math.round(pv('gang')*3)]?'Diesen Stollen gibt es nicht mehr.':strom()||(pv('gangscharf')?'':'Erst den Zündkreis schließen.'),f:stollenLos}]]);
-    tafelB(X,Y+9.3,Z-35.98,'s',16,1.3,'WENN ER KOMMT, ZIEHT IHM DEN BODEN WEG',{bg:'#1c2022',fg:'#ff8c5a'});
-    for(const[x,z]of[[-15,-31],[-15,-14],[11,-31],[11,-17]]){P(x,Y,z,x+4,Y+3,z+4,CRATE);P(x+1,Y+4,z+1,x+3,Y+5,z+3,RED)}}
+    tafelB(X,Y+9.3,Z-35.98,'s',16,1.3,'SPRENGKREIS STOLLEN 3 · NUR MIT FREIGABE',{bg:'#1c2022',fg:'#ff8c5a'});
+    for(const[x,z]of[[-15,-31],[-15,-14],[11,-31],[11,-25]])P(x+1,Y,z+1,x+3,Y+3,z+3,DUNKEL)}
   schlossNeu({id,name:silo?'Bunker 2: Raketensilo':'Bunker 3: Die Stollen',pin:silo?'2406':'8052',tuer:[X-3,G,Z+13,X+3,G+8,Z+14],m:STEEL,r,feld:[X+5.6,G+5.4,Z+16.02],n:'s'})}
 // Alte Spielstände bringen in veränderten Abschnitten den Zustand vor dem Bunker mit. Fehlt die Hülle, wird der Bunker neu gesetzt
 function schlossNachLaden(){for(const r of PZ){if(r.werk)continue;let n=0;for(let i=0;i<r.m.length;i++)if(r.m[i]&&!V[idx(r.x0+i%r.w,r.y0+(i/(r.w*r.d)|0),r.z0+((i/r.w|0)%r.d))])n++;
@@ -99,12 +100,12 @@ function tuerAuf(l){if(!l||HABE['auf_'+l.id])return;const t=l.tuer;HABE['auf_'+l
   ton('pin_auf',...l.feld,{v:.8,str:0});ton('bunkertuer',(t[0]+t[3])/2,t[1]+4,(t[2]+t[5])/2,{v:1.4,ref:45,str:.04});
   // Die Tür fährt nach oben weg
   const n=t[4]-t[1]+1;for(let k=0;k<n;k++)spaeter(.25+k*.11,()=>{if(!HABE['auf_'+l.id])return;const a=[t[0],t[1]+k,t[2],t[3],t[1]+k,t[5]];box(...a,0);markBox(...a);if(k%3===0)ton('schlag_metall',a[0],a[1],a[2],{v:.5,r:.5})});
-  merk(l.name,{raum:'Innen hängt für jede Waffe ein Schild: „Gegen ihn.“',bombe:'Thorn hat eine Atombombe unter die eigene Stadt gelegt. So groß war die Angst.',silo:'Drei Raketen, acht Ziele, ein Schlüssel.',stollen:'Das ganze Tal ist unterhöhlt und verdrahtet.',geist:'Drei Schichten Beton und ein Kabel so dick wie dein Arm. Unten summt jemand.'}[l.id])}
+  merk(l.name,{raum:'Innen hängt für jede Waffe ein Schild: „Gegen ihn.“',bombe:'Thorn hat eine Atombombe unter die eigene Stadt gelegt. So groß war die Angst.',silo:'Drei Raketen, acht Ziele, ein Schlüssel.',stollen:'Das ganze Tal ist unterhöhlt und verdrahtet.',kryogen:'Die Wartung hat den Code nie geändert. Es ist das Jahr, in dem sie dich eingefroren haben.',geist:'Drei Schichten Beton und ein Kabel so dick wie dein Arm. Unten summt jemand.'}[l.id])}
 function feldAuf(l){if(drive||DLG||KAM.an)return;if(Math.hypot(l.feld[0]-pl.x,l.feld[2]-pl.z)>18){say('Dafür musst du davorstehen.',2);return}if(HACK.l===l){say('Das Gerät arbeitet noch. '+HACK.n+' von 4 Ziffern.',2);return}
   PINF.an=l;PINF.z='';mouse=false;$('#pin').style.display='block';feldText()}
 function feldZu(){PINF.an=null;$('#pin').style.display='none'}
 function feldText(s){const l=PINF.an;if(!l)return;$('#pin b').textContent=l.name;const c=$('#pin div');c.textContent='';for(let i=0;i<4;i++){const e=document.createElement('i');e.textContent=PINF.z[i]||'';c.append(e)}
-  $('#pin').className=s||'';$('#pin p').textContent=s==='falsch'?'Falsch.':HABE['pin_'+l.id]?'Du kennst den Code: '+l.pin:'Den Code kennt jemand. Oder dein Gerät findet ihn.'}
+  $('#pin').className=s||'';$('#pin p').textContent=s==='falsch'?'Falsch.':HABE['pin_'+l.id]?'Du kennst den Code: '+l.pin:l.id==='kryogen'?'Nur Wartung. Das Terminal weiß, wer hier Dienst hatte.':'Den Code kennt jemand. Oder dein Gerät findet ihn.'}
 // true: Taste ist verbraucht
 function schlossTaste(code,wdh){const l=PINF.an;if(!l)return false;if('KeyW KeyA KeyS KeyD'.includes(code)){if(!wdh)feldZu();return false}if(wdh)return true;const d=/^(?:Digit|Numpad)(\d)$/.exec(code);
   if(d&&PINF.z.length<4){PINF.z+=d[1];ton('pin_taste',undefined,0,0,{v:.5,r:.85+d[1]*.04,str:0});l.pult.p=1;feldText();if(PINF.z.length===4)feldPruef()}
@@ -113,7 +114,7 @@ function schlossTaste(code,wdh){const l=PINF.an;if(!l)return false;if('KeyW KeyA
 function feldPruef(){const l=PINF.an;if(PINF.z===l.pin){pinFund(l.id,true);feldZu();say('Grünes Licht.',2);tuerAuf(l);return}
   PINF.z='';ton('pin_falsch',undefined,0,0,{v:.6,str:0});l.rot=performance.now()+900;feldText('falsch');if(++PINF.falsch%3===0){anlocken(l,110);funk('„Am Zahlenfeld hat sich einer dreimal vertippt. Sieh mal nach.“',3)}}
 /* Das Gerät klemmt sich an und findet eine Ziffer nach der anderen. Es piept, und das hört man */
-function hackLos(l){feldZu();if(HACK.l){say('Dein Gerät hängt noch an: '+HACK.l.name+'.',3);return}HACK.l=l;HACK.n=0;HACK.t=0;ton('relais',undefined,0,0,{v:1});ton('schlag_metall',undefined,0,0,{v:.35,r:1.6});say('Das Gerät arbeitet allein. Es piept. Wer in der Nähe steht, kommt nachsehen.',4)}
+function hackLos(l){feldZu();if(l.id==='kryogen'&&!HABE.wach){say('Du hast nichts bei dir, womit du das knacken könntest.',3);return}if(HACK.l){say('Dein Gerät hängt noch an: '+HACK.l.name+'.',3);return}HACK.l=l;HACK.n=0;HACK.t=0;ton('relais',undefined,0,0,{v:1});ton('schlag_metall',undefined,0,0,{v:.35,r:1.6});say('Das Gerät arbeitet allein. Es piept. Wer in der Nähe steht, kommt nachsehen.',4)}
 function anlocken(l,r){const[x,,z]=l.feld;for(const e of foes)if(e.hp>0&&!e.ziv&&!e.boss&&!e.auf&&e.alert<=0&&Math.hypot(e.x-x,e.z-z)<r&&Math.abs(e.y-l.feld[1])<22){e.sus=20;e.tx=x+(R()-.5)*8;e.tz=z+PN[l.n][2]*5+(R()-.5)*4;e.wait=0;e.way=null}}
 function hackStep(dt){const h=HACK,l=h.l;if(!l)return;if(HABE['auf_'+l.id]){h.l=null;return}h.t+=dt;h.p=(h.p||0)-dt;for(let i=h.n;i<4;i++)h.z[i]=R()*10|0;if(h.p<0){h.p=.17;ton('geraet',...l.feld,{v:.55,r:.9+h.n*.12,ref:26})}
   if(h.t>(HABE.akku?1:1.7)){h.t=0;h.z[h.n]=+l.pin[h.n];h.n++;ton('pin_auf',...l.feld,{v:.7,r:.8+h.n*.08,str:0,ref:40});anlocken(l,75);if(h.n===4){h.l=null;pinFund(l.id,true);say('Geknackt: '+l.pin+'. Das Gerät springt dir zurück in die Hand.',4);tuerAuf(l)}}}

@@ -1,5 +1,5 @@
 'use strict';
-/* Fahren mit allen Autos, Truck mit Seilwinde und Fahrstuhl. Nutzt die Physik aus schutt.html.
+/* Fahren mit allen Autos, Truck mit Seilwinde und Fahrstuhl. Nutzt die Physik aus memento-mori.html.
    WAGEN enthält jedes Fahrzeug F: T Tafel, b Körper, S Fahrwerk, A Schaden. nimmAuto(F) macht eins zum aktuellen, danach
    zeigen wg, TS, VC, AU, vf und steer darauf. akt ist der gefahrene Wagen, truck bleibt immer der Truck der Geschichte. */
 let wg=null,akt=null,AU=null,truck=null,VC=null,drive=false,rope=null,steer=0,ramT=0,camT=0,eng=null;

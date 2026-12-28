@@ -25,11 +25,13 @@ void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05
   if(uFok.z>.001){vec2 k=t*2.-1.;vec4 q=uAlt*vec4(uCa+(uF+uRr*k.x+uUu*k.y)*z,1.);if(q.w>.3){vec2 g=(t-(q.xy/q.w*.5+.5))*uFok.z;float l=length(g);g*=min(1.,.03/max(l,1e-5));if(l>.0008){vec3 s=c;float w=1.,j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5;for(int i=0;i<6;i++){vec2 e=clamp(t+g*((float(i)+.5+j)/6.-.5),0.,1.);if(texture(uD,e).r<.06)continue;s+=min(texture(uA,e).rgb,vec3(3.));w+=1.;}c=s/w;}}}
   if(uFok.x>.001){float R=min(abs(z-uFok.y)/max(z,1.),1.)*uFok.x*.006;vec3 s=c;float w=1.;for(int i=0;i<28;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/28.);vec2 e=clamp(t+vec2(cos(a)*.5625,sin(a))*q*R,0.,1.);float z2=lin(texture(uD,e).r);if(z2<z*.8&&abs(z2-uFok.y)/z2*uFok.x*.006<q*R)continue;s+=min(texture(uA,e).rgb,vec3(4.));w+=1.;}c=s/w;}}}
  // Kältesaal. Tiefenabhängiger Dunst und Reflexe der Lichtleisten auf dem nassen Boden.
- if(abs(uCa.x-212.5)<53.&&abs(uCa.z-850.5)<15.&&uCa.y<23.&&uCa.y>12.){
+ // Entscheidend ist, wo der Bildpunkt liegt, nicht wo man steht. Sonst springt der Boden beim Durchqueren einer Tür um.
+ if(abs(uCa.x-230.)<82.&&abs(uCa.z-858.)<50.&&uCa.y<48.&&uCa.y>11.){
    vec2 v=t*2.-1.;vec3 ray=uF+uRr*v.x+uUu*v.y;
    float z=lin(texture(uD,t).r);
    vec3 p=uCa+ray*z-vec3(243.5,12.,850.5);
-   if(z>.45&&abs(p.x+32.)<53.&&abs(p.z)<15.){
+   if(z>.45&&abs(p.x+32.)<53.&&p.z>-35.&&p.z<53.&&p.y>-.6&&p.y<11.6){
+     float saal=step(abs(p.z),15.);
      float strip=abs(abs(p.z)-6.);
      float x=mod(p.x,8.)-4.;
      float frost=sin(p.x*3.+sin(p.z*4.))+sin(p.z*2.7+p.x)+.4*sin(11.*p.z+sin(7.*p.x));
@@ -41,7 +43,7 @@ void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05
        vec3 rr=reflect(ray,vec3(0.,1.,0.));
        vec3 hit=p+rr*(9.48/max(rr.y,.01));
        float dx=mod(hit.x+frost*.38,8.)-4.,dz=abs(hit.z)-5.+.14*frost;
-       float lamp=exp(-.18*dx*dx-1.6*dz*dz)*step(abs(hit.x+32.),48.);
+       float lamp=exp(-.18*dx*dx-1.6*dz*dz)*step(abs(hit.x+32.),48.)*saal;
        float sides=exp(-.53*strip*strip-.21*x*x);
        c=mix(c*.58,cold*.19,.28*water)+cold*(.18+.59*water)*(lamp+.72*sides);
      }

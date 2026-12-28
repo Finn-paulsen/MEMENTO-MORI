@@ -108,7 +108,7 @@ function riInit(){
     schild:SCHILD_MESH,
     loesch:LOESCH_MESH,
     mech:MECH_MESH,erster:ERSTER_MESH,nacht:NACHT_MESH,drohne:DROHNE_MESH,
-    gewehr:GEWEHR_MESH,tastenfeld:TASTENFELD_MESH,kapsel:KAPSEL_MESH,mine:MINE_MESH,kapseltuer:KAPSELTUER_MESH,kapselkaputt:KAPSELKAPUTT_MESH,hackgeraet:HACKGERAET_MESH,rakete:RAKETE_MESH,
+    gewehr:GEWEHR_MESH,tastenfeld:TASTENFELD_MESH,kapsel:KAPSEL_MESH,mine:MINE_MESH,kapseltuer:KAPSELTUER_MESH,kapselkaputt:KAPSELKAPUTT_MESH,titanrahmen:TITANRAHMEN_MESH,titantuer:TITANTUER_MESH,titanrad:TITANRAD_MESH,aggregat:AGGREGAT_MESH,schwungrad:SCHWUNGRAD_MESH,terminal:TERMINAL_MESH,schaltschrank:SCHALTSCHRANK_MESH,spind:SPIND_MESH,kiste:KISTE_MESH,tank:TANK_MESH,wartungstor:WARTUNGSTOR_MESH,hackgeraet:HACKGERAET_MESH,rakete:RAKETE_MESH,
     tafel:TAFEL_MESH,
     ramme:RAMME_MESH};
 }

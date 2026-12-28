@@ -3,7 +3,7 @@
    Dieser Inhalt ersetzt den bisherigen Kryo-Inhalt fuer die aktuelle MEMENTO-MORI-Kopie.
 */
 // Der Stand liegt in HABE und wird deshalb mit dem Spielstand gesichert und bei "Neues Spiel" gelöscht
-const BV={open:false,k12:null,state:{
+const BV={open:false,teil:{},sel:1,k12:null,state:{
   get capsule12(){return HABE.bv_capsule12||null},set capsule12(v){HABE.bv_capsule12=v},
   get terminal(){return !!HABE.bv_term},set terminal(v){HABE.bv_term=v}}};
 
@@ -38,9 +38,10 @@ const BV_KAPS=[
    Silent Ward  x -83..-16  Kapsel 1 am Westende, 2 bis 8 im Norden, 9 bis 16 im Süden, Terminal im Norden bei x=-20
    Vorraum      x -13..19   Türen zu Ostnische, Generatorraum und Sicherheitsraum, TITAN-Gate im Osten
    Ostnische    x -26..-3   z 17..51   Kapseln 17 bis 24
-   Generator    x 0..17     z 17..36   Notstromhebel
-   Sicherheit   x 0..17     z -34..-17 */
-const BV_TX=-20,BV_RAUM={nische:[-26,17,-3,51],generator:[0,17,17,36],sicher:[0,-34,17,-17]},
+   Generator    x 0..17     z 17..51   hinter einer Wartungstür mit Code, Aggregat und Schaltschrank
+   Sicherheit   x 0..17     z -34..-17 Spind mit Sicherung und Hammer
+   Ablauf: Terminal -> Akte 04 (Code) -> Sicherheitsraum (Sicherung) -> Generatorraum -> TITAN-Gate -> Förderkorb */
+const BV_TX=-20,BV_RAUM={nische:[-26,17,-3,51],generator:[0,17,17,51],sicher:[0,-34,17,-17]},
   // Durchgänge: x0, z0, x1, z1
   BV_TUER=[[-12,15,-7,16],[6,15,11,16],[6,-16,11,-15]];
 function bvPositions(n){
@@ -67,69 +68,104 @@ BV.k12=KAPS.find(k=>k.n===12);
 const bvSuche=()=>!BV.state.terminal||!BV.state.capsule12;
 const bvZiel=()=>BV.state.terminal?{x:BV.k12.x+4,y:KY+5,z:BV.k12.z+PN[BV.k12.s][2]*3}:{x:KX+BV_TX,y:KY+5,z:KZ-9};
 
+/* --------------------------------------------------- ASCENSION-Terminal
+   Links ein Plan der Anlage mit allen Kapseln an ihrem echten Platz, rechts die Akte. Klick oder Pfeiltasten wählen, E schließt */
+const BV_AKTE={
+  1:['Freigabe zum Wecken: nur durch THE SEVEN, einstimmig.','Eingelagert 2079. Das Feld „Name“ wurde nachträglich geleert.'],
+  2:['Hat die letzte Schicht gefahren und sich danach selbst eingelagert.'],
+  3:['Letzter Eintrag: „07-A träumt. Das dürfte er nicht.“'],
+  4:['Letzte Wartung am Notstromaggregat N-07, 2081. Hauptsicherung ausgebaut, Ersatz im Spind im Sicherheitsraum.','Vermerk: „Code am Generatorraum bleibt <mark>2079</mark>. Das Jahr, in dem 07-A kam. Merkt sich jeder.“'],
+  5:['Keine Herkunft hinterlegt.'],6:['Bergmann. Stollen drei wurde nach seinem Trupp benannt.'],
+  7:['Kapsel leer. Kein Öffnungsprotokoll. Laut System fehlt niemand.'],8:['Zugriff auf Forschungsnotizen gesperrt.'],
+  9:['Anomalie: Das Protokoll sagt Tod 2081. Der lokale Medienindex enthält eine Aufnahme aus 2142.'],
+  10:['Sensoren antworten nicht. Gewicht in der Kapsel: vorhanden.'],11:['Letzte Abfrage der Akte: heute.'],
+  12:['Risiko unbestimmt. Energie unzureichend. Medizinische Freigabe verweigert.'],
+  13:['Wachdienst, Saal A.'],14:['Hat Kapsel 12 zuletzt untersucht.'],15:['Teile der Persönlichkeit wurden gelöscht. Von innen.'],16:['Keine Angaben.'],
+  17:['Militärische Freigabe erforderlich.'],18:['Militärische Freigabe erforderlich.'],19:['Antwortet auf Fragen, bevor sie gestellt werden.'],
+  20:['Biologisches Alter: nicht bestimmbar.'],21:['Zugriff verweigert. Dieser Versuch wurde gemeldet.'],22:['Keine Auffälligkeiten.'],23:['Kein Herzschlag. Stabil seit 2090.'],24:['Verschluss auf Anweisung. Anweisung nicht auffindbar.']};
+// Farbklasse je Kapsel: ok, warn, weg, rot, zu
+const bvArt=n=>n===7?'weg':n===12?'rot':n===21||n===24?'zu':[4,9,10,15,19].includes(n)?'warn':n===1?'ich':'ok';
+const BV_FARBE={ok:'#6fe3e6',warn:'#ffbf57',weg:'#5b7377',rot:'#ff5b4a',zu:'#a77bd8',ich:'#e9fbfb'};
+const bvLage=()=>bvTorAuf()?['TITAN-GATE OFFEN','ok']:HABE.kryo?['NOTSTROM AKTIV','ok']:['RESTENERGIE 4 %','rot'];
+
 function bvTerminalOverlay(){
   let root=document.getElementById('bv-terminal');
   if(root)return root;
-  root=document.createElement('div');
-  root.id='bv-terminal';
+  root=document.createElement('div');root.id='bv-terminal';
+  let karte='';
+  const raum=(a,b,c,d,t,x,y)=>`<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}"/><text x="${x??(a+c)/2}" y="${y??(b+d)/2}">${t}</text>`,R=BV_RAUM;
+  karte+=raum(-84,-15,-14,16,'SILENT WARD',-50,1.2)+raum(-14,-15,20,16,'VORRAUM',3,1.2);
+  karte+=raum(R.nische[0],16,R.nische[2]+1,R.nische[3]+1,'OSTNISCHE',-38,35)+raum(0,16,18,52,'AGGREGAT')+raum(0,-35,18,-15,'SICHERHEIT');
+  karte+=`<path class="tor" d="M20.6-5V6"/><path class="tuer" d="M-15.5 0h3M-10 16h4M7 16h4M7-15h4"/><text x="26" y="1.6" class="gate" transform="rotate(90 25 .5)">TITAN-GATE</text>`;
+  for(const[n]of BV_KAPS){const[x,z]=bvPositions(n),a=x-KX+.5,b=z-KZ+.5;karte+=`<g class="kap ${bvArt(n)}" data-n="${n}"><rect x="${a-3}" y="${b-3}" width="6" height="6" rx="1.2"/><text x="${a}" y="${b+1.1}">${String(n).padStart(2,'0')}</text></g>`}
   root.innerHTML=`<style>
-#bv-terminal{position:fixed;inset:6vh 7vw;background:#071018f2;border:1px solid #77d8db;box-shadow:0 0 60px #000;color:#d8f6f5;font:14px Consolas,monospace;z-index:10000;display:none;padding:20px;box-sizing:border-box;grid-template:auto 1fr/3fr 2fr;gap:14px 20px}
-#bv-terminal header{grid-column:1/3;display:flex;justify-content:space-between;align-items:start}
-#bv-terminal h2{margin:0 0 4px;color:#88ffff}#bv-terminal .sub{color:#83a7ac}
-#bv-terminal .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;align-content:start}
-#bv-terminal button{font:13px Consolas,monospace;padding:7px 9px;text-align:left;white-space:pre-line;background:#0c2029;color:#d8f6f5;border:1px solid #31545a;cursor:pointer}
-#bv-terminal button:hover{background:#173943;border-color:#88ffff}#bv-terminal .active{border-color:#e1b65b}
-#bv-terminal .detail{border-left:1px solid #31545a;padding-left:18px;color:#b9d0d1;line-height:1.55;overflow:auto}
-#bv-terminal .k12{border:1px solid #d9aa54;padding:12px}
-#bv-terminal .k12 button{display:block;width:100%;margin-top:10px;color:#071018;background:#d9aa54}</style>
-<header><div><h2>ASCENSION // CRYO-07</h2><div class="sub">24 CAPSULE INDEX · LOCAL ACCESS · 2194-03-17</div></div><button id="bv-zu">Schließen (E)</button></header><div class="grid"></div><div class="detail">Eintrag auswählen.</div>`;
+#bv-terminal{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:radial-gradient(#04090ce0,#000000f7);font:15px/1.5 Bahnschrift,"Segoe UI",sans-serif;color:#c4e6e6}
+#bv-terminal .glas{position:relative;width:min(1240px,94vw);height:min(760px,90vh);box-sizing:border-box;padding:26px 32px 20px;display:grid;grid-template:auto 1fr auto/minmax(0,1.55fr) minmax(300px,1fr);gap:18px 30px;overflow:hidden;border-radius:22px;background:radial-gradient(120% 110% at 50% 40%,#0b2229,#051014 72%);box-shadow:0 0 0 2px #1d3238,0 0 0 13px #10191c,0 0 0 15px #2b3c41,0 0 90px #1b7d8544,inset 0 0 90px #000b}
+#bv-terminal .glas:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0003 2px 4px)}
+#bv-terminal header{grid-column:1/3;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #24484e;padding-bottom:12px}
+#bv-terminal h2{margin:0;font-size:27px;font-weight:600;letter-spacing:.2em;color:#eafcfc}
+#bv-terminal header span{color:#7fa5a8}#bv-terminal header .lage{margin-left:auto;font-weight:600}
+#bv-terminal .ok{--f:#6fe3e6}#bv-terminal .warn{--f:#ffbf57}#bv-terminal .weg{--f:#5b7377}#bv-terminal .rot{--f:#ff5b4a}#bv-terminal .zu{--f:#a77bd8}#bv-terminal .ich{--f:#e9fbfb}
+#bv-terminal .lage,#bv-terminal .status{color:var(--f)}
+#bv-terminal .plan{min-height:0;display:flex;flex-direction:column}
+#bv-terminal svg.karte{flex:1;min-height:0;width:100%}
+#bv-terminal .karte>rect{fill:#0a1d2380;stroke:#2f5a61;stroke-width:.5}#bv-terminal .karte text{font-size:2.6px;fill:#5f8a8f;text-anchor:middle;letter-spacing:.06em}
+#bv-terminal .tor{stroke:#ff5b4a;stroke-width:1.8;fill:none}#bv-terminal.offen .tor{stroke:#6fe3e6}#bv-terminal .tuer{stroke:#9fd6d9;stroke-width:1.1;fill:none}
+#bv-terminal .kap{cursor:pointer}#bv-terminal .kap rect{fill:#0d272e;stroke:var(--f);stroke-width:.45}#bv-terminal .kap text{fill:var(--f);font-size:3.1px;letter-spacing:0;font-weight:600}
+#bv-terminal .kap:hover rect{fill:#1b4650}#bv-terminal .kap.an rect{fill:var(--f);stroke-width:1}#bv-terminal .kap.an text{fill:#041013}
+#bv-terminal .kap.weg rect{stroke-dasharray:1 .8}#bv-terminal .kap.rot:not(.an) rect{animation:bvpuls 1.3s infinite}@keyframes bvpuls{50%{fill:#5a1512}}
+#bv-terminal .leg{display:flex;flex-wrap:wrap;gap:4px 20px;color:#86abad;font-size:14px}#bv-terminal .leg i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;background:var(--f)}
+#bv-terminal .akte{min-height:0;overflow:hidden auto;scrollbar-color:#2f5a61 #0000;border-left:1px solid #24484e;padding-left:28px;display:flex;flex-direction:column;gap:12px}
+#bv-terminal .nr{font-size:66px;line-height:.9;font-weight:600;color:var(--f)}#bv-terminal .name{font-size:25px;line-height:1.2;color:#f0fdfd}
+#bv-terminal dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 16px}#bv-terminal dt{color:#6f979a}#bv-terminal dd{margin:0}
+#bv-terminal canvas{position:static;display:block;flex:none;width:100%;height:74px;background:#041013;border:1px solid #1e3d43;border-radius:4px}
+#bv-terminal .akte p{margin:0;color:#d6eded;max-width:46ch}#bv-terminal mark{background:#ffbf57;color:#0a1315;padding:0 6px;font-weight:700}
+#bv-terminal .wahl{display:grid;gap:8px;margin-top:2px}
+#bv-terminal button{font:600 15px Bahnschrift,"Segoe UI",sans-serif;padding:11px 14px;text-align:left;cursor:pointer;color:#ffd9d4;background:#3a1411;border:1px solid #ff5b4a;border-radius:4px}#bv-terminal button.still{color:#cbe6e7;background:#0e2930;border-color:#4b7d84}
+#bv-terminal button:hover{filter:brightness(1.35)}#bv-terminal button:focus-visible{outline:2px solid #fff}
+#bv-terminal footer{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24484e;padding-top:12px;color:#86abad}
+</style><div class="glas"><header><h2>ASCENSION</h2><span>CRYO-07, Saal A. 17. März 2194</span><span class="lage"></span></header>
+<div class="plan"><svg class="karte" viewBox="-87 -37 118 92">${karte}</svg><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
+<div class="akte"></div><footer><span>Kapsel anklicken oder mit den Pfeiltasten blättern</span><button id="bv-zu" class="still">Terminal verlassen (E)</button></footer></div>`;
   document.body.append(root);
   root.querySelector('#bv-zu').onclick=()=>bvTerminalClose();
-  const grid=root.querySelector('.grid');
-  for(const[k,name,group,status]of BV_KAPS){
-    const b=document.createElement('button');
-    b.textContent=`${String(k).padStart(2,'0')}  ${name}\n${group} · ${status}`;
-    b.onclick=()=>bvTerminalSelect(k,b);
-    grid.append(b);
-  }
+  for(const g of root.querySelectorAll('.kap'))g.onclick=()=>{ton('klick',undefined,0,0,{v:.5});bvTerminalSelect(+g.dataset.n)};
   return root;
 }
 
-function bvTerminalSelect(n,b){
-  const root=document.getElementById('bv-terminal');
-  root.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-  if(b)b.classList.add('active');
-  const data=BV_KAPS.find(v=>v[0]===n);
-  const detail=root.querySelector('.detail');
-  let html=`<b>KAPSEL ${String(n).padStart(2,'0')}</b><br>${data[1]}<br>Gruppe: ${data[2]}<br>Status: ${data[3]}<br><br>`;
-  if(n===9)html+=`<b>ANOMALIE:</b> Protokoll sagt Tod 2081. Lokaler Medienindex enthält eine Aufnahme aus 2142.`;
+function bvTerminalSelect(n){
+  const root=bvTerminalOverlay(),d=BV_KAPS[n-1],art=bvArt(n),w=BV.state.capsule12;BV.sel=n;
+  root.querySelectorAll('.kap').forEach(g=>g.classList.toggle('an',+g.dataset.n===n));
+  let h=`<div class="nr ${art}">${String(n).padStart(2,'0')}</div><div class="name">${d[1]}</div>
+<dl><dt>Gruppe</dt><dd>${d[2]}</dd><dt>Status</dt><dd class="status ${art}">${d[3].replace(/^(STASIS|STATUS): /,'')}</dd></dl><canvas width="640" height="148"></canvas>`;
+  for(const s of BV_AKTE[n]||[])h+=`<p>${s}</p>`;
   if(n===12){
-    const w=BV.state.capsule12;
-    html+=`<div class="k12">POTENTIAL COMPANION / EINGRIFF KRITISCH<br>Risiko: unbestimmt · Energie: unzureichend · medizinische Freigabe: verweigert`;
-    if(w)html+=`<br><br><b>Gespeichert: ${w==='rescue'?'Rettung riskieren.':'Vorläufig nicht öffnen.'}</b>`;
-    if(w!=='rescue')html+=`<button id="bv-rescue">RETTUNG RISKIEREN</button>`;
-    if(!w)html+=`<button id="bv-delay">VORLÄUFIG NICHT ÖFFNEN</button>`;
-    html+=`</div>`;
+    if(w)h+=`<p><b>Gespeichert: ${w==='rescue'?'Rettung riskieren.':'Vorläufig nicht öffnen.'}</b> ${w==='rescue'?'Die medizinische Sperre bleibt aktiv, die Werte schwanken.':'Der Zugang bleibt später möglich.'}</p>`;
+    h+='<div class="wahl">'+(w!=='rescue'?'<button id="bv-rescue">Rettung riskieren</button>':'')+(w?'':'<button id="bv-delay" class="still">Vorläufig nicht öffnen</button>')+'</div>';
   }
-  detail.innerHTML=html;
-  for(const[id,w]of[['#bv-rescue','rescue'],['#bv-delay','delay']]){const b=detail.querySelector(id);if(b)b.onclick=()=>bvK12Decision(w)}
+  const a=root.querySelector('.akte');a.innerHTML=h;a.scrollTop=0;
+  for(const[id,v]of[['#bv-rescue','rescue'],['#bv-delay','delay']]){const b=a.querySelector(id);if(b)b.onclick=()=>bvK12Decision(v)}
+  if(n===4)pinFund('kryogen');
+}
+// Herzschlag im Eis: sehr langsam. Leere und gesperrte Kapseln haben keinen
+function bvPuls(){
+  if(!BV.open)return;requestAnimationFrame(bvPuls);
+  const c=document.querySelector('#bv-terminal canvas');if(!c)return;
+  const g=c.getContext('2d'),W0=c.width,H0=c.height,n=BV.sel,art=bvArt(n),t=performance.now()*.001,takt=n===12?.9:n===1?1.2:2.6+n%5*.3,tot=art==='weg'||n===23||n===10;
+  g.clearRect(0,0,W0,H0);g.strokeStyle='#12303a';g.lineWidth=1;g.beginPath();for(let x=0;x<W0;x+=32){g.moveTo(x,0);g.lineTo(x,H0)}for(let y=10;y<H0;y+=32){g.moveTo(0,y);g.lineTo(W0,y)}g.stroke();
+  g.strokeStyle=BV_FARBE[art];g.lineWidth=3;g.beginPath();
+  for(let x=0;x<=W0;x+=3){const q=((t-(W0-x)/150)/takt%1+1)%1*takt,s=n===12?Math.sin(t*3+x*.01)*5:0;let y=tot?0:art==='zu'?(Math.sin(x*12.9+Math.floor(t*12)*7)*18):Math.exp(-(((q-.2)/.035)**2))*14-Math.exp(-(((q-.32)/.018)**2))*58+Math.exp(-(((q-.38)/.02)**2))*24-Math.exp(-(((q-.6)/.06)**2))*12;g.lineTo(x,H0*.58+y+s)}
+  g.stroke();
 }
 
 function bvSave(){merke();setGoal()}
-function bvK12Decision(choice){
-  BV.state.capsule12=choice;
-  bvSave();
-  const detail=document.querySelector('#bv-terminal .detail');
-  detail.innerHTML=choice==='rescue'
-    ?'<b>Entscheidung gespeichert: Kapsel 12 riskant retten.</b><br>Medizinische Sperre bleibt aktiv. Die Anlage meldet instabile Parameter.'
-    :'<b>Entscheidung gespeichert: Kapsel 12 vorläufig nicht öffnen.</b><br>Der Zugang bleibt später möglich.';
-}
+function bvK12Decision(choice){BV.state.capsule12=choice;bvSave();ton('relais',undefined,0,0,{v:.8});bvTerminalSelect(12)}
 
 function bvTerminalOpen(n=1){
-  const root=bvTerminalOverlay();
+  const root=bvTerminalOverlay(),l=bvLage(),e=root.querySelector('.lage');
   BV.open=true;BV.state.terminal=true;bvSave();
-  root.style.display='grid';
-  bvTerminalSelect(n,root.querySelectorAll('.grid button')[n-1]);
+  e.textContent=l[0];e.className='lage '+l[1];root.classList.toggle('offen',bvTorAuf());
+  root.style.display='grid';bvTerminalSelect(n);requestAnimationFrame(bvPuls);
   // Erst anhalten, dann die Maus freigeben. Sonst klappt das Pausenmenü auf
   running=false;mouse=false;for(const k in keys)keys[k]=false;
   if(document.pointerLockElement)document.exitPointerLock();
@@ -140,12 +176,23 @@ function bvTerminalClose(){
   BV.open=false;start();
 }
 
-// Läuft vor der Tastenabfrage in schutt.html. stopImmediate verhindert, dass E das Terminal gleich wieder öffnet
+// Läuft vor der Tastenabfrage in memento-mori.html. stopImmediate verhindert, dass E das Terminal gleich wieder öffnet
 document.addEventListener('keydown',e=>{
   if(!BV.open)return;
   e.stopImmediatePropagation();
-  if(!e.repeat&&['Escape','KeyQ','KeyE'].includes(e.code)){e.preventDefault();bvTerminalClose()}
+  if(!e.repeat&&['Escape','KeyQ','KeyE'].includes(e.code)){e.preventDefault();bvTerminalClose();return}
+  const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.code];if(s){e.preventDefault();bvTerminalSelect((BV.sel-1+s+24)%24+1)}
 });
+// Bildschirm am Gerät: derselbe Plan in klein, mit wanderndem Suchstrahl
+function bvSchirm(g,w,h){
+  g.fillStyle='#04161b';g.fillRect(0,0,w,h);const t=performance.now()*.001,k=w/118,X=x=>(x+87)*k,Y=z=>h*.24+(z+37)*k*.8;
+  g.fillStyle='#e9fbfb';g.font=`600 ${h*.105}px Bahnschrift,sans-serif`;g.textAlign='left';g.textBaseline='middle';g.fillText('ASCENSION',w*.035,h*.1);
+  const l=bvLage();g.fillStyle=BV_FARBE[l[1]];g.font=`600 ${h*.062}px Bahnschrift,sans-serif`;g.textAlign='right';g.fillText(l[0],w*.965,h*.1);
+  g.strokeStyle='#2f6f78';g.lineWidth=2;for(const[a,b,c,d]of[[-84,-15,-14,16],[-14,-15,20,16],[-26,16,-2,52],[0,16,18,52],[0,-35,18,-15]])g.strokeRect(X(a),Y(b),(c-a)*k,(d-b)*k*.8);
+  for(const q of KAPS){const a=bvArt(q.n);if(a==='rot'&&t%1.2<.5)continue;g.fillStyle=BV_FARBE[a];g.fillRect(X(q.x-KX-2.2),Y(q.z-KZ-2.2),5*k,4.4*k)}
+  g.fillStyle='#6fe3e622';g.fillRect(w*(t*.12%1)-w*.06,h*.2,w*.06,h*.8);
+  g.fillStyle='#ffbf57';g.textAlign='left';g.font=`600 ${h*.075}px Bahnschrift,sans-serif`;if(t%1.6<1.1)g.fillText('ZUGRIFF: E',w*.035,h*.9);
+}
 
 // Läuft in bauKryo nach der Halle und vor deren Sicherung. q ist die Panzerung der Halle
 function bvAfterBauKryo(q){
@@ -159,39 +206,85 @@ function bvAfterBauKryo(q){
   for(const[,,I]of R0){box(...I,0);box(I[0],Y-1,I[2],I[3],Y-1,I[5],DUNKEL)}
   for(const[a,b,c,d]of BV_TUER)box(KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
   // Lampen gehen mit dem Notstrom an
-  for(const[x,z]of[[-15,24],[-15,34],[-15,44],[8,22],[8,31],[8,-22],[8,-30]]){const l=[KX+x-2,Y+10,KZ+z,KX+x+2,Y+10,KZ+z];KRYO.lampen.push(l);box(...l,DGLASS)}
-  const tuer=(x,z,n,t,o)=>tafel(KX+x,Y+9.1,KZ+z,n,6.4,.9,t,{at:-1,bg:'#182226',fg:'#ffda7a',e:.9,weit:70,...o});
-  tuer(-9,14.97,'n','OSTNISCHE 17–24');tuer(9,14.97,'n','GENERATORRAUM');tuer(9,-13.97,'s','SICHERHEITSRAUM');
-  // Terminalbucht in der Nordreihe
+  for(const[x,z]of[[-15,24],[-15,34],[-15,44],[8,22],[8,31],[8,40],[8,48],[8,-22],[8,-30]]){const l=[KX+x-2,Y+10,KZ+z,KX+x+2,Y+10,KZ+z];KRYO.lampen.push(l);box(...l,DGLASS)}
+  // Schilder sitzen vorn auf dem Deckenträger
+  const tuer=(x,z,n,t)=>tafel(KX+x,Y+9.5,KZ+z,n,6,.85,t,{at:-1,bg:'#182226',fg:'#ffda7a',e:.9,weit:70});
+  tuer(-9,13.97,'n','OSTNISCHE 17–24');tuer(9,13.97,'n','GENERATORRAUM');tuer(9,-12.97,'s','SICHERHEITSRAUM');
+  schlossNeu({id:'kryogen',name:'CRYO-07: Generatorraum',pin:'2079',tuer:[KX+6,Y,KZ+16,KX+11,Y+8,KZ+16],m:STEEL,r:q,feld:[KX+13.6,Y+5.4,KZ+14.98],n:'n'});
+  // Terminalbucht in der Nordreihe. Der Knopf ist unsichtbar (zahlen), bedient wird der Bildschirm selbst
   const x=KX+BV_TX;
-  box(x-3,Y,KZ-14,x+3,Y+9,KZ-12,DUNKEL);box(x-3,Y,KZ-11,x+3,Y+2,KZ-9,STEEL);
-  pult('knopf','bv_terminal','ASCENSION-Terminal',x+.5,Y+4.2,KZ-10.98,'s',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
-  tafel(x+.5,Y+7,KZ-10.97,'s',6.8,3.7,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
-  // Generatorraum: Block mit Hebel an der Südwand
-  box(KX+2,Y,KZ+24,KX+4,Y+5,KZ+34,STEEL);box(KX+13,Y,KZ+24,KX+15,Y+5,KZ+34,STEEL);box(KX+6,Y,KZ+35,KX+11,Y+8,KZ+36,DUNKEL);
-  pult('hebel','notstrom','CRYO-07 Notstrom',KX+8.5,Y+4.6,KZ+34.98,'n',{kurz:'Notstrom',c:[1,.75,.1],sperr:()=>HABE.kryo?'Der Notstrom läuft.':'',f:notstrom});
-  tafel(KX+8.5,Y+7.3,KZ+34.97,'n',5.6,1.8,'NOTSTROM\nHYDRAULIK / DRUCK / GATE',{at:-1,bg:'#182226',fg:'#ffda7a',weit:70,e:.7});
+  box(x-4,Y,KZ-14,x+4,Y+10,KZ-13,DUNKEL);box(x-3,Y,KZ-12,x+3,Y+2,KZ-11,DUNKEL);
+  pult('knopf','bv_terminal','ASCENSION-Terminal',x+.5,Y+6.6,KZ-11.9,'s',{zahlen:1,schild:{},f:()=>bvTerminalOpen()});
+  tafel(x+.5,Y+6.9,KZ-10.97,'s',5.6,3.5,bvSchirm,{at:-1,weit:75,e:1.25,px:110,neu:420});
+  // Generatorraum: Schaltschrank an der Westwand, das Aggregat davor zeichnet bvBild
+  box(KX,Y,KZ+30,KX,Y+7,KZ+37,DUNKEL);
+  const pa=(typ,id,l,i,o)=>pult(typ,id,l,KX+1.58,Y+4.6,BV_SCHRANK[2]-i*3.25,'e',o);
+  pa('knopf','bv_sicherung','Hauptsicherung',-1,{kurz:'Einsetzen',c:[.75,.8,.85],sperr:()=>HABE.kryo||HABE.bv_drin?'Die Sicherung sitzt.':HABE.bv_sich?'':'Der Halter ist leer. Ersatz müsste im Sicherheitsraum liegen.',f:()=>{HABE.bv_drin=true;merke();ton('schlag_metall',undefined,0,0,{v:.6,r:1.5});say('Die Sicherung rastet ein.',3)}});
+  pa('hebel','bv_sprit','Kraftstoffhahn',0,{kurz:'Kraftstoff',c:[.95,.65,.1],sperr:()=>HABE.kryo?'Der Motor läuft. Lass ihn trinken.':'',f:v=>{HABE.bv_sprit=!!v;merke();if(v){ton('zischen',KX+5,KY+3,KZ+49,{v:.7,ref:25});say('In der Leitung gluckert es.',3)}}});
+  pa('hebel','notstrom','Aggregat starten',1,{kurz:'Start',c:[.3,.9,.4],sperr:()=>HABE.kryo?'Der Notstrom läuft.':!HABE.bv_drin?'Nichts. Links fehlt die Hauptsicherung.':!HABE.bv_sprit?'Der Anlasser dreht, aber es kommt kein Kraftstoff.':'',f:notstrom});
+  for(const[i,n]of['1  SICHERUNG','2  KRAFTSTOFF','3  START'].entries())tafel(KX+1.66,Y+7.25,BV_SCHRANK[2]-(i-1)*3.25,'e',2.5,.75,n,{at:-1,bg:'#d7a11c',fg:'#14181a',weit:60,e:.35});
+  tafel(KX+17.97,Y+7.6,KZ+31,'w',7,2,'NOTSTROMAGGREGAT N-07\nLETZTE WARTUNG 2081',{at:-1,bg:'#182226',fg:'#ffda7a',weit:60,e:.6});
   // Sicherheitsraum: Pult und Bildschirmwand
-  box(KX+3,Y,KZ-31,KX+14,Y+2,KZ-29,STEEL);
+  box(KX+3,Y,KZ-31,KX+14,Y+2,KZ-29,STEEL);box(KX,Y,KZ-27,KX,Y+7,KZ-25,DUNKEL);
+  pult('knopf','bv_spind','Spind der Wartung',KX+1.5,Y+4.8,KZ-25.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.bv_sich?'Leer. Nur noch ein Paar Handschuhe in Größe Kind.':'',f:bvSpind});
   tafel(KX+9,Y+9,KZ-33.97,'s',11,1.2,'SICHERHEITSRAUM   ZUGRIFF / ÜBERWACHUNG',{at:-1,bg:'#1b1820',fg:'#f1e4d3',weit:70,e:.6});
   for(const[i,t,nur]of[['SILENT WARD\n07-A: AKTIV',0],['TITAN-GATE\nVERRIEGELT',1,()=>!bvTorAuf()],['KAM 03\nKEIN SIGNAL',2],['TITAN-GATE\nOFFEN',1,bvTorAuf]].map(a=>[a[1],a[0],a[2]]))tafel(KX+4.2+i*4.8,Y+6,KZ-33.97,'s',4.3,2.8,t,{at:-1,bg:i===2?'#1a0c0c':'#06202a',fg:i===2?'#ff8a70':'#88ffff',weit:60,e:1,...(nur?{nur}:{})});
-  // Durchgänge aus der Panzerung nehmen, Räume für spätere Reparatur sichern
-  for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0);p.v=new Uint8Array(p.m.length);for(let y=p.y0,i=0;y<=p.y1;y++)for(let z=p.z0;z<=p.z1;z++)for(let X=p.x0;X<=p.x1;X++,i++)p.v[i]=V[idx(X,y,z)]}
+  // Durchgänge aus der Panzerung nehmen. Gesichert wird erst, wenn auch die Kapselsockel stehen
+  for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0)}
   for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
+  LICHTM.push(BV.gl=[KX+5,KY+8,KZ+30,24,.3,.1,.05]);
+  return ()=>{for(const[p]of R0){p.v=new Uint8Array(p.m.length);for(let y=p.y0,i=0;y<=p.y1;y++)for(let z=p.z0;z<=p.z1;z++)for(let X=p.x0;X<=p.x1;X++,i++)p.v[i]=V[idx(X,y,z)]}}
+}
+function bvSpind(){HABE.bv_sich=true;ton('leder',undefined,0,0,{v:.7});ton('schlag_metall',undefined,0,0,{v:.5,r:1.3});
+  if(pl.wp<0){pl.has[0]=true;pl.wp=0;weap()}merke();setGoal();say('Eine Hauptsicherung, noch in Wachspapier. Daneben ein Wartungshammer.',5)}
+// Nächster Handgriff bis zum Strom: Titel, Hinweis, Ort
+function bvSchritt(){
+  if(!HABE.auf_kryogen&&!HABE.pin_kryogen)return['Notstrom herstellen','Der Generatorraum ist verriegelt. Im Terminal steht, wer für die Wartung zuständig war.',{x:KX+BV_TX,y:KY+6,z:KZ-10}];
+  if(!HABE.bv_sich&&!HABE.bv_drin)return['Notstrom herstellen','Die Hauptsicherung fehlt. Ersatz liegt im Spind im Sicherheitsraum, links vor dem Tor.',{x:KX+1,y:KY+5,z:KZ-25}];
+  if(!HABE.auf_kryogen)return['Notstrom herstellen','Der Generatorraum liegt rechts vor dem Tor. Code: 2079.',{x:KX+13.6,y:KY+5,z:KZ+15}];
+  const L=[!HABE.bv_drin&&'Sicherung einsetzen',!HABE.bv_sprit&&'Kraftstoffhahn öffnen','Aggregat starten'].filter(Boolean);
+  return['Notstrom herstellen','Am Schaltschrank: '+L.join(', dann ')+'.',{x:KX+2,y:KY+5,z:BV_SCHRANK[2]}]}
+// Feste Modelle ohne Voxel schieben von Hand weg. x0, z0, x1, z1
+function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1+r-pl.z;if(a<=0||b<=0||c<=0||d<=0)return;const m=Math.min(a,b,c,d);if(m===a)pl.x-=a;else if(m===b)pl.x+=b;else if(m===c)pl.z-=c;else pl.z+=d}
+let bvZielT='';
+function bvStep(dt){
+  BV.hub=HABE.auf_kryogen?Math.min(1,(BV.hub??1)+dt/1.2):0;
+  if(mission===0&&tick%30===5){const s=GOAL[0].t+GOAL[0].s;if(s!==bvZielT){bvZielT=s;setGoal()}}
+  if(KRYO.in||pl.y>KY+9||kryoFern(pl.x,pl.z)>45)return;
+  const G=BV_AGG,t=KALT.tor,m=KZ+.5;
+  bvWeg(G[0]-3.1,G[2]-9.2,G[0]+3.1,G[2]+10.3);bvWeg(KX+.4,KZ+47.2,KX+9,KZ+52);bvWeg(KX+12.2,KZ+17.4,KX+18,KZ+22.6);bvWeg(KX+12,KZ-23.6,KX+18,KZ-18.4);
+  // Tor: zu, in Bewegung, offen
+  if(t<7.3){if(pl.x>KX+(t?13.6:16.1)&&pl.x<KX+21.5&&pl.z>m-6.4&&pl.z<m+(t>2?15:6.4))pl.x=t?Math.max(KX+13.6,pl.x-60*dt):KX+16.1;else if(pl.x>=KX+21.5&&pl.x<KX+24&&Math.abs(pl.z-m)<6)pl.x=KX+24}
+  else{bvWeg(KX+14.9,m+KTORR-5.1,KX+19.5,KZ+15);if(pl.x>KX+18.8&&pl.x<KX+24.2&&Math.abs(pl.z-m)<6)pl.z=clamp(pl.z,m-2.3,m+2.3)}
+  if(HABE.kryo)klang('aggregat','l_bunker',G[0],KY+4,G[2],.75,1.7,{ref:20});
 }
 
 // Strom allein öffnet das Tor nicht. Erst der Hebel im Generatorraum, dann die Druckschleuse
 const bvTorAuf=()=>!!(HABE.bv_tor||HABE.wach);
 function bvTor(){if(!HABE.kryo||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal()}
 
-// Generator in der Raummitte, dreht sich mit Strom
+const BV_AGG=[KX+12.3,KY,KZ+37],BV_SCHRANK=[KX,KY,KZ+34];
+const bvTeil=(n,m,p,q)=>{BV.teil[n]=riTeil(BV.teil[n],m,p,q,1)};
 function bvBild(){
-  if(kryoFern(cx0,cz0)>50||cy0>KY+16)return;
-  const an=HABE.kryo,w=an?performance.now()*.004:.3,x=KX+9,z=KZ+28.5,m=[.21,.29,.34],d=[.05,.07,.08],c=[.51,.21,.08];
-  cube(x,KY+.4,z,6.4,.8,9,QT,d);
-  for(let i=-1;i<=1;i++)kugel(x,KY+3.4,z+i*2.6,5.2,5.2,2.9,QT,i?m:c);
-  for(let i=0;i<6;i++){const a=w+i*Math.PI/3;cube(x+Math.cos(a)*1.4,KY+3.4+Math.sin(a)*1.4,z-4.4,2.6,.5,.3,qz(a),an?[.9,.65,.2]:m,an?.5:0)}
-  cube(x,KY+6.4,z,1.2,.3,5,QT,an?[.4,1,.5]:[1,.2,.1],an?1.6:.9);
+  if(!RI.vao||kryoFern(cx0,cz0)>62||cy0>KY+30)return;
+  kaltTor();
+  // Transportkisten im Maschinenraum
+  const B=BUNKER.stollen;for(const[i,[x,z]]of[[-15,-31],[-15,-14],[11,-31],[11,-25]].entries())if(V[idx(B.x+x+2,KY,B.z+z+2)])bvTeil('k'+i,'kiste',[B.x+x+2.5,KY,B.z+z+2.5],i&1?RIQ.n:RIQ.s);
+  if(cy0>KY+13)return;
+  const an=HABE.kryo,t=performance.now()*.001,G=BV_AGG,z=an?Math.sin(t*61)*.018:0;
+  bvTeil('terminal','terminal',[KX+BV_TX+.5,KY,KZ-12],RIQ.s);
+  bvTeil('spind','spind',[KX,KY,KZ-25.5],RIQ.e);bvTeil('ks','kiste',[KX+14.6,KY,KZ-21],RIQ.w);
+  Object.assign(BV.gl,an?{4:1.05,5:.95,6:.72}:{4:.34+.1*Math.sin(t*2.4),5:.1,6:.05});
+  // Hubtür zum Generatorraum fährt in die Wand hinauf
+  const auf=HABE.auf_kryogen,h=BV.hub??(auf?1:0),gelb=[.85,.6,.08];
+  if(h<1)bvTeil('wt','wartungstor',[KX+9,KY+9*kaltS(h),KZ+15.55],RIQ.n);
+  for(const x of[5.8,12.2])cube(KX+x,KY+4.5,KZ+14.98,.4,9,.12,QT,gelb);
+  if(!an&&!auf&&cz0<KZ+15)return;
+  bvTeil('agg','aggregat',[G[0],G[1]+z,G[2]],RIQ.w);
+  bvTeil('rad','schwungrad',[G[0],G[1]+3.3+z,G[2]-2.45],qmul(RIQ.w,qx(an?t*17:.4)));
+  bvTeil('schrank','schaltschrank',BV_SCHRANK,RIQ.e);bvTeil('tank','tank',[KX+4.4,KY,KZ+49.5],RIQ.n);bvTeil('kg','kiste',[KX+14.8,KY,KZ+20],RIQ.w);
+  cube(KX+9.15,KY+.14,KZ+42.5,.26,.26,14.2,QT,[.8,.58,.1]);
+  for(const[i,o]of[HABE.bv_drin||an,HABE.bv_sprit||an,an].entries())cube(KX+1.7,KY+6.05,BV_SCHRANK[2]-(i-1)*3.25,.16,.3,1.5,QT,o?[.2,1,.35]:[1,.14,.06],o?1.7:1.1);
 }
 
 // Medizinische Sperre: Die Kapseln lassen sich im Prolog befragen, aber nicht öffnen

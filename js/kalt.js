@@ -1,6 +1,7 @@
 'use strict';
-// Stollen 3. Lokale Maße in Voxeln, Fahrweg vom Maschinenraum zum Ausgang.
-const KALT={u:0,tor:0,fahrt:0,y:0,oben:false},KFX=BUNKER.stollen.x+12.5,KFZ=BUNKER.stollen.z+4.5;
+// Stollen 3. Der Förderkorb ist der einzige Weg zwischen Maschinenraum und Ausgang, er fährt in beide Richtungen.
+// y ist die Höhe des Korbs (0 unten, 18 oben), nach das Ziel, mit sagt, ob jemand mitfährt
+const KALT={u:0,tor:0,fahrt:0,y:0,oben:false,nach:18,mit:false},KFX=BUNKER.stollen.x+12.5,KFZ=BUNKER.stollen.z+4.5;
 const kaltS=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function kaltBau(){
  const css=document.createElement('style');css.textContent='body.imEis :is(#weap,#mun,#hp,#cross,#goal,#mark,#geld,#fok){display:none!important}@keyframes kaltAtem{0%,100%{opacity:.94}45%{opacity:.72}}';document.head.append(css);
@@ -11,12 +12,14 @@ function kaltBau(){
  }
  tafel(KFX,KY+8,KFZ-12.55,'n',8,1,'↑   FÖRDERKORB    03',{at:-1,bg:'#112532',fg:'#ffe197',e:1,weit:65});
  tafel(KFX,KY+6.9,KFZ+4.44,'n',6.6,1,'03    /    ÜBER TAGE',{at:-1,bg:'#243038',fg:'#ffda7a',e:.65});
- pult('knopf','foerder31','Förderkorb nach oben',KFX,KY+4.7,KFZ+4.47,'n',{kurz:'Aufwärts',c:[1,.63,.1],sperr:()=>KALT.fahrt?'Korb in Fahrt.':'',f:kaltFahrt});
- // Redundanter Auslöser an der anderen Torseite.
- pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4,KZ+6,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?'':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
+ pult('knopf','foerder31','Förderkorb nach oben',KFX,KY+4.7,KFZ+4.47,'n',{kurz:'Aufwärts',c:[1,.63,.1],sperr:()=>KALT.fahrt?'Korb in Fahrt.':'',f:()=>kaltFahrt(18)});
+ pult('knopf','foerder32','Förderkorb nach unten',KFX,KY+22.7,KFZ+4.47,'n',{kurz:'Abwärts',c:[1,.63,.1],sperr:()=>KALT.fahrt?'Korb in Fahrt.':'',f:()=>kaltFahrt(0)});
+ tafel(KFX,KY+24.9,KFZ+4.44,'n',6.6,1,'03    /    MASCHINENRAUM',{at:-1,bg:'#243038',fg:'#ffda7a',e:.65,weit:50});
+ // Links neben dem Tor. Nach rechts rollt die Scheibe weg.
+ pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?'':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
  LICHTM.push([KX+15,KY+6,KZ,12,.87,.61,.35])
 }
-function kaltReset(){Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:false,y:0})}
+function kaltReset(){Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:pl.y>KY+12,y:pl.y>KY+12?18:0})}
 function kaltKlopfen(){
  for(const d of [.48,.73,1.25])spaeter(d,()=>{if(!HABE.bv_capsule12)ton('schlag_metall',BV.k12.x,KY+6,BV.k12.z,{v:.75,r:.55,ref:23,min:.08})})
 }
@@ -25,11 +28,12 @@ function kaltTorStart(){
  ton('zischen',KX+18,KY+5,KZ,{ref:35,v:1});
  if(!HABE.bv_capsule12)kaltKlopfen()
 }
-function kaltFahrt(){
- if(KALT.fahrt||KALT.oben)return;
- KALT.fahrt=.001;KALT.x0=pl.x;KALT.z0=pl.z;
- funk('„Förderkorb fährt aufwärts. … Hände weg vom Gitter.“',5);
- ton('bunkertuer',undefined,0,0,{v:.55,r:.74})
+function kaltFahrt(nach){
+ const a=KALT,drin=Math.abs(pl.x-KFX)<4.7&&Math.abs(pl.z-KFZ)<4.7&&Math.abs(pl.y-KY-a.y)<3;
+ if(a.fahrt)return;if(a.y===nach){if(!drin)return;nach=nach?0:18}
+ Object.assign(a,{fahrt:.001,nach,von:a.y,mit:drin,x0:pl.x,z0:pl.z});
+ funk(nach?'„Förderkorb fährt aufwärts. … Hände weg vom Gitter.“':'„Förderkorb fährt abwärts. … Hände weg vom Gitter.“',5);
+ ton('bunkertuer',KFX,KY+a.y+4,KFZ,{v:.7,r:.74,ref:30})
 }
 function kaltStep(dt){
  const a=KALT;a.u+=dt;
@@ -40,30 +44,31 @@ function kaltStep(dt){
      ton(b===4.2?'bunkertuer':'schlag_metall',KX+18,KY+4,KZ,{v:.86,r:.7,ref:35});
      if(b===3.4)for(let i=0;i<18;i++)puff(KX+18,KY+R()*8,KZ+(R()-.5)*8,-3,R(),R()-.5,1,3,2,[.57,.72,.81],.35)
    }
-   // Ganze Spalten freigeben, sobald die Hinterkante des Tors vorbei ist.
-   const frei=t=>Math.floor(10*kaltS((t-4.2)/3.1)-1);
-   for(let j=Math.max(0,frei(t));j<Math.min(7,frei(a.tor));j++){
-     const z=KTUER[2]+j;box(KTUER[0],KY,z,KTUER[3],KY+8,z,0);markBox(KTUER[0],KY,z,KTUER[3],KY+8,z)
-   }
+   // Die Sperre im Loch verschwindet, sobald die Scheibe herausfährt. Bis sie zur Seite ist, hält bvStep alle zurück
+   if(t<2.2&&a.tor>=2.2)kTorSetz(0);
  }
+ const ueber=Math.abs(pl.x-KFX)<4.9&&Math.abs(pl.z-KFZ)<4.9;
  if(a.fahrt){
-   const t=a.fahrt+=dt;
-   const f=kaltS((t-1.25)/5.5);a.y=18*f;
-   const m=kaltS(t/1.1);
-   pl.x=a.x0+(KFX-a.x0)*m;pl.z=a.z0+(KFZ-a.z0)*m;
-   pl.y=KY+.08+a.y;pl.eye=pl.y+6.3;pl.vx=pl.vy=pl.vz=0;pl.cool=.3;
-   klang('korb31','l_bunker',undefined,0,0,.62,.9+Math.sin(f*3.14)*.45);
-   if(t>=7.4){a.fahrt=0;a.oben=true;ton('gong',undefined,0,0,{v:.5});say('Nach Westen aussteigen. Der grüne Knopf öffnet die Außentür.',4)}
- }else if(a.oben){
-   if(pl.x<KFX-5.8||pl.y<KY+12){a.oben=false;a.y=0}
-   else if(pl.x>KFX-5&&Math.abs(pl.z-KFZ)<4.6&&pl.y<KY+18.1){pl.y=KY+18.08;pl.vy=0;pl.eye=pl.y+6.3}
+   const t=a.fahrt+=dt,f=kaltS((t-1.25)/5.5);a.y=a.von+(a.nach-a.von)*f;
+   if(a.mit){
+     const m=kaltS(t/1.1);
+     pl.x=a.x0+(KFX-a.x0)*m;pl.z=a.z0+(KFZ-a.z0)*m;
+     pl.y=KY+.08+a.y;pl.eye=pl.y+6.3;pl.vx=pl.vy=pl.vz=0;pl.cool=.3;
+     klang('korb31','l_bunker',undefined,0,0,.62,.9+Math.sin(f*3.14)*.45)
+   }else klang('korb31','l_bunker',KFX,KY+a.y,KFZ,.6,.9+Math.sin(f*3.14)*.45,{ref:25});
+   if(t>=7.4){a.fahrt=0;a.y=a.nach;ton('gong',KFX,KY+a.y+4,KFZ,{v:.5,ref:30});if(a.mit&&a.y)say('Nach Westen aussteigen. Der grüne Knopf öffnet die Außentür.',4)}
+ }else{
+   // Wer weit weg ist und wiederkommt, findet den Korb auf seiner Seite
+   if(Math.hypot(pl.x-KFX,pl.z-KFZ)>16)a.y=pl.y>KY+12?18:0;
+   if(a.y&&ueber&&pl.y<KY+a.y+.1&&pl.y>KY+a.y-4){pl.y=KY+a.y+.08;pl.vy=0;pl.eye=pl.y+6.3;pl.ground=true}
  }
+ a.oben=a.y>17&&!a.fahrt
 }
 function kaltBild(){
  if(kryoFern(cx0,cz0)>60||cy0>43)return;
  const a=KALT,T=a.u,stahl=[.21,.29,.34],frost=[.5,.67,.71],g=[.042,.065,.08],kupfer=[.51,.21,.08],licht=[.44,.89,1],gelb=[.93,.48,.06];
  const teil=(x,y,z,w,h,d,c,q=QT,e=0,r=false)=>(r?kugel:cube)(KX+.5+x,KY+y,KZ+.5+z,w,h,d,q,c,e);
- if(cy0<KY+13&&cx0<KX+28){
+ if(cy0<KY+13&&cx0<KX+(a.tor?62:20)){
   for(const s of [-1,1]){
    for(const z of [1.1,3.6,6.6]){
     teil(-32,9.95,z*s,102,.68,.68,z===3.6?kupfer:stahl,QT,0,true);
@@ -79,10 +84,9 @@ function kaltBild(){
    }
   }
   for(const k of KAPS)if(k.n>1)kaltKapsel(k,T,stahl,g,frost,licht,gelb);
-  kaltRad(teil,a.tor,stahl,g,gelb,frost);
   if(KRYO.in)kaltHand()
  }
- if(cx0>KX+19)kaltKorb(stahl,g,gelb,licht)
+ if(cx0>KX+(a.tor?-20:19))kaltKorb(stahl,g,gelb,licht)
 }
 // Front einer Kapsel. Lokal zeigt sie nach -z, f ist der Abstand vor der Kapselmitte
 function kaltKapsel(k,T,stahl,g,frost,licht,gelb){
@@ -109,26 +113,15 @@ function kaltKapsel(k,T,stahl,g,frost,licht,gelb){
  const blink=k.n===12&&!HABE.bv_capsule12;
  t(0,8.85,3.45,1.4,.14,.15,blink?gelb:licht,QT,blink?2+1.9*Math.sin(T*6):.85)
 }
-function kaltRad(b,t,m,g,y,f){
- const hub=kaltS((t-2.2)/1.4),weg=kaltS((t-4.2)/3.1),z=weg*10,x=19.25-hub*.85;
- b(14,.03,0,.25,.06,12,y);
- for(let i=0;i<36;i++){
-   const w=i*Math.PI/18,s=Math.sin(w),c=Math.cos(w);
-   b(19.22,4.65+s*4.86,c*4.86,.75,.49,.95,i%6===0?y:g,qx(Math.PI/2-w));
-   b(x,4.65+s*2.35,z+c*2.35,.76,4.65,.88,m,qx(Math.PI/2-w));
-   b(x-.44,4.65+s*4.14,z+c*4.14,.28,.45,.82,i%3?g:m,qx(Math.PI/2-w));
-   if(i%3===0){
-    const l=w+hub*.48;
-    b(x-.55,4.65+Math.sin(l)*2.65,z+Math.cos(l)*2.65,.38,2.1,.55,f,qx(Math.PI/2-l),0,true);
-    b(x-.68,4.65+s*4.14,z+c*4.14,.26,.26,.26,y,QT,0,true)
-   }
- }
- for(const [d,r,c] of [[.62,3.8,g],[.81,3.05,m],[1,1.9,g],[1.15,.88,y]])b(x-d,4.65,z,.5,r,r,c,QT,0,true);
- const h=kaltS((t-.3)/1.65)*(1-weg);
- b(16.6,9.3,4,.86,.9,15,g);
- b(16.6,8.85,5*(1-h),1.5,1.1,2.1,y,QT,0,true);
- b(16.6,8.45-1.94*h,5*(1-h),.76,.7+3.89*h,.8,m,QT,0,true);
- b(16.6,8.3-3.65*h,5*(1-h),1.7,1.4,1.4,y,QT,0,true)
+// Druckschleuse aus Blender: fester Rahmen in der Wand, davor die Scheibe. Erst dreht das Rad, dann fährt sie heraus und rollt nach rechts
+const KTORR=9.3;
+function kaltTor(){
+ const t=KALT.tor,hub=kaltS((t-2.2)/1.5)*2.55,weg=kaltS((t-4.2)/3.1)*KTORR,M=[KX+20,KY+4.5,KZ+.5],Q=RIQ.w,q=qmul(Q,qz(weg/5.1)),p=[M[0]-hub,M[1],M[2]+weg];
+ bvTeil('tr','titanrahmen',M,Q);bvTeil('tt','titantuer',p,q);
+ bvTeil('ta','titanrad',p,qmul(q,qz(kaltS((t-.2)/2)*-5)));
+ // Laufrinne, in der die Scheibe rollt
+ const c=(x,y,z,w,h,d,f)=>cube(KX+x,KY+y,KZ+z,w,h,d,QT,f);
+ c(17.6,.02,4.9,2.1,.05,20,[.03,.04,.05]);for(const x of[16.45,18.75])c(x,.05,4.9,.22,.12,20,[.93,.48,.06])
 }
 function kaltKorb(m,g,y,l){
  const Y=KY+KALT.y,b=(x,h,z,w,a,d,c,e=0)=>cube(KFX+x,Y+h,KFZ+z,w,a,d,QT,c,e);

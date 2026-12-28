@@ -10,3 +10,6 @@ pruefung/
 # Temporäre Dateien
 *.tmp
 *.log
+
+# Automatische Blender-Sicherungen
+*.blend1
