@@ -1,0 +1,5 @@
+Klänge in toene.js, alle Fremdquellen unter CC0 1.0 (gemeinfrei), geladen von OpenGameArt.org:
+gunshot-sounds, gun-reload-sounds, shotgun-reload-sound-effects, 100-cc0-sfx-2, 25-cc0-bang-firework-sfx,
+50-rpg-sound-effects (Kenney), 51-ui-sound-effects-buttons-switches-and-clicks (Kenney), sci-fi-sounds (Kenney),
+fireplace-sound-loop, park-ambiences, ambient-bird-sounds, storm-siren.
+Musik, Turbine, Alarme, Geigerzähler, Einsturz und weitere Klänge sind für dieses Spiel berechnet.

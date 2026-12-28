@@ -1,0 +1,12 @@
+# Alte Sicherungen
+*.zip
+
+# Videoaufnahmen
+*.mp4
+
+# Lokale Stimmmodelle und Pruefungsdaten
+pruefung/
+
+# Temporäre Dateien
+*.tmp
+*.log
