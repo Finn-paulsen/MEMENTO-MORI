@@ -1,6 +1,7 @@
 """Alle 20 Waffen, Handschuhe und Ärmel. Maße in Waffenmaß (1 = 1,1 cm): Lauf zeigt nach -z, y oben, x rechts.
-Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/waffen.py -- 1|2|3
-1 = Hammer, Gewehr, Granatwerfer, Pistole, Schrotflinte und Hände, 2 = Waffen 5 bis 11, 3 = Waffen 12 bis 19.
+Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/waffen.py -- 1|2|3|4
+1 = Hammer, Gewehr, Granatwerfer, Pistole, Schrotflinte und Hände, 2 = Waffen 5 bis 11, 3 = Waffen 12 bis 19,
+4 = die Pistole in der ausgearbeiteten Fassung (ersetzt im Spiel die aus 1).
 Schreibt js/waffen<n>-mesh.js: Modell, Teileliste [Waffe, Name, Drehpunkt] und Schatten in den Fugen je Punkt."""
 import sys,json,struct,random,zlib,base64
 from pathlib import Path
@@ -177,6 +178,72 @@ def aermel(uhrband):
         balken(weiss,-.05,-.05,.7,.05,.06);balken(weiss,-.05,-.5,.05,.05,.06)
 
 # ------------------------------------------------------------------ Waffen
+if DATEI==4:
+    # 3 Pistole mit Dämpfer, die ausgearbeitete Fassung. Sie ersetzt die einfache aus Datei 1.
+    # Bewegliche Teile: schlitten, lauf (mit Dämpfer), hahn, abz, fang, mag, patrone (oberste im Magazin)
+    TAG.update(Stahl=54,Kunst=55)
+    pst=mat('Stahl','2b2f35');pst2=mat('Stahl.hell','8d959b');pku=mat('Kunst','1b1d20');pku2=mat('Kunst.grau','2c2f33')
+    def Q(m,poly,z0,z1,r=.2,seg=2):
+        n=len(poly);v=[(x,y,z) for z in (z0,z1) for x,y in poly]
+        return ganz(m,v,[tuple(range(n)),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],r,seg)
+    def schnitt(ob,kaesten):
+        """Kästen (acht Ecken) aus dem Körper schneiden, vor der Fase"""
+        v=[];f=[]
+        for k in kaesten:
+            o=len(v);v+=k;f+=[tuple(o+i for i in q) for q in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))]
+        me=bpy.data.meshes.new('Schnitt');me.from_pydata([xyz(p) for p in v],[],f);bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+        c=bpy.data.objects.new('Schnitt',me);bpy.context.collection.objects.link(c);c.hide_render=True;c.display_type='WIRE'
+        me.materials.append(ob.data.materials[0]);b=ob.modifiers.new('Schnitt','BOOLEAN');b.operation='DIFFERENCE';b.solver='EXACT';b.object=c
+        ob.modifiers.move(len(ob.modifiers)-1,sum(1 for q in ob.modifiers if q.type=='BOOLEAN')-1);return ob
+    def ka(x0,y0,z0,x1,y1,z1,schraeg=0):
+        return [(x,y,z+(schraeg if y==y1 else 0)) for z in (z0,z1) for x,y in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))]
+    def gravur(m,text,seite,x,y,z,h):
+        c=bpy.data.curves.new('Gravur','FONT');c.body=text;c.size=h;c.align_x='CENTER';o=bpy.data.objects.new('Gravur',c);bpy.context.collection.objects.link(o);bpy.context.view_layer.update()
+        me=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh();me.calc_loop_triangles();P=[(x,y+p.co.y,z+p.co.x*(1 if seite<0 else -1)) for p in me.vertices];D3=[tuple(t.vertices) for t in me.loop_triangles];bpy.data.objects.remove(o)
+        a,b,d=[Vector(P[i]) for i in D3[0]]
+        if (b-a).cross(d-a).x*seite<0:D3=[tuple(reversed(t)) for t in D3]
+        add(T,m,P,D3,False)
+    # Rahmen mit Bügel, Biberschwanz und Schacht
+    T=teil(3);F(pku,[(-13.6,.95),(5.3,.95),(6.3,.75),(7.1,.1),(6.9,-.35),(5.3,-1.0),(4.5,-2.1),(5.0,-4.4),(5.9,-7.2),(6.3,-9.2),(5.9,-9.7),(1.5,-9.7),(1.15,-9.1),(.35,-5.6),(-.15,-2.9),(-.7,-1.9),(-4.9,-1.55),(-13.0,-1.35),(-13.6,-.7)],-1.35,1.35,.42,3)
+    Ro(pku,[(0,-1.6,-5.0),(0,-3.6,-5.15),(0,-4.75,-4.6),(0,-5.05,-3.4),(0,-4.95,-1.6),(0,-4.45,-.35),(0,-3.4,.25)],.42,10)
+    for i in range(3):
+        for s in ((-1,1) if i==0 else (1,)):K(loch,s*1.36-.05,-1.0,-12.4+i*2.0,s*1.36+.05,-.55,-11.3+i*2.0,0)
+        K(loch,-1.0,-1.45,-12.3+i*2.0,1.0,-1.32,-11.4+i*2.0,0)
+    for s in (-1,1):
+        F(rippe,[(.75,-2.9),(4.0,-2.9),(4.55,-4.9),(5.45,-8.7),(2.0,-8.7),(1.05,-5.4)],s*1.33-.09,s*1.33+.09,.08,1)
+        F(pku2,[(-6.9,.6),(-5.0,.6),(-4.7,.1),(-5.2,-.7),(-6.7,-.6)],s*1.37-.09,s*1.37+.09,.08,1)
+        if s>0:Zy(pst2,(s*1.3,-.1,-8.6),(s*1.47,-.1,-8.6),.26,12,.05)
+        Zy(pst2,(s*1.3,-1.3,-2.2),(s*1.46,-1.3,-2.2),.24,12,.05);Zy(pst2,(s*1.3,-.5,3.3),(s*1.46,-.5,3.3),.24,12,.05)
+        F(pst,[(2.2,.55),(4.9,.7),(5.1,.3),(3.4,-.05),(2.3,.05)],s*1.42-.1,s*1.42+.1,.07,1)
+    Zy(pst,(-1.3,-2.35,.55),(-1.62,-2.35,.55),.48,16,.08);K(pst,-1.2,.85,-13.0,1.2,1.12,5.0,.05)
+    K(pst2,-1.41,-.75,-10.2,-1.36,-.2,-7.2+.2,.02,1);gravur(loch,'07-S 2079',-1,-1.425,-.62,-8.6,.42)
+    # Verschluss: ausgehöhlt, mit offenem Auswurffenster und geschnittenen Griffrillen
+    T=teil(3,'schlitten');ob=Q(pst,[(-1.5,1.12),(1.5,1.12),(1.5,3.85),(1.02,4.9),(-1.02,4.9),(-1.5,3.85)],-16.5,5.45,.16,2)
+    schnitt(ob,[ka(-1.02,.5,-17.5,1.02,4.18,2.3)]);schnitt(ob,[ka(-.45,3.05,-7.95,2.4,6,-3.2)])
+    R7=[]
+    for k in range(7):R7+=[ka(s*1.39 if s>0 else -2.2,1.75,1.1+k*.6,2.2 if s>0 else -1.39,6,1.36+k*.6,.55) for s in (-1,1)]
+    for k in range(5):R7+=[ka(s*1.39 if s>0 else -2.2,1.75,-15.6+k*.6,2.2 if s>0 else -1.39,6,-15.34+k*.6,.55) for s in (-1,1)]
+    schnitt(ob,R7)
+    K(pst2,1.36,3.0,-3.1,1.56,3.55,.2,.06,1);gravur(pst2,'MODELL 7',-1,-1.515,2.45,-7.3,.95);gravur(pst2,'9 MM',1,1.515,1.75,-5.6,.62)
+    K(loch,-.62,2.95,5.38,.62,3.05,5.47,0);Zy(pst2,(0,3.95,5.4),(0,3.95,5.52),.42,18,.05);Zy(loch,(0,3.95,5.5),(0,3.95,5.54),.17,12,0)
+    K(pst,-.75,4.75,2.7,.75,5.3,4.7,.12)
+    for s in (-1,1):K(pst,s*.78-.36,5.1,2.8,s*.78+.36,6.5,4.6,.1);Zy(lgruen,(s*.78,5.85,4.58),(s*.78,5.85,4.66),.19,12,0)
+    K(pst,-.3,4.75,-15.6,.3,6.4,-14.2,.1);Zy(lgruen,(0,5.95,-14.22),(0,5.95,-14.14),.17,12,0)
+    # Lauf mit Kammer und Dämpfer
+    T=teil(3,'lauf');D(pst2,0,3,[(-18,.92),(-7.9,.92)],20,.05);K(pst2,-.42,1.9,-8.0,.98,4.72,-3.3,.12);D(loch,.1,3.1,[(-3.35,.48),(-3.2,.48)],16,0)
+    lauf(pst,0,3,2.12,-36,-17.4,.66,34,.22,[(-35.4,2.12),(-34.9,1.98),(-34.5,1.98),(-34.2,2.12),(-33.9,1.98),(-33.5,1.98),(-33.2,2.12),(-21.4,2.12),(-21.1,2.0),(-20.8,2.0),(-20.5,2.12)])
+    for i in range(14):a=2*pi*i/14;c,q=cos(a),sin(a);Zy(pst,(2.06*c,3+2.06*q,-20.0),(2.06*c,3+2.06*q,-17.7),.2,8,.05)
+    D(pst2,0,3,[(-17.5,1.35),(-16.7,1.35)],24,.08);gravur(pst2,'TITAN',-1,-2.13,2.72,-27,.8)
+    # Hahn, Abzug, Verschlussfang
+    T=teil(3,'hahn',(0,1.5,5.7));F(pst2,[(5.3,1.2),(6.1,1.2),(6.35,3.0),(7.0,4.1),(6.7,4.6),(5.9,4.45),(5.55,3.4)],-.38,.38,.1);K(pst,-.36,3.9,6.55,.36,4.05,6.95,.03,1)
+    T=teil(3,'abz',(0,-1.3,-2.2));F(pst2,[(-2.7,-1.2),(-1.6,-1.2),(-1.75,-2.4),(-2.25,-3.4),(-2.95,-4.15),(-3.3,-4.0),(-2.85,-3.1),(-2.6,-2.2)],-.34,.34,.12)
+    T=teil(3,'fang',(-1.4,.75,-4.2));F(pst,[(-4.7,1.15),(-3.6,1.15),(.6,1.0),(1.4,1.15),(1.4,.65),(.5,.55),(-3.8,.35),(-4.7,.45)],-1.62,-1.4,.07,1)
+    # Magazin, reicht im Griff bis unter den Verschluss
+    T=teil(3,'mag');F(pst,[(-.5,.5),(3.3,.5),(4.0,-4.0),(5.35,-9.6),(1.85,-9.6),(.6,-4.2)],-.86,.86,.14)
+    for s in (-1,1):
+        for i in range(4):Zy(messing,(s*.8,-2.6-i*1.7,2.75+i*.34),(s*.9,-2.6-i*1.7,2.75+i*.34),.2,10,0)
+    F(pku,[(1.3,-9.55),(6.1,-9.55),(6.35,-10.4),(1.35,-10.4)],-1.3,1.3,.2)
+    T=teil(3,'patrone');D(messing,0,1.0,[(-.1,.46),(3.0,.46),(3.05,.38),(3.2,.38),(3.25,.46),(3.4,.46)],16,.04,1);D(kupfer,0,1.0,[(-1.35,.08),(-1.2,.24),(-.8,.38),(-.05,.44)],16,0)
 if DATEI==1:
     # 0 Vorschlaghammer, Stiel zeigt nach oben
     T=teil(0);v=[];f=[];n=18;Y=[(-26.6,1.25,1.45),(-26,1.5,1.75),(-24.5,1.5,1.8),(-22,1.2,1.5),(-10,1.12,1.4),(5,1.05,1.32),(18,1.12,1.45),(27,1.3,1.75),(30.5,1.35,1.85),(41.3,1.3,1.8)]
@@ -370,7 +437,7 @@ else:
 # ------------------------------------------------------------------ Ausgabe
 def game(v):return (v.x,v.z,-v.y)
 if DATEI>1:
-    W=[i for i,t in enumerate(TEILE) if (t[0]<12)==(DATEI==2)]
+    W=[i for i,t in enumerate(TEILE) if (t[0]==3 if DATEI==4 else (t[0]<12)==(DATEI==2))]
     for i,g in enumerate(groups):
         if i not in W:
             for o in list(g.children):bpy.data.objects.remove(o)

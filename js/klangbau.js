@@ -16,6 +16,7 @@ function klangbau(){const n=AC.sampleRate,Bf=(k,s,f)=>{const b=AC.createBuffer(2
     Bf('x_scherben',1.5,(a,q)=>{for(let k=0;k<64;k++){const z=k<18?R()*.05:.05+Math.pow(R(),1.3)*1.25,s=z*n|0,f=2300+R()*7800,g=(.2+R()*.8)*Math.exp(-z*1.7),d=26+R()*80,f2=f*(1.47+R()*.3);for(let i=0;i<n*.16&&s+i<a.length;i++){const t=i/n;a[s+i]+=(Math.sin(6.283*f*t)+.55*Math.sin(6.283*f2*t)+(t<.002?W2_()*2:0))*g*Math.exp(-t*d)}}})}
   // Zu welchem Klang welche Schichten gehören: Name, Lautstärke, Tonhöhe, Bezugsweite
   const f=(raumig,frei,k)=>()=>raum>.1?['x_raum',raumig,1,k]:['x_frei',frei,1,k*2.2];
+  pisKlang(Bf,n);
   Object.assign(SCHICHT,{explosion:[['x_riss',.8,.7,60],['x_druck',1,.72,110],['x_brocken',.5,.9,60],f(.8,.85,110)],explosion_fern:[['x_frei',.6,.7,200]],gewehr:[['x_riss',.75,1,45],['x_druck',.55,1.25,40],f(.6,.55,80)],schrot:[['x_riss',.6,.8,45],['x_druck',.8,1,50],f(.75,.6,90)],bruch_glas:[['x_scherben',.75,1,34]],einsturz:[['x_druck',.8,.55,150],['x_brocken',.8,.7,110],['x_frei',.55,.6,150]],bruch_stein:[['x_brocken',.28,1.1,32]],schlag_stein:[['x_druck',.16,1.9,20]]})}
 const SCHICHT={};
 function schichten(n,x,y,z,o){const L=SCHICHT[n];if(!L||o.roh)return;const g=o.v??1;if(g<.12)return;for(let s of L){if(typeof s==='function')s=s();const[k,v,r,ref]=s;ton(k,x,y,z,{v:v*g*(k==='x_druck'?Math.min(1,g+.2):1),r:r*(o.r?Math.sqrt(o.r):1),ref:Math.max(ref,(o.ref||30)*.8),roh:true,id:n,min:k==='x_riss'||k==='x_druck'?.05:.14,str:.1})}

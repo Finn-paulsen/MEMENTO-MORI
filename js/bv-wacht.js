@@ -23,6 +23,7 @@ function bwRuf(dt){if(!BW.q.length||funkT>0||DLG||(BW.pause-=dt)>0)return;const 
 /* -------------------------------------------------------------------- Bauen
    Läuft in bvAfterBauKryo, nachdem die Räume stehen. q ist die Panzerung der Halle */
 function bwBau(q){const Y=KY;
+  pult('knopf','bv_magazin','Waffenschrank',KX+16.9,Y+7.2,KZ-28.3,'w',{zahlen:1,schild:{},sperr:()=>HABE.bv_magazin?'Der Schrank ist leer.':'',f:pisFund}).at=idx(KX+19,Y+6,KZ-28);
   // Schacht über der Deckenluke
   box(KX-8,Y+11,KZ-5,KX,Y+14,KZ+5,CONC);box(KX-7,Y+11,KZ-4,KX-1,Y+13,KZ+4,0);pzMark(q,KX-7,Y+11,KZ-4,KX-1,Y+13,KZ+4,0);
   const an=(c,x,y,z)=>{c.at=idx(x,y,z);return c};
@@ -35,12 +36,12 @@ function bwBau(q){const Y=KY;
 }
 // Aus kryoStand: nach Laden oder Kapitelwechsel alles auf Anfang
 function bwStand(){for(let i=foes.length-1;i>=0;i--)if(foes[i].typ==='wache07')foes.splice(i,1);
-  Object.assign(BW,{d:null,luke:0,platte:HABE.bv_platte?1:0,rad:HABE.bv_kuehl||HABE.kryo?1:0,falle:0,wrack:null,q:[],pause:0,alarm:false,gesagt:{},start:false});setz('bv_falle',0);setz('bv_protokoll',HABE.bv_frei?1:0);LAMPE.an=false}
+  Object.assign(BW,{d:null,luke:0,platte:HABE.bv_platte?1:0,rad:HABE.bv_kuehl||HABE.kryo?1:0,falle:0,wrack:null,q:[],pause:0,alarm:false,gesagt:{},start:false});Object.assign(PIS,{k:-1,mags:[],schlag:null,ziel:null});if(HABE.bv_waffe&&bwHier()){const m=HABE.bv_mun||[6,0];mg[3]=m[0];vor[3]=m[1]}setz('bv_falle',0);setz('bv_protokoll',HABE.bv_frei?1:0);LAMPE.an=false}
 /* ------------------------------------------------------- Fund in der Nische */
 function bwPlatte(){HABE.bv_platte=true;BW.platte=.001;merke();ton('schlag_metall',BW_NX,KY+4,KZ-14,{v:.9,r:.55,ref:30});setGoal()}
 function bwFund(){Object.assign(HABE,{bv_waffe:true,bv_lampe:true,bv_ausweis:true});pl.has[3]=true;pl.wp=3;mg[3]=6;vor[3]=0;lade=0;LAMPE.an=true;merke();weap();setGoal();
   ton('leder',undefined,0,0,{v:.8});ton('laden_p',undefined,0,0,{v:.6});
-  talk(['Eine alte Dienstpistole mit Dämpfer. Sechs Schuss, mehr hat er nicht dabei.',5],['Seine Taschenlampe brennt noch. L schaltet sie an und aus.',5],['Auf dem Ausweis steht SABLE. Der Mann, der laut System nicht fehlt.',5]);
+  talk(['Eine alte Dienstpistole mit Dämpfer. Sechs Schuss, mehr hat er nicht dabei.',5],['V stößt zu, danach schlägst du mit der Waffe. Wer taumelt, steht offen.',5],['Seine Taschenlampe brennt noch. L schaltet sie an und aus.',5],['Auf dem Ausweis steht SABLE. Der Mann, der laut System nicht fehlt.',5]);
   merk('Kapsel 25','SABLE liegt in einer Kapsel, die auf keinem Plan steht. Auf der Rückseite seines Ausweises: „Falls 07-A aufwacht: Die Anlage lügt nicht. Sie lässt weg.“')}
 /* ----------------------------------------------------- Notstrom als Wendepunkt */
 function bwErwacht(){if(!bwHier()||BW.start)return;BW.start=true;const T=(t,f)=>spaeter(t,()=>{if(HABE.kryo&&bwHier())f()}),l=()=>ton('relais',undefined,0,0,{v:.7,r:.7});
@@ -75,6 +76,8 @@ function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=p
     if(e.m==='streife'&&unten&&(l<30&&Math.hypot(pl.vx,pl.vz)>24||e.alert>0)){e.alert=0;e.lk=[pl.x,0,pl.z];bwModus(e,'sucht');ton('geraet',e.x,e.y,e.z,{v:.8,r:1.2,ref:40})}}
   if(e.see){e.lk=[pl.x,0,pl.z];e.weg=0;e.sus+=dt*clamp(2.1-l/bwWeite()*1.5,.5,2);if((e.piep=(e.piep||0)-dt)<=0&&e.m!=='jagt'){e.piep=.42-Math.min(.3,e.sus*.3);ton('geraet',e.x,e.y+4,e.z,{v:.7,r:1.5+e.sus*.6,ref:40,min:.05})}}else{e.sus=Math.max(0,e.sus-dt*.4);e.weg=(e.weg||0)+dt}
   elHaelt(e);
+  // Gestoßen oder getroffen: Sie wird zurückgeworfen und trudelt
+  if(e.stoss>0){e.stoss-=dt;const w=bwSaal(e.x);e.vx*=Math.exp(-3.2*dt);e.vz*=Math.exp(-3.2*dt);let x=e.x+e.vx*dt;const frei=Math.abs(e.z-KZ-.5)<2.2;if(!frei)x=w?Math.min(x,BW_WAND-4):Math.max(x,BW_WAND+4);const s=bwSaal(x);e.x=clamp(x,KWEST+12,KX+13);e.z=clamp(e.z+e.vz*dt,KZ+.5-(s?2.4:9),KZ+.5+(s?2.4:9));if(Math.abs(e.x-BW_WAND)<4)e.z=clamp(e.z,KZ-1.6,KZ+2.6);e.yaw+=Math.sin(e.a*31)*dt*5;if(R()<dt*20)funken(e.x,e.y+3.8,e.z,1,14);if(e.m==='streife'||e.m==='sucht'){e.lk=[pl.x,0,pl.z];e.sus=1}bwSchleuse(e);return}
   const flug=(x,z,v)=>bwFlug(e,x,z,v,dt),nach=()=>Math.hypot(e.vx,e.vz)>1.5?Math.atan2(-e.vx,-e.vz):e.yaw;let hz=KY+1.75,s;
   if(e.m!=='jagt'&&e.m!=='heim'&&e.m!=='raus'&&e.sus>=1)bwModus(e,'jagt');
   switch(e.m){
@@ -90,7 +93,8 @@ function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=p
   if(e.hp<60&&R()<dt*9)puff(e.x,e.y+4.4,e.z,(R()-.5)*2,3,(R()-.5)*2,.7,2.4,1.6,[.12,.12,.13],.4);
   if(l<110)klang('drohne07','l_wind',e.x,e.y+4,e.z,e.m==='jagt'?.8:.6,e.m==='jagt'?2.9:2.3,{ref:20});
   // Entladeschleuse
-  if(BW.falle&&e.m!=='heim'&&Math.abs(e.x-BW_PX)<1.5&&Math.abs(e.z-KZ-.5)<4){bwEntladen();BW.wie='falle';hurtFoe(e,999)}}
+  bwSchleuse(e)}
+function bwSchleuse(e){if(BW.falle&&e.m!=='heim'&&Math.abs(e.x-BW_PX)<1.5&&Math.abs(e.z-KZ-.5)<4){bwEntladen();BW.wie='falle';hurtFoe(e,999)}}
 function bwEntladen(){BW.falle=0;setz('bv_falle',0);for(let i=0;i<5;i++){const y=KY+2+i*1.4;blitz([BW_PX,y,KZ-5.4],[BW_PX,y+R()-.5,KZ+6.4])}ton('energie',BW_PX,KY+5,KZ,{v:1.4,r:.9,ref:45});ton('explosion',BW_PX,KY+5,KZ,{v:.4,r:1.6,ref:30})}
 // Aus drohneTot: keine Explosion, sie stürzt ab und bleibt liegen
 function bwTot(e){const wie=BW.wie||'schuss';BW.wie=null;for(let i=0;i<12;i++)debris(e.x+(R()-.5)*2,e.y+3.8,e.z+(R()-.5)*2,(R()-.5)*20,R()*9,(R()-.5)*20,.2+R()*.35,i%3?DUNKEL:STEEL);funken(e.x,e.y+3.8,e.z,16,26);flash(e.x,e.y+4,e.z,[3,1.6,.8],34,.25);ton('bruch_metall',e.x,e.y,e.z,{v:1,r:1.2,ref:35});ton('energie_aus',e.x,e.y,e.z,{v:1,ref:35});

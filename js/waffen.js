@@ -4,7 +4,7 @@ const WE=.045,W3={};let HAND=null,ARM=null;
 WA.push({n:'Seilkanone',cd:.45},{n:'Schneidbrenner',cd:.03},{n:'Auflöser',mag:4,rl:1.8,cd:.7,tl:'energie'},{n:'Schwarzes Loch',mag:1,rl:3,cd:1,tl:'energie'},{n:'Luftschlag',cd:4},{n:'Betonkanone',mag:8,rl:2,cd:.35,tl:'pumpen'},{n:'Schrottkanone',cd:.4},{n:'Mini-Atomwerfer',mag:1,rl:2.6,cd:1,tl:'pumpen'},{n:'Kältestrahler',sprit:1},{n:'Wasserwerfer',cd:.03});
 while(mg.length<20)mg.push(WA[mg.length].mag||0);while(pl_has0.length<20)pl_has0.push(false);
 const VORR=[0,96,30,120,49,0,0,24,0,0,0,0,12,3,0,40,0,2,0,0],vor=VORR.slice();
-const ZWEI=['T Bodenschlag','T zoomen','T Aufschlag oder Rollen','T Dauerfeuer','T beide Läufe','G oder T anzünden','','T zugleich oder nacheinander','T Schild aus Trümmern','T aufladen','T zusammenziehen','T zuschweißen','','','','T Mauer','T Schrott ansaugen','','',''];
+const ZWEI=['T Bodenschlag','T zoomen','T Aufschlag oder Rollen','V Stoß · Rechtsklick zielt · T Dauerfeuer','T beide Läufe','G oder T anzünden','','T zugleich oder nacheinander','T Schild aus Trümmern','T aufladen','T zusammenziehen','T zuschweißen','','','','T Mauer','T Schrott ansaugen','','',''];
 let modN=[0,0,0,0,0,0,0,0,0,0],zoom=0,laden9=0;const SCHROTT=[];
 function boxMesh(L){const M=new Map(),k=(x,y,z)=>x+200+(y+200)*400+(z+200)*160000;for(const b of L){const[x0,y0,z0,x1,y1,z1,m,r]=b;for(let z=z0;z<=z1;z++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(r){const cx=(x0+x1)/2,cy=(y0+y1)/2,q=(x1-x0)/2+.35;if((x-cx)**2+(y-cy)**2>q*q)continue}if(m<0)M.delete(k(x,y,z));else M.set(k(x,y,z),[x,y,z,m])}}
   const a=[];for(const[,[x,y,z,m]]of M)if(![[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].every(([i,j,l])=>M.has(k(x+i,y+j,z+l))))a.push(x,y,z,m);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{vao:cubeVAO(buf,[4],16),n:a.length/4}}
@@ -45,12 +45,14 @@ function rueck(z,p){VW.rv+=z*14;VW.rpv+=p*14;VW.sl=1}
 function waffenDraw(){const dt=Math.min(.05,(performance.now()-(waffenDraw.t||0))/1000);waffenDraw.t=performance.now();if(BENCH||!running||KRYO.in||grab||drive||KAM.an||FLIEG.an||PANZER.an&&pl.wp!==0||MASCH.an)return;const w=pl.wp,m=W3[w];if(!m)return;const v=VW;
   if(w!==lWp){lWp=w;v.wx=1;v.sl=v.rz=v.rp=v.rv=v.rpv=v.pu=0}v.wx=Math.max(0,v.wx-dt*4.5);let dy=((pl.yaw-v.ly+9.42478+62.8318)%6.28319)-3.14159,dp=pl.pitch-v.lp;v.ly=pl.yaw;v.lp=pl.pitch;v.y=clamp(v.y*Math.exp(-9*dt)+dy*.55,-.22,.22);v.p=clamp(v.p*Math.exp(-9*dt)+dp*.5,-.18,.18);
   v.rv+=(-170*v.rz-17*v.rv)*dt;v.rz+=v.rv*dt;v.rpv+=(-150*v.rp-15*v.rpv)*dt;v.rp+=v.rpv*dt;v.sl=Math.max(0,v.sl-dt*7);if(v.pu>0)v.pu=Math.max(0,v.pu-dt*2.2);v.ziel+=((zoom?1:0)-v.ziel)*Math.min(1,dt*12);
-  const b=Math.sin(pl.bob)*.043*(v.gang||0),bx=Math.cos(pl.bob*.5)*.036*(v.gang||0),lauf=keys.ShiftLeft&&Math.hypot(pl.vx,pl.vz)>25&&pl.cool<=0?1:0;v.la=(v.la||0)+(lauf-(v.la||0))*Math.min(1,dt*8);const rl=WA[w].rl||1,ld=lade>0?Math.sin(Math.min(1,Math.max(0,1-lade/rl))*Math.PI):0,s=pl.swing||0;
+  const b=Math.sin(pl.bob)*.043*(v.gang||0),bx=Math.cos(pl.bob*.5)*.036*(v.gang||0),lauf=keys.ShiftLeft&&Math.hypot(pl.vx,pl.vz)>25&&pl.cool<=0?1:0;v.la=(v.la||0)+(lauf-(v.la||0))*Math.min(1,dt*8);const rl=WA[w].rl||1,ld=lade>0&&!(w===3&&WB.ok)?Math.sin(Math.min(1,Math.max(0,1-lade/rl))*Math.PI):0,s=pl.swing||0;
   v.dt=dt;const mm=WB.ok&&(w===1||w===3)?1:0;let O=m.o.slice(),lq=qmul(qy(v.y+v.la*.55-.03),qx(-v.p+v.rp-v.la*.25-ld*(mm?-.38:.35)-v.wx*.9));if(WB.ok&&w===1&&v.ziel>.01)lq=qmul(lq,qy(.03*v.ziel));O[0]+=bx*(1-v.ziel*.95)-v.y*.6-v.ziel*(O[0]);O[1]+=b*(1-v.ziel*.85)+v.p*.4+ld*(mm?.3:-.28)-v.wx*.7-v.la*.12+v.ziel*.33;O[2]+=v.rz+(pl.tritt?.1:0);if(WB.ok&&w===1){O[1]-=v.ziel*.052;O[2]-=v.ziel*.55}if(ld){lq=qmul(lq,qz(-ld*(mm?.75:.5)));if(mm){O[0]-=ld*.12;O[2]-=ld*.25}}
   if(w===0){const k=Math.sin(s*3.14),vor=s>.55?(1-s)*2.2:s*1.8;O[0]-=k*.45;O[1]+=k*.35;O[2]-=k*.55;lq=qmul(lq,qmul(qx(-.42+(s>0?vor*-1.5+.35:0)),qz(-.16+k*.5)))}if(w===8&&s){O[2]-=Math.sin(s*3.14)*.9}
   lq=waffenHaltung(v,w,O,lq,dt);
   if(w===5&&mouse){lq=qmul(lq,qz(.9));O[1]+=.35}
+  if(w===3&&WB.ok)lq=pisHaltung(v,O,lq,dt);
   const q=qmul(qmul(qy(pl.yaw),qx(pl.pitch)),lq),base=qmul(qy(pl.yaw),qx(pl.pitch)),c=qrot(base,...O),P=[pl.x+c[0],pl.eye+c[1],pl.z+c[2]];
+  if(w===3)PIS.lage={q,P:c};
   if(WB.ok){wbDraw(w,q,P,v,rl,base);return}
   gl.useProgram(P_WA.p);common(P_WA);gl.uniform1f(P_WA.u.uSk,WE);gl.depthRange(0,.05);const mal=(M,l,rq)=>{const r=qrot(q,l[0]*WE,l[1]*WE,l[2]*WE);gl.uniform3f(P_WA.u.uP,P[0]+r[0],P[1]+r[1],P[2]+r[2]);gl.uniform4fv(P_WA.u.uQ,rq?qmul(q,rq):q);gl.bindVertexArray(M.vao);gl.drawArrays(gl.TRIANGLES,0,M.n)};
   const t=performance.now()*.001;for(const e of m.t){let l=[0,0,0],r=null;if(e.an==='schlitten')l[2]=v.sl*7;else if(e.an==='mag'&&lade>0){const k=1-lade/rl;l[1]=k<.5?-k*60:-Math.max(0,(.8-k)*90);if(k>.42&&k<.5)continue}else if(e.an==='pumpe')l[2]=Math.sin(Math.min(1,v.pu)*3.14)*9;else if(e.an==='trommel')r=qz(t*(w===12||w===13||w===16&&keys.KeyT?6:0)+(v.tr=(v.tr||0)+v.sl*dt*9));else if(e.an==='flamme'&&!(mouse&&sprit>0)&&t%.2<.1)continue;else if(e.an==='blink'&&t%1<.35&&w!==8)continue;else if(e.an==='kopf'&&mg[17]<=0)continue;mal(e.m,l,r)}
@@ -105,7 +107,7 @@ function waffenStep(dt){flugStep(dt);for(let i=AUFL.length-1;i>=0;i--){const a=A
   // Schild: Trümmer kreisen um dich und fangen Kugeln
   if(SCHILD.t>0){SCHILD.t-=dt;SCHILD.a+=dt*3;for(let i=0;i<SCHILD.l.length;i++){const b=SCHILD.l[i];if(!b.rb||b.dead)continue;const a=SCHILD.a+i*6.283/SCHILD.l.length,x=pl.x+Math.cos(a)*(7+b.rad*.6),z=pl.z+Math.sin(a)*(7+b.rad*.6),y=pl.y+4+Math.sin(a*2)*1.5;b.own=1;b.rb.setLinvel({x:(x-b.p[0])*12,y:(y-b.p[1])*12,z:(z-b.p[2])*12},true)}if(SCHILD.t<=0)schildLos()}
   if(pl.wp===9&&keys.KeyT&&laden9<1){laden9=Math.min(1,laden9+dt*.7);klang('lad','l_brumm',undefined,0,0,laden9,1+laden9*2)}
-  if(zoom&&(pl.wp!==1||drive))zoom=0;panzerStep(dt)}
+  if(zoom&&(pl.wp!==1&&pl.wp!==3||drive))zoom=0;panzerStep(dt)}
 const SCHILD={t:0,a:0,l:[]};function schildLos(){const f=fwd();for(const b of SCHILD.l)if(b.rb&&!b.dead){b.radx=true;b.radr=clamp(b.rad*.7,2.4,5);b.radt=2;b.own=.8;const s=Math.min(120,16000/(b.mass+60));b.rb.setLinvel({x:f[0]*s,y:f[1]*s+6,z:f[2]*s},true)}SCHILD.l=[];SCHILD.t=0;ton('schub',undefined,0,0,{v:1})}
 /* T: Zweitfunktion */
 function zweit(){if(drive||DLG||KAM.an||fin||FLIEG.an||MASCH.an)return;const w=pl.wp,o=[pl.x,pl.eye,pl.z],d=fwd();if(PANZER.an){panzerSprung();return}switch(w){

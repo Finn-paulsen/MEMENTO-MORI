@@ -16,7 +16,7 @@ function waffenHaltung(v,w,O,q,dt){
   O[2]+=.018*v.gang*Math.sin(pl.bob*2)*ruhe;
   const roll=v.neige*.061*ruhe+druck+.013*Math.sin(pl.bob*.5)*v.gang*ruhe;
   // Kurzer Blick über die Seite des Modells. Die Hände folgen derselben Drehung.
-  const ansehen=keys.KeyI&&!mouse&&!zoom&&lade<=0&&pl.cool<=0&&!DLG&&v.la<.08?1:0;
+  const ansehen=w!==3&&keys.KeyI&&!mouse&&!zoom&&lade<=0&&pl.cool<=0&&!DLG&&v.la<.08?1:0;
   v.blick=(v.blick||0)+(ansehen-(v.blick||0))*(1-Math.exp(-dt*(ansehen?6:15)));
   const f=v.blick;
   O[0]-=.12*f;O[1]+=.22*f;O[2]-=.26*f;
@@ -24,6 +24,6 @@ function waffenHaltung(v,w,O,q,dt){
   return qmul(drehen,qmul(q,qz(roll-f*(.52+.08*Math.sin(v.atem)))))
 }
 function magazinText(w){
-  if(lade>0)return 'Nachladen  '+Math.round(100*clamp(1-lade/w.rl,0,1))+' %';
+  if(lade>0)return 'Nachladen  '+Math.round(100*clamp(1-lade/(pl.wp===3?PIS.dauer:w.rl),0,1))+' %';
   return mg[pl.wp]+' / '+vor[pl.wp]
 }

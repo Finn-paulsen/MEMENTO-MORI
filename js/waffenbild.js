@@ -11,13 +11,15 @@ const WBH=[
 // Handgelenk je Haltung und Richtung des Unterarms
 const WBG={abzug:[2,-3.5,6.6],faust:[2,-3.5,6.6],faustL:[-2,-3.5,6.6],stuetz:[-2.75,-3.5,5.6],stuetzR:[2.75,-3.5,5.6]};
 async function wbLaden(){if(typeof WAFFEN1_MESH==='undefined'||typeof WAFFEN2_MESH==='undefined'||typeof WAFFEN3_MESH==='undefined')return;
-  await Promise.all([[WAFFEN1_MESH,WAFFEN1_TEILE,WAFFEN1_AO],[WAFFEN2_MESH,WAFFEN2_TEILE,WAFFEN2_AO],[WAFFEN3_MESH,WAFFEN3_TEILE,WAFFEN3_AO]].map(async([M,T,S])=>{
+  await Promise.all([[WAFFEN1_MESH,WAFFEN1_TEILE,WAFFEN1_AO],[WAFFEN2_MESH,WAFFEN2_TEILE,WAFFEN2_AO],[WAFFEN3_MESH,WAFFEN3_TEILE,WAFFEN3_AO],...(typeof WAFFEN4_MESH==='undefined'?[]:[[WAFFEN4_MESH,WAFFEN4_TEILE,WAFFEN4_AO]])].map(async([M,T,S])=>{
     const a=await riEntpack(M),roh=atob(S),c=new Uint8Array(roh.length);for(let i=0;i<c.length;i++)c[i]=roh.charCodeAt(i);
     const s=new Uint8Array(await new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),I=new Uint16Array(a.buffer.slice(M.vertices*20)),L=T.map(t=>({w:t[0],an:t[1],d:t[2],a:-1,n:0}));
     for(let i=0;i<I.length;i++){const l=L[a[I[i]*20+15]];if(l.a<0)l.a=i;l.n++}
     // Das Gelenk wird nach dem Aufteilen nicht mehr gebraucht, dort steht jetzt der Schatten in den Fugen
     for(let i=0;i<M.vertices;i++)a[i*20+15]=s[i];const m=riPack(M,a);M.z='';WB.n+=M.count/3;
-    for(const l of L){if(l.a<0)continue;l.vao=m.vao;if(l.w<0)WB.h[l.an]=l;else(WB.w[l.w]=WB.w[l.w]||[]).push(l)}}));
+    for(const l of L){if(l.a<0)continue;l.vao=m.vao;l.neu=T.some(t=>t[1]==='patrone');if(l.w<0)WB.h[l.an]=l;else(WB.w[l.w]=WB.w[l.w]||[]).push(l)}}));
+  // Die ausgearbeitete Pistole ersetzt die einfache
+  if(WB.w[3].some(l=>l.neu))WB.w[3]=WB.w[3].filter(l=>l.neu);
   const vs=FSH+CUBE+`layout(location=0)in vec3 v;layout(location=1)in vec3 n;layout(location=2)in float a;layout(location=3)in vec4 c;uniform mat4 uVP;uniform vec3 uP;uniform vec4 uQ;uniform float uSk;out vec3 vP,vN,vL,vM;out float vA;flat out vec4 vC;
   void main(){vL=v;vM=n;vA=a/255.;vP=uP+rot(uQ,v*uSk);vN=rot(uQ,n);vC=c;gl_Position=uVP*vec4(vP,1.);}`;
   const fs=FSH+LIGHT+`uniform float uZeit;in vec3 vP,vN,vL,vM;in float vA;flat in vec4 vC;out vec4 o;
@@ -40,6 +42,8 @@ async function wbLaden(){if(typeof WAFFEN1_MESH==='undefined'||typeof WAFFEN2_ME
     else if(t==47.){float p=.78+.22*sin(uZeit*7.+l.z*.6);o=vec4(shade(c,n,vP,1.,1.9*p),1.);return;}
     else if(t==48.){em=-1.6*(.7+.5*fl);c*=.72+.2*fl;c=mix(c,vec3(.10,.075,.035),schmutz*.7);c=mix(c,vec3(.62,.47,.24),kante*.5);}
     else if(t==49.){float r=smoothstep(.3,.75,fl*.55+fe*.5);c=mix(vec3(.15,.145,.14),vec3(.20,.075,.026)*(.7+.7*fein),r);em=mix(-.9,-.05,r);q=vec3(fein-.5,fe-.5,0.)*.3*r;}
+    else if(t==54.){em=-1.0*(.9+.15*fein);c*=.92+.14*fl;float ab=kante*(.35+.65*step(.42,fe));c=mix(c,vec3(.17,.175,.18),ab*.55);em=mix(em,-1.35,ab*.6);q=vec3(fein-.5,vn(vec2(l.z*.6,l.y*30.+l.x*24.))-.5,0.)*.035;}
+    else if(t==55.){em=-.24;c*=.85+.25*fein;c=mix(c,c*1.9,kante*.5);q=vec3(fein-.5,vn(l.yz*17.+l.xx*9.)-.5,vn(l.zy*21.)-.5)*.22;}
     else if(t==50.)em=-2.4;
     else if(t==51.){c*=.74+.3*fl+.18*fein;em=-.05;q=vec3(fein-.5,fe-.5,fl-.5)*.25;}
     else if(t==52.){o=vec4(shade(c*.4,n,vP,.05,0.),1.);return;}
@@ -61,10 +65,12 @@ function wbDraw(w,q,P,v,rl,base){const p=WB.p,u=p.u,L=WB.w[w];if(!L)return;const
   const mal=(l,o,rq,d)=>{if(!l)return;let x=o;if(d&&rq){const r=qrot(rq,d[0],d[1],d[2]);x=[o[0]+d[0]-r[0],o[1]+d[1]-r[1],o[2]+d[2]-r[2]]}const r=qrot(q,x[0]*WE,x[1]*WE,x[2]*WE);gl.uniform3f(u.uP,P[0]+r[0],P[1]+r[1],P[2]+r[2]);gl.uniform4fv(u.uQ,rq?qmul(q,rq):q);gl.bindVertexArray(l.vao);gl.drawElements(gl.TRIANGLES,l.n,gl.UNSIGNED_SHORT,l.a*2)};
   // Nachladen mit Magazin: greifen, herausziehen, neues einschieben, durchladen
   let mag=0,zug=0;if(k>=0&&mitMag){mag=-34*(k<.5?wbS(.16,.42,k):1-wbS(.5,.72,k));zug=wbS(.78,.86,k)*(1-wbS(.9,.97,k))}
+  const PB=w===3&&L[0].neu?pisBild():null;
   const sprung=(FALL.frei||FALL.an)&&!mouse&&!zoom&&lade<=0&&pl.cool<=0;
   if(sprung){q=base;P=[pl.x,pl.eye,pl.z]}
   if(!sprung)for(const l of L){let o=[0,0,0],r=null;
-    if(l.an==='schlitten')o[2]=w===10?(seilA?6:0)+v.sl*7:Math.max(v.sl,zug,w===3&&mg[w]===0&&(k<0||k<.86)?1:0)*(w===3?4.5:7);
+    if(PB){const g=PB.T[l.an];if(!g)continue;o=g[0];r=g[1]||null}
+    else if(l.an==='schlitten')o[2]=w===10?(seilA?6:0)+v.sl*7:Math.max(v.sl,zug,w===3&&mg[w]===0&&(k<0||k<.86)?1:0)*(w===3?4.5:7);
     else if(l.an==='mag'){if(k>=0){o[1]=mag;o[2]=-mag*.12;o[0]=mag*.13;r=qz(mag*.006)}}
     else if(l.an==='pumpe')o[2]=Math.sin(Math.min(1,v.pu)*3.14)*9;
     else if(l.an==='trommel')r=qz(t*(w===12||w===13||w===16&&keys.KeyT?6:0)+(v.tr=(v.tr||0)+v.sl*(v.dt||.016)*9)+(k>=0?k*k*9:0));
@@ -76,7 +82,8 @@ function wbDraw(w,q,P,v,rl,base){const p=WB.p,u=p.u,L=WB.w[w];if(!L)return;const
     return [seite===1?'faust':'faustL',[x/WE,y/WE,-1.62/WE],seite*(.62-.5*f)]
   };
   const H=sprung?{re:sprungHand(1),li:sprungHand(-1)}:WBH[w]||{},hand=(h,li)=>{if(!h)return;let o=h[1].slice(),typ=h[0],rz=h[2]?qz(h[2]):null;
-    if(li&&!sprung){if(w===4||w===15)o[2]+=Math.sin(Math.min(1,v.pu)*3.14)*9;
+    if(li&&PB&&!sprung){o=PB.li;rz=PB.rz?qz(PB.rz):null}
+    else if(li&&!sprung){if(w===4||w===15)o[2]+=Math.sin(Math.min(1,v.pu)*3.14)*9;
       if(k>=0){if(mitMag){const g=wbS(0,.14,k)*(1-wbS(.74,.8,k)),z=w===3?[-.4,-10.2,3.6]:[-.2,-8.6,-5.4];o=o.map((a,i)=>a+(z[i]-a)*g);o[1]+=mag;o[2]-=mag*.12;o[0]+=mag*.13;}else{const s=Math.sin(k*3.14);o[1]-=s*13;o[2]+=s*11;o[0]+=Math.sin(k*18)*s*1.2}}}
     
     mal(WB.h[typ],o,rz);const g=WBG[typ],r=rz?qrot(rz,g[0],g[1],g[2]):g,s=typ==='faustL'||typ==='stuetz'?-1:1;
