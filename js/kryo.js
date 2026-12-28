@@ -42,7 +42,8 @@ function bauKryo(){const r=PZ.find(r=>r.x0===BUNKER.stollen.x-21&&r.z0===BUNKER.
   kaltBau();
   KRYO.licht=[KX,Y+8,KZ,46,.2,.3,.4];LICHTM.push(KRYO.licht);
   q.v=new Uint8Array(q.m.length);for(let y=q.y0,i=0;y<=q.y1;y++)for(let z=q.z0;z<=q.z1;z++)for(let x=q.x0;x<=q.x1;x++,i++)q.v[i]=V[idx(x,y,z)];
-  for(let y=r.y0,i=0;y<=r.y1;y++)for(let z=r.z0;z<=r.z1;z++)for(let x=r.x0;x<=r.x1;x++,i++)r.v[i]=V[idx(x,y,z)]}
+  for(let y=r.y0,i=0;y<=r.y1;y++)for(let z=r.z0;z<=r.z1;z++)for(let x=r.x0;x<=r.x1;x++,i++)r.v[i]=V[idx(x,y,z)];
+  if(typeof bvAfterBauKryo==='function')bvAfterBauKryo()}
 /* --------------------------------------------------------------- Aufstellen */
 function initKryo(){Object.assign(D_,{
   kap_ilse:{s:()=>'a',n:{a:{t:'Kalt. So kalt. … Moment. Ich kenne Ihre Akte. Da stand kein Name, nur ein Strich.',o:[['Wer hat mich hier eingesperrt?','wer'],['Geh nach Hause.','gut',()=>{RUF.ehre+=3}],['Gib mir, was du hast.','angst',()=>{RUF.angst+=4}]]},
@@ -54,7 +55,8 @@ function initKryo(){Object.assign(D_,{
     gut:{t:'Hier, der Akku passt in Ihr Gerät. Ich brauche ihn nicht mehr. Ich werde Gärtner.',f:()=>kapGeben(kapN('kap_behn')),o:[['(Gehen)',null]]},angst:{t:'Ein Akku. Mehr habe ich nicht. Ehrlich.',f:()=>kapGeben(kapN('kap_behn')),o:[['(Gehen)',null]]}}},
   kap_leser:{s:()=>'a',n:{a:{t:'Und wenn sie nicht gestorben sind … Oh. Sie sind es. Ich habe Sie mir größer vorgestellt.',o:[['Du erzählst Kindern von mir.','kind'],['Lies weiter vor.','gut',()=>{RUF.angst+=4}],['Hör auf damit.','still',()=>{RUF.ehre+=3}]]},
     kind:{t:'Jeden Abend. Sie wollten immer wissen, wie er in die Häuser kommt. Ich habe gesagt: Er war schon drin.',o:[['Lies weiter vor.','gut',()=>{RUF.angst+=4}],['Hör auf damit.','still',()=>{RUF.ehre+=3}]]},
-    gut:{t:'Dann nehmen Sie das Buch. Ich kann es auswendig. Das Ende schreibe ich morgen um.',f:()=>kapGeben(kapN('kap_leser')),o:[['(Gehen)',null]]},still:{t:'Aufhören? Die Kinder schlafen schon seit Jahren nicht mehr ohne Sie. Nehmen Sie das Buch.',f:()=>kapGeben(kapN('kap_leser')),o:[['(Gehen)',null]]}}}})}
+    gut:{t:'Dann nehmen Sie das Buch. Ich kann es auswendig. Das Ende schreibe ich morgen um.',f:()=>kapGeben(kapN('kap_leser')),o:[['(Gehen)',null]]},still:{t:'Aufhören? Die Kinder schlafen schon seit Jahren nicht mehr ohne Sie. Nehmen Sie das Buch.',f:()=>kapGeben(kapN('kap_leser')),o:[['(Gehen)',null]]}}}});
+  if(typeof bvAfterInitKryo==='function')bvAfterInitKryo()}
 // Stellt Halle, Insassen und Sperre passend zum Spielstand her
 function kryoStand(){kaltReset();for(let i=foes.length-1;i>=0;i--)if(foes[i].kap)foes.splice(i,1);
   for(const k of KAPS){if(k.id)delete NPC[k.id];k.t=HABE['kap_'+k.n]?1:0;k.mensch=null;if(!k.id||k.t)continue;const N=PN[k.s],e=mensch(k.id,k.name,k.x+.5,KY+1.02,k.z+.5,k.ves,k.coat,{fest:true,kap:k.n,eis:true,yaw:Math.atan2(-N[0],-N[2])});e.x=e.hx=k.x+.5;e.z=e.hz=k.z+.5;e.y=KY+1.02;k.mensch=e}
@@ -66,6 +68,7 @@ const kryoTest=()=>Qs.has('test')&&!Qs.has('kryo');
 function kryoStart(){if(KRYO.in)return;let w=null;try{w=JSON.parse(localStorage.getItem('schutt-welt')||'null')}catch(e){}
   if(kryoTest()||w&&w.habe&&w.habe.wach){hole();revReset();HABE.wach=HABE.heim=true;for(const o of ITEMS)if(HABE[o.id])o.weg=true;schlossStand();kryoStand();setGoal();weap();say('Folge dem Weg nach Osten. Rauch über dem Sägewerk.',6);return}chapter(0)}
 function kryoLos(){if(kryoTest()){HABE.wach=HABE.heim=true;setGoal();return}
+  if(typeof bvKryoLos==='function'&&bvKryoLos())return
   const k=KAPS[0];Object.assign(KRYO,{in:true,n:0,t:0});Object.assign(pl,{x:k.x+.6,y:KY+1.02,z:k.z+.5,yaw:-Math.PI/2,pitch:0,vx:0,vy:0,vz:0,hp:100});pl.eye=pl.y+6.3;
   // Zwei der vier Wachen sind schon unten und sehen nach
   const L=foes.filter(e=>e.bunker==='stollen'&&!e.weiss&&e.hp>0);L.slice(0,2).forEach((e,i)=>{e.x=e.tx=BUNKER.stollen.x+(i?9:-5);e.z=e.tz=BUNKER.stollen.z-(i?25:18);e.y=KY+.05;e.home={x:BUNKER.stollen.x,z:BUNKER.stollen.z-21,r:9};e.alert=e.sus=0;e.way=null});
@@ -77,11 +80,11 @@ function kryoFrost(){let e=document.getElementById('frost');if(!e){e=document.cr
 function kryoSchlag(){if(!KRYO.in||KRYO.t<1.4||KRYO.t-(KRYO.tz||0)<.42)return;KRYO.tz=KRYO.t;KRYO.n++;ruck=Math.max(ruck,.12+KRYO.n*.05);ton('schlag_stein',undefined,0,0,{v:.7,r:1.2+KRYO.n*.06});ton(TB.eisriss?'eisriss':'bruch_glas',undefined,0,0,{v:.5+KRYO.n*.1});kryoFrost();
   if(KRYO.n===1)kaltKlopfen();if(KRYO.n<5)return;const k=KAPS[0];Object.assign(KRYO,{in:false,tz:0});document.getElementById('frost').style.opacity=0;ruck=.6;ton('bruch_glas',undefined,0,0,{v:1.3,r:.8});ton('zischen',undefined,0,0,{v:1});for(let i=0;i<46;i++)debris(k.x+3,KY+2+R()*6,k.z-2+R()*5,8+R()*22,R()*10,(R()-.5)*14,.3+R()*.4,i%3?EIS:GLASS);
   for(let i=0;i<16;i++)puff(k.x+3,KY+1+R()*3,k.z-2+R()*5,5+R()*9,R()*2,(R()-.5)*8,2,5,2.4,[.34,.38,.41],.2);pl.x=k.x+5.2;pl.y=KY+.05;pl.vx=6;HABE.kap_1=true;k.t=1;setGoal();weap();
-  talk(['Neben deiner Kapsel hat ein Techniker seinen Hammer liegen lassen. Jetzt gehört er dir.',5]);spaeter(4,()=>!HABE.kryo&&!DLG&&funk('„Die Anzeige sagt, Kapsel eins ist leer. Sag mir, dass die Anzeige kaputt ist.“',5))}
+  talk(['Neben deiner Kapsel hat ein Techniker seinen Hammer liegen lassen. Jetzt gehört er dir.',5]);spaeter(4,()=>!HABE.kryo&&!DLG&&funk('„Die Anzeige sagt, Kapsel eins ist leer. Sag mir, dass die Anzeige kaputt ist.“',5));if(typeof bvAfterKryoSchlag==='function')bvAfterKryoSchlag()}
 function notstrom(){if(HABE.kryo)return;HABE.kryo=true;setz('notstrom',1);merke();kryoLampen(true);ton('energie',undefined,0,0,{v:1});kaltTorStart();
   if(!HABE.wach){for(const e of foes)if(e.bunker==='stollen'&&e.hp>0&&e.y<KY+4){e.sus=20;e.tx=KX+26;e.tz=KZ+(R()-.5)*4;e.wait=0;e.way=null}setGoal()}}
 /* ------------------------------------------------------- Die anderen Kapseln */
-function kapDruck(k){if(k.t<=0){k.t=.001;HABE['kap_'+k.n]=true;merke();ton('zischen',k.x,KY+5,k.z,{v:1.1,ref:30});ton('schlag_metall',k.x,KY+5,k.z,{v:.6,r:.7});for(let i=0;i<18;i++)puff(k.x+(R()-.5)*4,KY+1+R()*2,k.z+PN[k.s][2]*3,(R()-.5)*5,R()*1.5,PN[k.s][2]*(3+R()*7),2,4.5,2.6,[.34,.38,.41],.2);
+function kapDruck(k){if(typeof bvKapDruck==='function'&&bvKapDruck(k))return;if(k.t<=0){k.t=.001;HABE['kap_'+k.n]=true;merke();ton('zischen',k.x,KY+5,k.z,{v:1.1,ref:30});ton('schlag_metall',k.x,KY+5,k.z,{v:.6,r:.7});for(let i=0;i<18;i++)puff(k.x+(R()-.5)*4,KY+1+R()*2,k.z+PN[k.s][2]*3,(R()-.5)*5,R()*1.5,PN[k.s][2]*(3+R()*7),2,4.5,2.6,[.34,.38,.41],.2);
     if(k.leer)spaeter(1.6,()=>{HABE['kapl_'+k.n]=true;merke();say('Leer. Von innen zerkratzt. Fünf Finger, dann keine mehr.',5);merk('Kapsel 7','Jemand war vor dir wach.')});return}
   if(k.leer)return say('Leer. Die Kratzer reichen bis zum Boden.',3);if(HABE['kapl_'+k.n])return say('Hier ist nichts mehr zu holen.',2);
   if(k.tot)kapGeben(k);else if(NPC[k.id]&&NPC[k.id].hp>0)rede(k.id);else kapGeben(k)}
@@ -115,7 +118,7 @@ function kryoStep(dt){kaltStep(dt);const k0=KAPS[0];KRYO.bl=0;
   if(KRYO.in){KRYO.t+=dt;pl.x=k0.x+.6;pl.y=KY+1.02;pl.z=k0.z+.5;pl.vx=pl.vy=pl.vz=0;pl.eye=pl.y+6.3;pl.cool=.4;if(mouse){mouse=false;kryoSchlag()}klang('kryo','l_bunker',undefined,0,0,.5,1.3);if(KRYO.t%3.4<dt)puff(pl.x+1.4,pl.eye-.5,pl.z,1.5,.4,0,.5,1.4,1.3,[.9,.96,1],.35)}
   const nah=Math.hypot(pl.x-KX,pl.z-KZ)<60&&pl.y<BUNKER.stollen.h;if(nah){const t=performance.now()*.001,l=KRYO.licht;if(HABE.kryo){l[4]=.75;l[5]=.95;l[6]=1.1}else{const p=.25+.75*Math.max(0,Math.sin(t*3.2));l[4]=.19+.13*p;l[5]=.47+.06*p;l[6]=.68+.06*p;if(!KRYO.in&&!HABE.wach)klang('kryoalarm','l_alarm',KX,KY+9,KZ,.22,.8,{ref:30})}
     // Kapseln sind nur Bild, deshalb hier von Hand undurchlässig
-    if(!KRYO.in&&pl.y<KY+9)for(const k of KAPS){const dx=pl.x-k.x-.5,dz=pl.z-k.z-.5,d=Math.hypot(dx,dz)||1;if(d<4.2){pl.x+=dx/d*(4.2-d);pl.z+=dz/d*(4.2-d)}}
+    if(!KRYO.in&&pl.y<KY+9)for(const k of KAPS){if(k.n===1)continue;const dx=pl.x-k.x-.5,dz=pl.z-k.z-.5,d=Math.hypot(dx,dz)||1;if(d<4.2){pl.x+=dx/d*(4.2-d);pl.z+=dz/d*(4.2-d)}}
     if(R()<dt*5&&!HABE.wach)puff(KX-17+R()*34,KY+.3,KZ-12+R()*24,(R()-.5)*2,.1,(R()-.5)*2,3,2,3,[.4,.45,.5],.10)}
   for(const k of KAPS)if(k.t>0&&k.t<1){k.t=Math.min(1,k.t+dt/1.5);if(k.t>=1)kapAuf(k)}
   if((kryoT+=dt)<.2)return;kryoT=0;seeAbwehr(.2);
