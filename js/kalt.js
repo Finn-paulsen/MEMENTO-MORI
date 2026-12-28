@@ -7,7 +7,7 @@ function kaltBau(){
  for(const k of KAPS.slice(1)){
    const s=PN[k.s][2];
    LICHTM.push([k.x+.5,KY+1.6,k.z+.5+s*4,8,.35,.85,1.12]);
-   tafel(k.x+.5,KY+1.5,k.z+.5+s*3.65,k.s,1.85,.78,'0'+k.n,{at:-1,bg:'#13212c',fg:'#b5edff',e:.9,weit:60})
+   tafel(k.x+.5,KY+1.5,k.z+.5+s*3.65,k.s,1.85,.78,String(k.n).padStart(2,'0'),{at:-1,bg:'#13212c',fg:'#b5edff',e:.9,weit:60})
  }
  tafel(KFX,KY+8,KFZ-12.55,'n',8,1,'↑   FÖRDERKORB    03',{at:-1,bg:'#112532',fg:'#ffe197',e:1,weit:65});
  tafel(KFX,KY+6.9,KFZ+4.44,'n',6.6,1,'03    /    ÜBER TAGE',{at:-1,bg:'#243038',fg:'#ffda7a',e:.65});
@@ -18,12 +18,12 @@ function kaltBau(){
 }
 function kaltReset(){Object.assign(KALT,{tor:HABE.kryo?10:0,fahrt:0,oben:false,y:0})}
 function kaltKlopfen(){
- for(const d of [.48,.73,1.25])spaeter(d,()=>{if(!HABE.kap_3)ton('schlag_metall',KX-4,KY+6,KZ-8,{v:.75,r:.55,ref:23,min:.08})})
+ for(const d of [.48,.73,1.25])spaeter(d,()=>{if(!HABE.bv_capsule12)ton('schlag_metall',KX+4,KY+6,KZ-8,{v:.75,r:.55,ref:23,min:.08})})
 }
 function kaltTorStart(){
  KALT.tor=.001;funk('„Stollen drei. … Druckausgleich. … Gelbe Linie freihalten.“',5);
  ton('zischen',KX+18,KY+5,KZ,{ref:35,v:1});
- if(!HABE.kap_3)kaltKlopfen()
+ if(!HABE.bv_capsule12)kaltKlopfen()
 }
 function kaltFahrt(){
  if(KALT.fahrt||KALT.oben)return;
@@ -60,22 +60,22 @@ function kaltStep(dt){
  }
 }
 function kaltBild(){
- if(Math.abs(cx0-KX)>80||Math.abs(cz0-KZ)>60||cy0>43)return;
+ if(kryoFern(cx0,cz0)>60||cy0>43)return;
  const a=KALT,T=a.u,stahl=[.21,.29,.34],frost=[.5,.67,.71],g=[.042,.065,.08],kupfer=[.51,.21,.08],licht=[.44,.89,1],gelb=[.93,.48,.06];
  const teil=(x,y,z,w,h,d,c,q=QT,e=0,r=false)=>(r?kugel:cube)(KX+.5+x,KY+y,KZ+.5+z,w,h,d,q,c,e);
  if(cy0<KY+13&&cx0<KX+28){
   for(const s of [-1,1]){
    for(const z of [1.1,3.6,6.6]){
-    teil(0,9.95,z*s,38,.68,.68,z===3.6?kupfer:stahl,QT,0,true);
-    for(let i=-16;i<=16;i+=4)teil(i,9.95,z*s,.24,.84,.84,g,QT,0,true)
+    teil(-32,9.95,z*s,102,.68,.68,z===3.6?kupfer:stahl,QT,0,true);
+    for(let i=-80;i<=16;i+=4)teil(i,9.95,z*s,.24,.84,.84,g,QT,0,true)
    }
-   teil(0,.026,s*6.2,38,.048,.12,gelb);
-   for(let i=-18;i<19;i++)teil(i,.036,s*6.8,.73,.06,.65,g);
-   for(let i=-12;i<=12;i+=8){
+   teil(-32,.026,s*6.2,102,.048,.12,gelb);
+   for(let i=-82;i<19;i++)teil(i,.036,s*6.8,.73,.06,.65,g);
+   for(let i=-76;i<=12;i+=8){
     teil(i,9.48,s*5,5,.15,.58,licht,QT,HABE.kryo?2.3:1.15);
     teil(i,9.3,s*8.15,6,.52,.65,stahl,QT,0,true);
     teil(i,.19,s*7.5,5.7,.32,.6,licht,QT,2);
-    const k=KAPS[(s<0?2:6)+(i+12)/8-1];
+    const k=KAPS.find(k=>k.n>1&&k.x===KX+i&&(k.z-KZ)*s>0);if(!k)continue;
     if(k.t===0){
       // Frontverkleidung um das schmale Sichtfenster
       for(const n of [-1,1]){
@@ -93,9 +93,9 @@ function kaltBild(){
      teil(x,7.65,s*7.72,.8,2.9,.8,frost,qx(s*.48),0,true);
      for(const [z,d,c] of [[7.35,1.04,g],[7.12,.74,stahl],[6.99,.39,frost]])teil(x,6.73,s*z,d,d,.35,c,QT,0,true);
      teil(x,3.18,s*7.42,.15,2.4,.15,[.7,.09,.04],qz(n*.1),0,true);
-     for(let j=0;j<7;j++)teil(x+n*.38,4.6+j*.37,s*(7.9-.48*Math.sin(j*.55)),.19,.47,.21,j%2?g:stahl,qx(-s*.5*Math.cos(j*.55)),0,true)
+     if(Math.abs(KX+i-cx0)<44)for(let j=0;j<7;j++)teil(x+n*.38,4.6+j*.37,s*(7.9-.48*Math.sin(j*.55)),.19,.47,.21,j%2?g:stahl,qx(-s*.5*Math.cos(j*.55)),0,true)
     }
-    const blink=i===-4&&s===-1&&!HABE.kap_3&&HABE.kryo;
+    const blink=k.n===12&&!HABE.bv_capsule12;
     teil(i,8.85,s*7.55,1.4,.14,.15,blink?gelb:licht,QT,blink?2+1.9*Math.sin(T*6):.85)
    }
   }

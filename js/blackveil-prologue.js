@@ -2,7 +2,10 @@
 /* MEMENTO MORI - Prolog 00-15 Min.
    Dieser Inhalt ersetzt den bisherigen Kryo-Inhalt fuer die aktuelle MEMENTO-MORI-Kopie.
 */
-const BV={open:false,state:{capsule12:null,terminal:false},k12:null};
+// Der Stand liegt in HABE und wird deshalb mit dem Spielstand gesichert und bei "Neues Spiel" gelöscht
+const BV={open:false,k12:null,state:{
+  get capsule12(){return HABE.bv_capsule12||null},set capsule12(v){HABE.bv_capsule12=v},
+  get terminal(){return !!HABE.bv_term},set terminal(v){HABE.bv_term=v}}};
 
 const BV_KAPS=[
   [1,'07-A / WRAITH','SUBJECT 07-A','Ungeklärt',true],
@@ -31,45 +34,48 @@ const BV_KAPS=[
   [24,'NIGHT-24','UNKNOWN','STATUS: VERSCHLUSS']
 ];
 
+// Kapsel 1 steht am Westende. Davor zwölf Plätze je Seite im Abstand von 8 Voxeln, 2 bis 13 im Norden, 14 bis 24 im Süden.
+// Ein Platz im Süden bleibt für das Terminal frei. Das Drucktor im Osten muss frei bleiben.
+const BV_TERM=5;
 function bvPositions(n){
-  if(n===1)return [KX-16,KZ,'e'];
-  const west=n<=6, east=n>=7&&n<=12, north=n>=13&&n<=18, south=n>=19;
-  if(west)return [KX-18,KZ-12+(n-1)*5,'e'];
-  if(east)return [KX+18,KZ-12+(n-7)*5,'w'];
-  if(north)return [KX-15+(n-13)*6,KZ-14,'s'];
-  return [KX-15+(n-19)*6,KZ+14,'n'];
+  if(n===1)return [KWEST+3,KZ,'e'];
+  const nord=n<=13,c=nord?n-2:n-14+(n-14>=BV_TERM?1:0);
+  return [KX-76+c*8,KZ+(nord?-11:11),nord?'s':'n'];
 }
 
-// Die bestehenden 9 Kapseln werden für den aktuellen Prototyp durch 24 Datenplätze ersetzt.
+const BV_KLEID={WACHPERSONAL:[.13,.15,.17],SECURITY:[.13,.15,.17],MEDIZIN:[.74,.77,.76],WARTUNG:[.50,.33,.10],MINING:[.42,.30,.16],MILITARY:[.20,.23,.15]};
 KAPS.splice(0,KAPS.length);
-for(const[k,name,group,status,own]of BV_KAPS){
-  const pos=bvPositions(k);
-  const x=pos[0],z=pos[1],s=pos[2];
-  const k12=k===12;
-  const entry=kapNeu(k,x,z,s,{
-    id:k12?'bv_k12':undefined,
-    name,
-    ves:k12?[.56,.64,.68]:[.24,.28,.31],
-    coat:k12?[.18,.22,.28]:[.08,.10,.13],
-    bv:true,
-    bvName:name,
-    bvGroup:group,
-    bvStatus:status,
-    leer:k===7,
-    tot:k!==12&&k!==1&&k%7===0
-  });
-  if(k===1){entry.name='WRAITH / Subject 07-A'}
-  KAPS.push(entry);
+for(const[k,name,group,status]of BV_KAPS){
+  const [x,z,s]=bvPositions(k),v=BV_KLEID[group]||[.30,.34,.38];
+  KAPS.push(kapNeu(k,x,z,s,{
+    // Ohne id bleibt die Kapsel sichtbar leer: die eigene, die fehlende 07 und die gesperrte 21
+    id:k===1||k===7||k===21?undefined:k===12?'bv_k12':'bv_'+k,
+    name,bvStatus:status,leer:k===7,
+    ves:k===12?[.56,.64,.68]:v,coat:v.map(c=>c*.55)
+  }));
 }
 BV.k12=KAPS.find(k=>k.n===12);
+const bvSuche=()=>!BV.state.terminal||!BV.state.capsule12;
+const bvZiel=()=>BV.state.terminal?{x:BV.k12.x+4,y:KY+5,z:BV.k12.z+3}:{x:KX-76+BV_TERM*8,y:KY+5,z:KZ+9};
 
 function bvTerminalOverlay(){
   let root=document.getElementById('bv-terminal');
   if(root)return root;
   root=document.createElement('div');
   root.id='bv-terminal';
-  root.innerHTML='<style>#bv-terminal{position:fixed;inset:7vh 8vw;background:#071018eF;border:1px solid #77d8db;box-shadow:0 0 60px #000;color:#d8f6f5;font:14px Consolas,monospace;z-index:10000;display:none;padding:22px;overflow:auto}#bv-terminal h2{margin:0 0 4px;color:#88ffff}#bv-terminal .sub{color:#83a7ac;margin-bottom:16px}#bv-terminal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#bv-terminal button{font:13px Consolas,monospace;padding:9px;text-align:left;background:#0c2029;color:#d8f6f5;border:1px solid #31545a}#bv-terminal button:hover{background:#173943;border-color:#88ffff}#bv-terminal .active{border-color:#e1b65b}#bv-terminal .detail{margin-top:16px;border-top:1px solid #31545a;padding-top:12px;color:#b9d0d1}#bv-terminal .k12{margin-top:12px;border:1px solid #d9aa54;padding:12px}#bv-terminal .k12 button{display:inline-block;margin-right:8px;color:#071018;background:#d9aa54}</style><h2>ASCENSION // CRYO-07</h2><div class="sub">24 CAPSULE INDEX · LOCAL ACCESS · 2194-03-17</div><div class="grid"></div><div class="detail">Eintrag auswählen.</div>';
+  root.innerHTML=`<style>
+#bv-terminal{position:fixed;inset:6vh 7vw;background:#071018f2;border:1px solid #77d8db;box-shadow:0 0 60px #000;color:#d8f6f5;font:14px Consolas,monospace;z-index:10000;display:none;padding:20px;box-sizing:border-box;grid-template:auto 1fr/3fr 2fr;gap:14px 20px}
+#bv-terminal header{grid-column:1/3;display:flex;justify-content:space-between;align-items:start}
+#bv-terminal h2{margin:0 0 4px;color:#88ffff}#bv-terminal .sub{color:#83a7ac}
+#bv-terminal .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;align-content:start}
+#bv-terminal button{font:13px Consolas,monospace;padding:7px 9px;text-align:left;white-space:pre-line;background:#0c2029;color:#d8f6f5;border:1px solid #31545a;cursor:pointer}
+#bv-terminal button:hover{background:#173943;border-color:#88ffff}#bv-terminal .active{border-color:#e1b65b}
+#bv-terminal .detail{border-left:1px solid #31545a;padding-left:18px;color:#b9d0d1;line-height:1.55;overflow:auto}
+#bv-terminal .k12{border:1px solid #d9aa54;padding:12px}
+#bv-terminal .k12 button{display:block;width:100%;margin-top:10px;color:#071018;background:#d9aa54}</style>
+<header><div><h2>ASCENSION // CRYO-07</h2><div class="sub">24 CAPSULE INDEX · LOCAL ACCESS · 2194-03-17</div></div><button id="bv-zu">Schließen (E)</button></header><div class="grid"></div><div class="detail">Eintrag auswählen.</div>`;
   document.body.append(root);
+  root.querySelector('#bv-zu').onclick=()=>bvTerminalClose();
   const grid=root.querySelector('.grid');
   for(const[k,name,group,status]of BV_KAPS){
     const b=document.createElement('button');
@@ -89,19 +95,18 @@ function bvTerminalSelect(n,b){
   let html=`<b>KAPSEL ${String(n).padStart(2,'0')}</b><br>${data[1]}<br>Gruppe: ${data[2]}<br>Status: ${data[3]}<br><br>`;
   if(n===9)html+=`<b>ANOMALIE:</b> Protokoll sagt Tod 2081. Lokaler Medienindex enthält eine Aufnahme aus 2142.`;
   if(n===12){
+    const w=BV.state.capsule12;
     html+=`<div class="k12">POTENTIAL COMPANION / EINGRIFF KRITISCH<br>Risiko: unbestimmt · Energie: unzureichend · medizinische Freigabe: verweigert`;
-    html+=`<br><button id="bv-rescue">RETTUNG RISIKIEREN</button><button id="bv-delay">VORLÄUFIG NICHT ÖFFNEN</button></div>`;
+    if(w)html+=`<br><br><b>Gespeichert: ${w==='rescue'?'Rettung riskieren.':'Vorläufig nicht öffnen.'}</b>`;
+    if(w!=='rescue')html+=`<button id="bv-rescue">RETTUNG RISKIEREN</button>`;
+    if(!w)html+=`<button id="bv-delay">VORLÄUFIG NICHT ÖFFNEN</button>`;
+    html+=`</div>`;
   }
   detail.innerHTML=html;
-  if(n===12){
-    detail.querySelector('#bv-rescue').onclick=()=>bvK12Decision('rescue');
-    detail.querySelector('#bv-delay').onclick=()=>bvK12Decision('delay');
-  }
+  for(const[id,w]of[['#bv-rescue','rescue'],['#bv-delay','delay']]){const b=detail.querySelector(id);if(b)b.onclick=()=>bvK12Decision(w)}
 }
 
-function bvSave(){
-  try{HABE.bv_capsule12=BV.state.capsule12;merke()}catch(e){}
-}
+function bvSave(){merke();setGoal()}
 function bvK12Decision(choice){
   BV.state.capsule12=choice;
   bvSave();
@@ -111,43 +116,48 @@ function bvK12Decision(choice){
     :'<b>Entscheidung gespeichert: Kapsel 12 vorläufig nicht öffnen.</b><br>Der Zugang bleibt später möglich.';
 }
 
-function bvTerminalOpen(){
+function bvTerminalOpen(n=1){
   const root=bvTerminalOverlay();
-  BV.open=true;
-  root.style.display='block';
-  bvTerminalSelect(1,root.querySelector('.grid button'));
-  try{running=false}catch(e){}
-  document.exitPointerLock&&document.exitPointerLock();
+  BV.open=true;BV.state.terminal=true;bvSave();
+  root.style.display='grid';
+  bvTerminalSelect(n,root.querySelectorAll('.grid button')[n-1]);
+  // Erst anhalten, dann die Maus freigeben. Sonst klappt das Pausenmenü auf
+  running=false;mouse=false;for(const k in keys)keys[k]=false;
+  if(document.pointerLockElement)document.exitPointerLock();
 }
 function bvTerminalClose(){
-  const root=document.getElementById('bv-terminal');
-  if(root)root.style.display='none';
-  BV.open=false;
+  if(!BV.open)return;
+  document.getElementById('bv-terminal').style.display='none';
+  BV.open=false;start();
 }
 
+// Läuft vor der Tastenabfrage in schutt.html. stopImmediate verhindert, dass E das Terminal gleich wieder öffnet
 document.addEventListener('keydown',e=>{
-  if(BV.open&&(e.code==='Escape'||e.code==='KeyQ')){
-    e.preventDefault();e.stopPropagation();bvTerminalClose();
-  }
+  if(!BV.open)return;
+  e.stopImmediatePropagation();
+  if(!e.repeat&&['Escape','KeyQ','KeyE'].includes(e.code)){e.preventDefault();bvTerminalClose()}
 });
 
+// Terminal im freien Platz der Südreihe
 function bvAfterBauKryo(){
-  pult('knopf','bv_terminal','ASCENSION / Kryo-Protokolle',KX,KY+5,KZ-14.5,'s',{kurz:'CRYO-07 Terminal',c:[.2,.8,.9],f:bvTerminalOpen});
-  tafel(KX,KY+9.2,KZ-14.52,'s',8,1.2,'CRYO-07 // SUBJECT INDEX',{at:-1,bg:'#0c1c25',fg:'#88ffff',weit:80,e:1});
+  const x=KX-76+BV_TERM*8,Y=KY;
+  box(x-4,Y,KZ+12,x+4,Y+9,KZ+14,DUNKEL);box(x-3,Y,KZ+9,x+3,Y+2,KZ+11,STEEL);
+  pult('knopf','bv_terminal','ASCENSION-Terminal',x+.5,Y+4.2,KZ+11.98,'n',{kurz:'Terminal',c:[.2,.8,.9],f:()=>bvTerminalOpen()});
+  tafel(x+.5,Y+7,KZ+11.97,'n',7.4,3.7,'ASCENSION\nCRYO-07 // SUBJECT INDEX\n24 EINTRÄGE\n> ZUGRIFF BEREIT',{at:-1,bg:'#06202a',fg:'#88ffff',weit:90,e:1.1});
 }
 
+// Medizinische Sperre: Die Kapseln lassen sich im Prolog befragen, aber nicht öffnen
 function bvKapDruck(k){
-  if(k.n===12){
-    bvTerminalOpen();
-    setTimeout(()=>bvTerminalSelect(12),0);
-    return true;
-  }
-  return false;
+  if(k.n===12){rede('bv_k12');return true}
+  if(k.n===9){bvTerminalOpen(9);return true}
+  ton('klick',undefined,0,0,{v:.6});
+  say(k.n===7?'Kapsel 7. Leer. Laut Protokoll fehlt niemand.':k.n===21?'OMEGA-21. Zugriff verweigert. Das Glas ist von innen schwarz.':`${k.name}. ${k.bvStatus}. Medizinische Freigabe fehlt.`,4);
+  return true;
 }
 
 function bvAfterInitKryo(){
   if(D_){
-    D_.bv_k12={s:()=>BV.state.capsule12?'aus': 'a',n:{
+    D_.bv_k12={s:()=>BV.state.capsule12==='rescue'?'aus':'a',n:{
       a:{t:'Bitte nicht bewegen. Ich höre Ihre Stimme, aber Ihre Akte sagt, Sie sind seit 115 Jahren tot.',o:[['Wer bist du?','wer'],['Bleib ruhig. Ich sehe nach.','ruhe',()=>{BV.state.capsule12='rescue'}],['Ich kann dich noch nicht öffnen.','delay',()=>{BV.state.capsule12='delay'}]]},
       wer:{t:'Ich weiß nur meinen Namen nicht mehr. Die Anlage nennt mich Potenzial. Das klingt wie eine Drohung.',o:[['Ich sehe nach.','ruhe',()=>{BV.state.capsule12='rescue'}],['Ich komme später zurück.','delay',()=>{BV.state.capsule12='delay'}]]},
       ruhe:{t:'Die Anzeige wird rot, wenn Sie näher kommen. Vielleicht ist das keine Warnung für mich.',f:()=>bvSave(),o:[['(Zurücktreten)',null]]},
@@ -165,10 +175,6 @@ function bvKryoLos(){
   pl.has.fill(false);
   pl.wp=-1;
   pl.eye=pl.y+6.3;
-  if(GOAL&&GOAL[0]){
-    GOAL[0].t='CRYO-07 / Erwachen';
-    GOAL[0].s='Eis lösen. Den Kryosaal untersuchen. Das ASCENSION-Terminal und Kapsel 12 prüfen.';
-  }
   setGoal();blend=1.6;blendC=[.75,.9,1];kryoFrost();
   spaeter(1.2,()=>{if(KRYO.in)funk('„WRAITH. Subject 07-A lebt.“',2.4)});
   spaeter(3.35,()=>{if(KRYO.in)funk('„Das Protokoll kannte diesen Namen nicht.“',2.4)});
@@ -187,14 +193,6 @@ function bvAfterKryoSchlag(){
     pl.vx=pl.vy=pl.vz=0;
     pl.ground=true;
     pl.cool=0;
-    pl.has.fill(false);
-    pl.wp=-1;
-    if(typeof weap==='function')weap();
-  }
-}
-
-function bvAfterChapter(n){
-  if(n===0){
     pl.has.fill(false);
     pl.wp=-1;
     if(typeof weap==='function')weap();
