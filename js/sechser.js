@@ -127,9 +127,10 @@ function sechserBau(halle,steg){
    feld(1099,z-15,1141,z+15,y,4);
    b(1099,y+19,z-14,1141,y+21,z+14,STEEL);
    for(const a of [1101,1138])for(const c of [-12,11])b(a,y,z+c,a+1,y+18,z+c+1,GELB);
-   schild(1120,y+17,z+15,z===420?'BERGSTATION':'PASSWERK')
  }
  strasse(1120,401,1120,405,82,82);strasse(1120,680,1120,685,64,64);
+ // Erst nach den Straßen, die räumen über sich frei
+ schild(1120,99,435,'BERGSTATION');schild(1120,81,680,'PASSWERK');
  b(1114,82,392,1126,93,395,0);
  for(let z=420;z<=665;z++){
    const h=101-Math.round(18*(z-420)/245+4*Math.abs(Math.sin((z-420)*Math.PI/81)));

@@ -31,7 +31,7 @@ const missD=()=>HABE.missionen||(HABE.missionen={active:null,done:{},failed:{},d
 function missStart(){
   const d=missD();
   if(d.active)return;
-  const m=MISSIONS.defs.find(x=>x.start());
+  const m=MISSIONS.defs.find(x=>!d.done[x.id]&&!d.failed[x.id]&&x.start());
   if(!m)return;
   d.active=m.id;d.started=mission;d.history.push({id:m.id,t:'start'});
   merke();
@@ -66,9 +66,9 @@ function missStep(dt){
       const lo=Object.entries(m.loesungen).find(([,v])=>v.ok());
       if(lo)missLoesung(lo[0]);
     }
-    merke();say('Mission abgeschlossen: '+m.titel,5);
+    d.active=null;merke();say('Mission abgeschlossen: '+m.titel,5);
   }else if(m.fail()&&!d.failed[m.id]){
-    d.failed[m.id]=true;d.history.push({id:m.id,t:'failed'});merke();
+    d.failed[m.id]=true;d.active=null;d.history.push({id:m.id,t:'failed'});merke();
   }
 }
 function missSetSolution(weg){
@@ -92,7 +92,7 @@ function missJournal(){
   if(!MISSIONS.journal)return;
   const d=missD();
   e.replaceChildren();
-  const add=(t,k='span')=>{const n=document.createElement(k);n.textContent=t;e.append(n)};
+  const add=(t,k='span')=>{const n=document.createElement(k);n.textContent=t;n.style.cssText='display:block;margin-top:'+(k==='b'?10:3)+'px';e.append(n)};
   add('MISSIONSJOURNAL','b');
   const active=MISSIONS.defs.find(m=>m.id===d.active);
   if(active){
@@ -107,9 +107,9 @@ function missJournal(){
   add('J · Missionsjournal schließen','b');
 }
 function missBau(){
-  const p=pult('knopf','mission_schacht','Wartungsschacht · Notöffnung',KX+15.5,KY+5.2,KZ+15.4,'s',{
-    kurz:'Schacht',zahlen:1,schild:{},c:[.35,.7,.95],
-    sperr:()=>HABE.missionen?.schacht?'Der Schacht ist offen.':'',
+  pult('knopf','mission_schacht','Wartungsschacht · Notöffnung',KX+16.6,KY+4.9,KZ+14.98,'n',{
+    kurz:'Notöffnung',c:[.35,.7,.95],
+    sperr:()=>HABE.auf_kryogen?'Die Tür ist schon offen.':pl.has[0]?'':'Die Blende ist festgeschraubt. Mit einem Hammer ginge sie ab.',
     f:()=>{
       const l=schl('kryogen');
       HABE.missionen=missD();HABE.missionen.schacht=true;
@@ -118,5 +118,4 @@ function missBau(){
       merke();setGoal();say('Wartungsschacht geöffnet. Der Generatorraum ist erreichbar.',5)
     }
   });
-  p.at=idx(KX+15,KY+4,KZ+15)
 }

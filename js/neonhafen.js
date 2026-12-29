@@ -40,7 +40,7 @@ function nhBau(){
     box(1268,y+13,z,1279,y+13,z+4,STEEL);
     for(const k of [z,z+4]){box(1268,y+15,k,1279,y+15,k,DUNKEL);for(const x of [1268,1272,1276,1279])box(x,y+14,k,x,y+14,k,DUNKEL)}
   }
-  vsSchild(1274,y+14.6,1520.05,'NEONHAFEN',9);
+  box(1269,y+14,1519,1278,y+14,1519,DUNKEL);vsSchild(1274,y+14.6,1520.05,'NEONHAFEN',9);
   // Leuchtschriften quer zur Gasse, dahinter kleine Leuchtvoxel für das Streulicht
   nhTeil('z404',1268,y+10.5,1490.5,0,[1267,y+14,1490],420);nhTeil('bar',1268,y+10.5,1511.5,0,[1267,y+14,1511],420);
   nhTeil('pfand',1280,y+11,1499.5,Math.PI,[1280,y+14,1499],420);nhTeil('klinik',1280,y+11,1521,Math.PI,[1280,y+16,1521],420);

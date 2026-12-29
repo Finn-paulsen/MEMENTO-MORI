@@ -59,10 +59,11 @@ function bwLos(){if(BW.d||HABE.bv_los||!HABE.kryo||!bwHier())return;BW.luke=Math
   spaeter(2.2,()=>{if(BW.d===e){setGoal();if(!BW.gesagt.drohne){BW.gesagt.drohne=1;say('Da draußen fliegt etwas. In die Nebenräume passt es nicht.',5)}}})}
 function bwDrohnenTreffer(e,d){
   if(e.typ!=='wache07'||!e.teile)return;
+  // Nach 30, 60 und 80 Prozent der Lebenspunkte fällt je ein Teil aus
   const t=e.teile;
-  if(t.sensor<1)t.sensor=Math.min(1,t.sensor+d/115*.42);
-  else if(t.waffe<1)t.waffe=Math.min(1,t.waffe+d/115*.48);
-  else t.antrieb=Math.min(1,t.antrieb+d/115*.55);
+  if(t.sensor<1)t.sensor=Math.min(1,t.sensor+d/115/.3);
+  else if(t.waffe<1)t.waffe=Math.min(1,t.waffe+d/115/.3);
+  else t.antrieb=Math.min(1,t.antrieb+d/115/.2);
   if(t.sensor>=1&&!e.sensorGemeldet){e.sensorGemeldet=true;say('Der Sensor der Drohne flackert. Ihre Sicht wird schlechter.',3)}
   if(t.waffe>=1&&!e.waffeGemeldet){e.waffeGemeldet=true;say('Die Waffenhalterung der Drohne ist beschädigt.',3)}
   if(t.antrieb>=1&&!e.antriebGemeldet){e.antriebGemeldet=true;say('Die Drohne verliert Höhe. Der Antrieb ist beschädigt.',3)}

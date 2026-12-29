@@ -134,13 +134,15 @@ function karteAuf(reise){
   if(!KRT.el){const e=KRT.el=document.createElement('div');e.id='talkarte';e.style.cssText='position:fixed;inset:0;z-index:20;background:#1b1712;cursor:none';KRT.cv=document.createElement('canvas');KRT.cv.style.cssText='width:100%;height:100%;display:block';e.append(KRT.cv);document.body.append(e)}
   if(!KRT.ui){
     KRT.ui=document.createElement('div');KRT.ui.id='talkarte-ui';KRT.ui.style.cssText='position:absolute;inset:0;pointer-events:none;font:600 14px Bahnschrift,sans-serif;color:#eadcb8';
-    KRT.ui.innerHTML='<div id="krt-filter" style="position:absolute;left:24px;top:24px;width:250px;padding:14px 16px;background:#17130ff2;border:1px solid #66513b;pointer-events:auto"></div><div id="krt-info" style="position:absolute;right:24px;top:24px;width:min(360px,34vw);padding:16px 18px;background:#17130ff2;border-left:3px solid #e6ac55;pointer-events:auto;display:none"></div><div id="krt-actions" style="position:absolute;right:24px;bottom:64px;display:flex;gap:8px;pointer-events:auto"><button type="button" data-krt="reset">Ansicht zurücksetzen</button><button type="button" data-krt="all">Alle</button><button type="button" data-krt="none">Keine</button><button type="button" data-krt="important">Wichtig</button></div>';
-    KRT.el.append(KRT.ui);
+    KRT.ui.innerHTML='<div id="krt-filter" style="position:absolute;left:24px;top:calc(8vw + 8px);width:250px;padding:14px 16px;background:#17130ff2;border:1px solid #66513b;pointer-events:auto"></div><div id="krt-info" style="position:absolute;right:24px;top:24px;width:min(360px,34vw);padding:16px 18px;background:#17130ff2;border-left:3px solid #e6ac55;pointer-events:auto;display:none"></div><div id="krt-actions" style="position:absolute;right:24px;bottom:64px;display:flex;flex-direction:column;width:170px;gap:4px;pointer-events:auto"><button type="button" data-krt="reset">Ansicht zurücksetzen</button><button type="button" data-krt="all">Alle</button><button type="button" data-krt="none">Keine</button><button type="button" data-krt="important">Wichtig</button></div>';
+    KRT.zeiger=document.createElement('div');KRT.zeiger.style.cssText='position:absolute;left:-7px;top:-7px;width:10px;height:10px;border:2px solid #ffd79a;border-radius:50%;pointer-events:none;z-index:1';
+    KRT.el.append(KRT.ui,KRT.zeiger);
     const filter=KRT.ui.querySelector('#krt-filter');
     filter.innerHTML='<b style="display:block;margin-bottom:10px;color:#ffd79a">KARTENFILTER</b>';
     for(const[k,t,d]of KRT_KAT){
-      const b=document.createElement('button');b.type='button';b.dataset.cat=k;b.textContent=t;b.title=d;b.style.cssText='display:block;width:100%;margin:3px 0;text-align:left;padding:6px 8px;background:#2b241b;color:#eadcb8;border:1px solid #574431';b.onclick=e=>{e.stopPropagation();if(KRT.filter.has(k))KRT.filter.delete(k);else KRT.filter.add(k);b.style.background=KRT.filter.has(k)?'#8f2d1c':'#2b241b';karteMal()};filter.append(b)
+      const b=document.createElement('button');b.type='button';b.dataset.cat=k;b.textContent=t;b.title=d;b.style.cssText='display:block;width:100%;margin:3px 0;text-align:left;padding:6px 8px;background:#2b241b;color:#eadcb8;border:1px solid #574431';b.onclick=e=>{e.stopPropagation();if(KRT.filter.has(k))KRT.filter.delete(k);else KRT.filter.add(k);b.style.background=KRT.filter.has(k)?'#8f2d1c':'#2b241b'};filter.append(b)
     }
+    KRT.ui.querySelectorAll('[data-krt]').forEach(b=>b.style.cssText='margin:0;padding:6px 8px;font:inherit;text-align:left;background:#2b241b;color:#eadcb8;border:1px solid #574431');
     KRT.ui.querySelectorAll('[data-krt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.krt==='reset'){KRT.x=W/2;KRT.z=D/2;KRT.s=0;krtGrenzen()}else if(b.dataset.krt==='all'){KRT.filter.clear();KRT.importantOnly=false}else if(b.dataset.krt==='none'){KRT.filter=new Set(KRT_KAT.map(k=>k[0]));KRT.importantOnly=false}else{KRT.filter.clear();KRT.importantOnly=true}filter.querySelectorAll('[data-cat]').forEach(x=>x.style.background=KRT.filter.has(x.dataset.cat)?'#8f2d1c':'#2b241b')});
   }
   KRT.ui.style.display='block';
@@ -182,13 +184,15 @@ function krtKlick(){
   const hit=krtOrtTreffer(KRT.c);if(hit){krtInfo(...hit);return}
   const m=HABE.talkarte.m;if(m){const q=krtBildP(...m);if(Math.hypot(q[0]-KRT.c[0],q[1]-KRT.c[1])<20*k){HABE.talkarte.m=0;ton('klick',undefined,0,0,{v:.5});return}}
   if(p[0]>2&&p[1]>2&&p[0]<W-2&&p[1]<D-2){HABE.talkarte.m=p.map(Math.round);ton('klick',undefined,0,0,{v:.7})}}
+// Im Spiel ist der Mauszeiger gefangen. Dann zählt der gezeichnete Zeiger, nicht das Ziel des Klicks
+function krtUi(e){const k=devicePixelRatio||1,el=document.pointerLockElement||!e?document.elementFromPoint(KRT.c[0]/k,KRT.c[1]/k):e.target;return el?.closest?.('#krt-filter,#krt-info,#krt-actions')?el:null}
 const krtHalt=e=>{e.stopImmediatePropagation();e.preventDefault()};
 document.addEventListener('keydown',e=>{
   if(!KRT.an){if(e.code==='KeyM'&&!e.shiftKey&&!e.repeat&&!buchAn&&!ratSeite&&krtFrei()){krtHalt(e);karteAuf()}return}
   if(e.code==='F3'||e.code==='F11'||e.code==='F12')return;krtHalt(e);KRT.tasten[e.code]=true;if(e.repeat)return;
   if(e.code==='KeyM'||e.code==='Escape'){karteZu();if(e.shiftKey)ratBuch()}
   else if(e.code==='KeyN'&&!KRT.reise){karteZu();notizbuch()}
-  else if(e.code==='Space'||e.code==='KeyE')krtKlick();
+  else if(e.code==='Space'||e.code==='KeyE'){const u=krtUi();if(u)u.closest('button')?.click();else krtKlick()}
   else if(e.code==='KeyC'){KRT.x=pl.x;KRT.z=pl.z}
 },true);
 document.addEventListener('keyup',e=>{delete KRT.tasten[e.code]},true);
@@ -196,13 +200,15 @@ document.addEventListener('mousemove',e=>{if(!KRT.an)return;krtHalt(e);const k=d
   if(KRT.zieh){KRT.zieh+=Math.abs(dx)+Math.abs(dy);KRT.x-=dx/KRT.s;KRT.z-=dy/KRT.s;krtGrenzen();return}
   if(document.pointerLockElement!==cv){KRT.c=[e.clientX*k,e.clientY*k];return}
   const x=KRT.c[0]+dx,y=KRT.c[1]+dy;KRT.c=[clamp(x,0,KRT.cv.width),clamp(y,0,KRT.cv.height)];KRT.x+=(x-KRT.c[0])/KRT.s;KRT.z+=(y-KRT.c[1])/KRT.s;krtGrenzen()},true);
-document.addEventListener('mousedown',e=>{if(!KRT.an)return;if(e.target.closest?.('#talkarte-ui'))return;krtHalt(e);if(e.button===0)KRT.zieh=1;else if(e.button===2&&HABE.talkarte){const d=krtD(),p=krtWelt(...KRT.c),mark=d.markers?.find(a=>Math.hypot(a.x-p[0],a.z-p[1])<18/KRT.s);if(mark){d.markers=d.markers.filter(a=>a!==mark);if(d.m&&Math.hypot(d.m[0]-mark.x,d.m[1]-mark.z)<2)d.m=0;merke()}else d.m=0}},true);
+document.addEventListener('mousedown',e=>{if(!KRT.an)return;const u=krtUi(e);if(u){if(document.pointerLockElement){krtHalt(e);if(e.button===0)u.closest('button')?.click()}return}krtHalt(e);if(e.button===0)KRT.zieh=1;else if(e.button===2&&HABE.talkarte){const d=krtD(),p=krtWelt(...KRT.c),mark=d.markers?.find(a=>Math.hypot(a.x-p[0],a.z-p[1])<18/KRT.s);if(mark){d.markers=d.markers.filter(a=>a!==mark);if(d.m&&Math.hypot(d.m[0]-mark.x,d.m[1]-mark.z)<2)d.m=0;merke()}else d.m=0}},true);
 document.addEventListener('mouseup',e=>{if(!KRT.an||e.button)return;krtHalt(e);const k=KRT.zieh;KRT.zieh=null;if(k&&k<9)krtKlick()},true);
 document.addEventListener('wheel',e=>{if(!KRT.an)return;e.stopImmediatePropagation();krtZoom(e.deltaY<0?1.18:1/1.18)},{capture:true,passive:true});
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!Qs.has('test'))karteZu()},true);
 /* Zeichnen, solange sie offen ist */
 function karteMal(){
   if(!KRT.an)return;requestAnimationFrame(karteMal);
+  // Über den Bedienfeldern läge der Zeiger der Karte verdeckt
+  if(KRT.zeiger){const p=devicePixelRatio||1;KRT.zeiger.style.display=krtUi()?'block':'none';KRT.zeiger.style.transform=`translate(${KRT.c[0]/p}px,${KRT.c[1]/p}px)`}
   const T=KRT.tasten,v=14*KRT.cv.width/1700/KRT.s;if(T.KeyA)KRT.x-=v;if(T.KeyD)KRT.x+=v;if(T.KeyW)KRT.z-=v;if(T.KeyS)KRT.z+=v;krtGrenzen();
   const c=KRT.cv,g=c.getContext('2d'),B=c.width,h=c.height,k=B/1700,s=KRT.s,[x0,y0]=krtBildP(0,0),puls=.5+.5*Math.sin(performance.now()*.005);
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#1b1712';g.fillRect(0,0,B,h);

@@ -176,5 +176,5 @@ function kuestenbahn(){
  b(1820,22,2410,1838,23,2422,CONC);
  for(let z=2260;z<2470;z+=28)b(1840,25,z,1841,48,z+1,STEEL);
  b(1836,49,2255,1849,50,2470,ROOF);
- tafelB(1842,38,2458,'s',16,4,'WERFTKAI',{fg:'#ffe7ac'})
+ b(1833,35,2457,1850,40,2457,STEEL);tafelB(1842,38,2458,'s',16,4,'WERFTKAI',{fg:'#ffe7ac'})
 }

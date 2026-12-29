@@ -58,6 +58,7 @@ function flughafenBau(){if(!HTYP.flieger)return;flugGelaende();const g=FG,b=box,
   b(1822,g,1660,1824,g+9,1674,GELB);b(1836,g,1660,1838,g+9,1674,GELB);b(1812,g,1650,1812,g+3,1674,CONC);glasWand(1812,g+4,1650,1812,g+9,1674);b(1802,g,1672,1810,g+3,1674,STEEL);b(1802,g+4,1674,1810,g+8,1674,PULTG);b(1808,g,1742,1852,g+12,1745,CONC);
   /* Tanklager */
   for(const[x,z]of[[1250,1742],[1290,1742],[1250,1786],[1290,1786]]){rund(x,z,12,g,g+17,WHITE,true);rund(x,z,12,g+18,g+18,STEEL);rund(x,z,12,g+8,g+9,RED,true);for(let y=g;y<g+20;y++)b(x-1,y,z-13,x+1,y,z-13,y%2?STEEL:0)}b(1304,g,1742,1330,g+1,1743,ROST);b(1330,g,1740,1333,g+5,1746,RED);
+  for(const x of[1543,1584])b(x,g,1622,x,g+12,1622,STEEL);b(1543,g+9,1622,1584,g+12,1622,DUNKEL);
   // Zaun mit Lücke zur Zufahrt
   for(let x=1400;x<=1649;x+=8)if(x<1470||x>1530)b(x,g,1552,x,g+6,1552,STEEL);for(let x=1400;x<=1649;x++)if((x<1468||x>1530)&&x%2)b(x,g+4,1552,x,g+4,1552,METAL);
   /* Glatte Sachen aus Blender */
@@ -88,7 +89,7 @@ function flughafenInit(){if(!FLO)return;hautInit();const g=FG,o=FLO,P=(x,y,z)=>f
   // Terminal
   const hell={bg:'#7e1712',fg:'#f3eee0',weit:420},anz={bg:'#0c0d0f',fg:'#f2b632',weit:150};tafel(1500,g+22,1599.94,'n',74,8,'FLUGHAFEN THORN',hell);tafel(1500,g+24.6,1645.06,'s',60,4.4,'T H O R N   A I R',hell);
   tafel(1500,g+17,1602.06,'s',44,11,()=>0,{...anz,t:'ABFLUG            ZIEL                  STATUS\nTH 001    HAUPTSTADT      WARTET AUF FRACHT\nTH 014    SEEWERK             GESTRICHEN\nTH 027    STAHLWERK        GESTRICHEN\nTH 088    AUSLAND            NUR HERR THORN'});
-  tafel(1564,g+10.6,1621.96,'n',40,2.6,'ABFERTIGUNG',hell);tafel(1521,g+9.6,1602.06,'s',14,2.4,'KANTINE',hell);tafel(1445,g+12,1642.94,'n',9,2.2,'FLUGSTEIG 1',hell);tafel(1491,g+12,1642.94,'n',9,2.2,'FLUGSTEIG 2',hell);
+  tafel(1564,g+10.6,1621.96,'n',40,2.6,'ABFERTIGUNG',hell);tafel(1521,g+9.6,1602.06,'s',14,2.4,'KANTINE',hell);tafel(1445,g+12,1643.94,'n',9,2.2,'FLUGSTEIG 1',hell);tafel(1491,g+12,1643.94,'n',9,2.2,'FLUGSTEIG 2',hell);
   pult('regler','kband','Gepäckband',1472,g+5.9,1641.98,'n',{v:.4,st:.2,f:v=>flugBand.v=v*66});pult('knopf','aufruf','Durchsage: Letzter Aufruf',1475,g+5.9,1641.98,'n',{c:[.3,.6,.9],f:()=>flugRuf(1505,1612,'„Letzter Aufruf für alle Sicherheitskräfte. Bitte zur Kantine.“')});
   // Tower
   const tx=1366,tz=1672,Y=g+58,k=tz+11.98;tafel(tx+8.06,g+11,tz,'e',9,2,'TOWER',hell);

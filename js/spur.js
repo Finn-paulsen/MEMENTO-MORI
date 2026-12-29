@@ -17,7 +17,7 @@ function echo47Bau(){
    box(a-1,y+3,c+1,a+1,y+4,c+1,NEONB);
    for(const n of [-2,2])box(a+n,y+6,c,a+n,y+9,c,STEEL);
    box(a-2,y+8,c,a+2,y+9,c,DUNKEL);
-   tafelB(a+.5,y+8.9,c+1.05,'s',5,1.8,'ECHO  /  0'+(i+1),{weit:125,fg:'#ffe2a4'});
+   tafelB(a+.5,y+8.9,c+1.05,'s',5,1.8,'ECHO  /  0'+(i+1),{weit:125,bg:'#182226',fg:'#ffe2a4'});
    p.c=pult('knopf','echo'+i,'Schichtkarte lesen',a+.5,y+4,c+2.03,'s',{c:[.3,.8,1],schild:{},f:()=>echo47Auf(i)})
  }
 }

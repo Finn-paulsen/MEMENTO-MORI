@@ -12,11 +12,11 @@ const EVT={
 const evtD=()=>HABE.ereignisse||(HABE.ereignisse={history:{},active:null});
 const evtDone=id=>!!evtD().history[id];
 function evtBau(){
-  pult('knopf','evt_reparatur','Störungsdiagnose und Reparatur',KX+5,KY+5.4,KZ+18.2,'s',{
-    kurz:'Reparatur',c:[.25,.85,.45],schild:{},zahlen:1,
+  pult('knopf','evt_reparatur','Störungsdiagnose und Reparatur',KX+13.6,KY+4.9,KZ+17.08,'s',{
+    kurz:'Relais',c:[.25,.85,.45],
     sperr:()=>evtD().active!=='generator'?'Keine aktive Störung.':HABE.bv_drin?'':'Die Hauptsicherung fehlt.',
     f:evtReparatur
-  }).at=idx(KX+5,KY+4,KZ+18)
+  })
 }
 function evtStart(id){
   const d=evtD();
@@ -25,7 +25,7 @@ function evtStart(id){
   d.before.bv_secu=!!HABE.bv_secu;
   d.before.bv_licht=!!HABE.bv_licht;
   d.history[id]=(d.history[id]||0)+1;
-  EVT.active=id;EVT.phase=0;EVT.phaseTimer=0;EVT.noteTimer=0;
+  EVT.active=id;EVT.phase=0;EVT.phaseTimer=6;EVT.noteTimer=0;
   merke();
   if(id==='generator'){
     say('Im Generatorraum fällt ein Relais aus. Die Sicherheit läuft nicht mehr.',5);
@@ -38,8 +38,10 @@ function evtStart(id){
     ton('schlag_metall',KWEST+12,KY+8,KZ+2,{v:.22,r:.35,ref:35,min:.03});
   }else if(id==='alarm'){
     say('ELIC meldet einen kurzen Fehlalarm aus dem Sicherheitsbereich.',4);
-    if(BW.d&&bwLebt())BW.alarm=true;
+    if(bwLebt()&&!BW.alarm){BW.alarm=true;spaeter(6,()=>{if(BW.d?.m!=='jagt')BW.alarm=false})}
   }
+  // Nur die Generatorstörung wartet auf eine Reparatur, alles andere ist sofort vorbei
+  if(id!=='generator'){d.active=null;EVT.active=null}
   merke();
 }
 function evtReparatur(){
@@ -47,10 +49,9 @@ function evtReparatur(){
   if(d.active!=='generator')return say('Keine aktive Störung.',2);
   d.active=null;d.history.generator_repariert=(d.history.generator_repariert||0)+1;
   EVT.active=null;EVT.phase=0;EVT.phaseTimer=0;
-  HABE.bv_secu=d.before?.bv_secu!==false;
-  HABE.bv_licht=d.before?.bv_licht!==false;
-  d.before=null;
-  if(HABE.kryo){enKreis('bv_secu',true);enKreis('bv_licht',true);kryoLampen(true)}
+  // Nur einschalten, was vorher lief. Mehr als zwei Stromkreise trägt das Aggregat nicht
+  for(const k of['bv_secu','bv_licht'])if(d.before?.[k]!==false&&!HABE[k]&&(HABE.bv_frei||enLast()<2)&&!(k==='bv_licht'&&tkLicht()))HABE[k]=true;
+  d.before=null;kryoLampen(true);
   enHebel();merke();setGoal();
   ton('relais',KX+5,KY+6,KZ+32,{v:.8,r:.8});
   say('Relais gesetzt. Die Sicherheitsversorgung läuft wieder.',4);
@@ -69,6 +70,7 @@ function evtAuswahl(){
 function evtStep(dt){
   if(BENCH||KRYO.in||!HABE.kryo||HABE.wach||DLG||KAM.an||kryoFern(pl.x,pl.z)>45||pl.y>KY+9)return;
   const d=evtD();
+  if(d.active&&d.active!=='generator')d.active=null;
   if(EVT.next===null)EVT.next=110+R()*90;
   if(d.active){EVT.active=d.active;EVT.phaseTimer-=dt;
     if(d.active==='generator'){

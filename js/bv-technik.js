@@ -28,7 +28,7 @@ const tkFein=(x,y,z,n,v)=>{const a=FUNKEN.length;funken(x,y,z,n,v);for(let i=a;i
 /* ----------------------------------------------------------------- ELICs Augen */
 function tkAugeWeg(i){const p=EL_AUGEN[i],y=p[1]-1.75;tkS().auge|=1<<i;tkFunken(p[0],y,p[2],14);ton('bruch_glas',p[0],y,p[2],{v:1,r:1.3});ton('energie_aus',p[0],y,p[2],{v:.6,r:1.7});for(let k=0;k<7;k++)debris(p[0],y,p[2],(R()-.5)*14,R()*5,(R()-.5)*14,.12+R()*.12,k%2?DUNKEL:GLASS,5);TK.seh=0;hitT=.2}
 // Sieht dich ein Auge lange genug, ruft es die Wacheinheit. Nur wenn ELIC dir nicht mehr traut
-function tkMelden(dt){const e=BW.d;TK.uhr-=dt;if(!enSecu()||!bwLebt()||e.m!=='streife'||TK.uhr>0||HABE.bv_frei||DLG||elHaltung()==='hilfsbereit'){TK.seh=Math.max(0,TK.seh-dt);return}
+function tkMelden(dt){const e=BW.d;TK.uhr-=dt;if(!enSecu()||HABE.bv_kameraAus||!bwLebt()||e.m!=='streife'||TK.uhr>0||HABE.bv_frei||DLG||elHaltung()==='hilfsbereit'){TK.seh=Math.max(0,TK.seh-dt);return}
   const i=EL_AUGEN.findIndex((p,k)=>!tkAuge(k)&&EL.dreh[k]&&EL.dreh[k].sieh&&Math.hypot(p[0]-pl.x,p[2]-pl.z)<48);if(i<0){TK.seh=Math.max(0,TK.seh-dt);return}
   TK.seh+=dt;const p=EL_AUGEN[i];if(TK.seh>2&&(TK.piep=(TK.piep||0)-dt)<0){TK.piep=.5;ton('geraet',...p,{v:.6,r:2.1,ref:30,min:.05})}
   if(TK.seh>4){TK.seh=0;TK.uhr=18;e.lk=[pl.x,0,pl.z];e.alert=0;bwModus(e,'sucht');ton('hupe',...p,{v:.4,r:2,ref:35});if(!BW.gesagt.auge){BW.gesagt.auge=1;say('Ein Auge an der Decke hat dich gemeldet. Die Drohne kommt.',5)}}}

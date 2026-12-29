@@ -50,7 +50,7 @@ function edenBau(){
   for(const x of [292,309])for(const z of [728,741])box(x,27,z,x,37,z,WOOD);
   for(let i=0;i<10;i++)box(291+i*2,37,727,292+i*2,37,742,i%2?GELB:RUSSB);
   box(293,27,732,307,29,734,WOOD);box(294,30,732,297,31,733,CRATE);
-  schild(301,36,743.05,'TAUSCHMARKT  ·  EDEN',17);
+  box(292,34,742,309,36,742,WOOD);schild(301,36,743.05,'TAUSCHMARKT  ·  EDEN',17);
   const p=(id,l,x,y,z,f)=>pult('knopf','eden_'+id,l,x,y,z,'s',{schild:{},f});
   p('markt','Brot und Verband kaufen',303,28.8,735.25,edenKauf);
   p('termin','Klinik · Termin abrufen',273,30.7,732.28,edenTermin);

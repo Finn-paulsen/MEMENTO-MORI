@@ -15,7 +15,8 @@ const SICHER_ZUSTAND=['normal','verdacht','suche','alarm','kampf'];
 function sicherZustand(e){return SICHER_ZUSTAND[e.sicherZustand||0]}
 function sicherSicht(e,l){
   if(!wachNormal(e))return l<240;
-  const breite=e.sicherZustand>=3?.82:.61;
+  // Alarmierte Wachen sehen sich um, ruhige schauen nach vorn
+  const breite=e.sicherZustand>=3?.2:.61;
   const dx=-Math.sin(e.yaw)*(pl.x-e.x)-Math.cos(e.yaw)*(pl.z-e.z);
   return dx/(l||1)>breite;
 }
@@ -41,15 +42,6 @@ function sicherStep(e,dt,dist){
     e.sicherZustand=1;e.sus=8;
   }else if(e.sicherZustand===1&&(e.sus||0)<2){
     e.sicherZustand=0;e.sus=0;e.alert=0;e.tx=e.x;e.tz=e.z
-  }
-}
-function sicherSensor(){
-  if(!enSecu()||HABE.bv_kameraAus||KRYO.in||pl.y>KY+9||kryoFern(pl.x,pl.z)>45)return;
-  if(Math.hypot(pl.vx,pl.vz)<5)return;
-  if(!BW.d||BW.d.m==='zu')return;
-  const p=[pl.x,pl.eye-1,pl.z],d=[BW.d.x-pl.x,BW.d.y+3.8-pl.eye+1,BW.d.z-pl.z],l=Math.hypot(...d);
-  if(l<55&&!ray(BW.d.x,BW.d.y+3.8,BW.d.z,d[0]/l,d[1]/l,d[2]/l,l-1)){
-    BW.d.lk=p;BW.d.sus=22;BW.d.alert=6;BW.d.sicherZustand=3;bwModus(BW.d,'sucht')
   }
 }
 function wachBau(){
@@ -116,7 +108,6 @@ function wachRuf(a,e){
  say(a.name+' · Alarm! '+(n?n+' Wachen rücken nach.':'Keine Reserve mehr.'),4)
 }
 function wachNetzStep(dt){
- sicherSensor();
  for(const a of WACHNETZ){
    if(!wachBereit(a)){if(a.lauf||a.sirene>0)wachStumm(a);continue}
    if(a.sirene>0){
