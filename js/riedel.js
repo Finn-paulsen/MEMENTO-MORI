@@ -7,7 +7,7 @@ function riInit(){
   layout(location=0)in vec3 v;layout(location=1)in vec3 n;layout(location=2)in float j;
   layout(location=3)in vec4 color;
   uniform mat4 uVP;uniform vec4 uJoint[12],uQuat[12];uniform float uScale;
-  uniform vec4 uMimik;uniform vec2 uLaune;uniform float uBreit,uRuest;
+  uniform vec4 uForm,uAusdruck;uniform vec4 uMimik;uniform vec2 uLaune;uniform float uBreit,uRuest;
   out vec3 vP,vN,vL;flat out vec4 vC;
   vec3 ort(int i,vec3 p){return uJoint[i].xyz+rot(uQuat[i],p*vec3(uScale,uJoint[i].w,uScale));}
   vec3 dreh(int i,vec3 m){return rot(uQuat[i],m*vec3(1.,uScale/uJoint[i].w,1.));}
@@ -28,8 +28,8 @@ function riInit(){
       }
       if(auge&&tag==10.)pos.y-=.02*uMimik.x;
       if(tag==6.)pos.y+=uMimik.z*(1.-u)-uLaune.y*.036*exp(-u*u/.018);
-      float mw=exp(-pow((u-.15)/.075,2.)-pow((v.y-.345)/.085,2.))*vorn;
-      float wa=exp(-pow((u-.235)/.10,2.)-pow((v.y-.53)/.11,2.))*vorn;
+      vec2 lip=vec2((u-.15)/.075,(v.y-.345)/.085);float mw=exp(-dot(lip,lip))*vorn;
+      vec2 cheek=vec2((u-.235)/.10,(v.y-.53)/.11);float wa=exp(-dot(cheek,cheek))*vorn;
       pos.y+=uLaune.x*(.034*mw+.016*wa);
       pos.x+=sx*uLaune.x*.017*mw;
       pos.z-=max(uLaune.x,0.)*.02*wa;
@@ -37,6 +37,17 @@ function riInit(){
       if(tag==11.)pos.y=.34+(v.y-.34)*(1.+uMimik.w*2.4*mitte)-.013*uMimik.w*mitte+(pos.y-v.y);
       else if(tag==7.)pos.y+=uMimik.w*mitte*(v.y<.341?-.038:.007);
       else pos.y-=.036*uMimik.w*vorn*(1.-smoothstep(.24,.335,v.y));
+    }
+    if(i==1&&uForm.w>0.){
+      float a=abs(v.x),front=1.-smoothstep(-.32,-.1,v.z);
+      float jaw=1.-smoothstep(.2,.62,v.y),cheek=1.-smoothstep(.0,.24,abs(v.y-.56));
+      float nose=(1.-smoothstep(.015,.13,a))*(1.-smoothstep(.0,.22,abs(v.y-.534)))*front;
+      float lips=(1.-smoothstep(.115,.21,a))*(1.-smoothstep(.04,.125,abs(v.y-.34)))*front;
+      pos.x*=1.+jaw*uForm.x+cheek*uForm.y-.19*uAusdruck.z*lips;
+      pos.z-=nose*uForm.z+.027*lips*uAusdruck.z+.014*jaw*uMimik.w;
+      pos.y=.75+(pos.y-.75)*uForm.w;
+      if(teil==6.)pos.y+=sign(v.x)*uAusdruck.w;
+      if(teil==5.||teil==0.)pos.y+=uAusdruck.y*(1.-uMimik.x);
     }
     vL=v;vP=ort(i,pos);vN=dreh(i,n);vC=color;
     // Weiche Gelenke: beide Segmente treffen sich am Ellbogen, Knie, an Schulter und Hüfte auf halbem Weg.
@@ -54,7 +65,7 @@ function riInit(){
     }
     gl_Position=uVP*vec4(vP,1.);}`;
   const fs=FSH+LIGHT+MATG+`
-  uniform float uDye;uniform vec3 uJacket;in vec3 vP,vN,vL;flat in vec4 vC;out vec4 o;
+  uniform vec4 uHaar,uIris;uniform float uDye;uniform vec3 uJacket;in vec3 vP,vN,vL;flat in vec4 vC;out vec4 o;
   float stoffKorn(vec3 p){
     vec3 a=fract(p*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);
   }
@@ -71,6 +82,28 @@ function riInit(){
       c*=1.-.31*exp(-dot(socket,socket));
       c*=1.+vec3(.048,-.109,-.081)*exp(-dot(rouge,rouge));
       c*=.98+.045*stoffKorn(floor(vL*125.));
+    }
+    if(uHaar.w>0.){
+      if(typ==5.)c=mix(c,uIris.rgb,.82);
+      if(typ==9.||typ==6.){
+        float grau=smoothstep(.22,.46,abs(vL.x))*smoothstep(.53,1.,uHaar.w);
+        c=mix(uHaar.rgb,vec3(.39,.35,.32),grau*.62);
+      }
+      if(typ==3.&&vL.z<-.21){
+        vec2 st=vec2(abs(vL.x),vL.y);
+        float nah=1.-smoothstep(.009,.035,length(fwidth(vL)));
+        float lid=length((st-vec2(.19,.674))/vec2(.134,.035));
+        c*=1.-.28*uHaar.w*exp(-lid*lid);
+        float falte=abs(st.x-.14-(.46-st.y)*.32);
+        c*=1.-.26*uHaar.w*(1.-smoothstep(.002,.016,falte))*(1.-smoothstep(.02,.13,abs(st.y-.39)));
+        if(uIris.w>1.5){
+          float f=stoffKorn(floor(vL*94.));
+          c*=1.-.32*nah*smoothstep(.928,.98,f)*(1.-smoothstep(.035,.124,abs(vL.y-.59)));
+        }else if(uIris.w>.5){
+          float spur=abs(vL.x-.248-(vL.y-.57)*.33);
+          c=mix(c,c*vec3(1.13,.77,.71),nah*(1.-smoothstep(.001,.009,spur))*(1.-smoothstep(.06,.125,abs(vL.y-.57))));
+        }
+      }
     }
     if(typ==9.){
       float strand=sin((vL.x+sin(5.*vL.y)*.035+sin(vL.z*9.+vL.x*13.)*.021+vL.z*.32)*171.);
@@ -143,7 +176,8 @@ function riModell(e){
   if(e.modell!==undefined)return e.modell;
   let m;
   if(e.bro)m='bruder';
-  else if(e.k==='ziv')m=['jule','jette','mara','b1'].includes(e.id)?'jule':['sch0','voss','kap_ilse','schalterin','mechaniker','b3','b5'].includes(e.id)?'wirtin':['b0','hinnerk','kant','thees'].includes(e.id)?'meister':'arbeiter';
+  else if(e.wache)m=({archiv:'turm',nord:'bahn',kern:'werk',villa:'stadt',insel:'nacht',deck:'hafen'})[e.wache];
+  else if(e.k==='ziv')m=['jule','jette','mara','b1'].includes(e.id)?'jule':['sch0','voss','w_ilse','kap_ilse','schalterin','mechaniker','b3','b5'].includes(e.id)?'wirtin':['b0','hinnerk','kant','thees'].includes(e.id)?'meister':'arbeiter';
   else m=RI_ART[e.art]||(e.vor?'turm':e.boss?'krahl':RI_ORT[e.k]||null);
   return e.modell=m
 }
@@ -187,7 +221,8 @@ function fallBild(){
 }
 function riPose(e,T,q,g){
   const pose=e.riPose||(e.riPose={p:new Float32Array(48),q:new Float32Array(48)});
-  pose.g=g;pose.dye=e.bro?.52:e.sd0??.5;pose.mesh=RI.m[riModell(e)];pose.breit=(e.look?.breit||1)*.89;pose.ruest=riRuest(e);
+  pose.profil=riModell(e)==='riedel'?null:portrProfil(e);
+  pose.g=g;pose.dye=pose.profil?.dye??e.sd0??.5;pose.mesh=RI.m[riModell(e)];pose.breit=(e.look?.breit||1)*.89;pose.ruest=riRuest(e);
   pose.jacket=e.bro?[.059,.12,.166]:(e.ves||[.14,.2,.17]).map(c=>.028+c*.46);
   pose.face=e.mimik||[0,0,0,0];pose.laune=e.laune||[0,0];RI.poses.push(pose);
   return (i,a,r,h=1)=>{
@@ -244,6 +279,7 @@ function leiche(g,P){
   }
   RI.poses.push(r);return true
 }
+const RI_NULL=new Float32Array(4);
 function riDraw(z){
   if(!RI.poses.length)return;
   const p=z?RI.z:RI.p;
@@ -252,7 +288,13 @@ function riDraw(z){
   for(const a of RI.poses){
     if(z?a.ohne:!riSicht(a.p))continue;
     gl.bindVertexArray(a.mesh.vao);gl.uniform4fv(p.u.uMimik,a.face);gl.uniform2fv(p.u.uLaune,a.laune);gl.uniform1f(p.u.uBreit,a.breit);gl.uniform1f(p.u.uRuest,a.ruest);
-    if(!z)gl.uniform3fv(p.u.uJacket,a.jacket);
+    gl.uniform4fv(p.u.uForm,a.profil?.form||RI_NULL);
+    gl.uniform4fv(p.u.uAusdruck,a.ausdruck||RI_NULL);
+    if(!z){
+      gl.uniform4fv(p.u.uHaar,a.profil?.haar||RI_NULL);
+      gl.uniform4fv(p.u.uIris,a.profil?.iris||RI_NULL);
+      gl.uniform3fv(p.u.uJacket,a.jacket)
+    }
     gl.uniform4fv(p.u.uJoint,a.p);gl.uniform4fv(p.u.uQuat,a.q);gl.uniform1f(p.u.uScale,a.g);if(!z)gl.uniform1f(p.u.uDye,a.dye);
     gl.drawElements(gl.TRIANGLES,a.mesh.count,gl.UNSIGNED_SHORT,0)
   }

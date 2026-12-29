@@ -1,19 +1,37 @@
 'use strict';
 /* Die Karte vom Tal. Sie hängt in der Ausweiskontrolle des Westflügels, danach öffnet M sie. Das Spiel hält an, solange sie offen ist.
-   HABE.talkarte = {z: 128 Zahlen mit je 32 Feldern zu 32 Voxeln, m: Marke [x,z] oder 0}. HABE.karte ist die Zugangskarte vom Seewerk. */
+   HABE.talkarte = {z: 192 Zahlen mit je 32 Feldern zu 32 Voxeln, m: Marke [x,z] oder 0}. HABE.karte ist die Zugangskarte vom Seewerk. */
 const KRT={an:false,reise:null,x:1024,z:1024,s:1,c:[0,0],zieh:null,zeile:-1,bild:null,g:null,daten:null,neb:null,nebN:-1,el:null,cv:null,t:0,frei:0,tasten:{},alt:0};
-const KRT_N=64,KRT_F=32;
+const KRT_N=64,KRT_Z=96,KRT_F=32;
 // Name, x, z, Handschrift. Die Notizen stehen von Anfang an auf dem Papier
 const KRT_ORTE=[['Kryoanlage 07',KX,KZ,'hier wachst du auf'],['Sägewerk',540,640],['Steinbruch',770,420],['Funkturm',380,250],['Stadt',800,800],['Seewerk',742,930],['Eden Valley',310,740],
- ['Archiv',243,615],['Bahnhof',1330,830],['Flugfeld',1560,470],['Stahlwerk',1720,1180],['Freizeitpark',420,1480],['Neonhafen',1272,1500,'wer wohnt in 404?'],['Gläserne Wüste',1786,772,'sechs Sitze. zähl nach'],['Helios',1637,1100,'nicht anfassen, wenn es summt']];
-const krtLeer=()=>({z:Array(KRT_N*KRT_N/32).fill(0),m:0});
+ ['Wäscherei Süd',345,1780],['Kühlinsel',975,1500],['Passwerk',1095,733],['Hörgrat',820,205],['Rückguss',1600,945],['Hohlstadt',1163,1084],['Nordstellung',1515,170],['Bergbahn',1120,535],['Kernkraftwerk',1710,1390],['Thorns Villa',1877,430],['Wrack',650,2360],['Archiv',243,615],['Altgrund',171,1451],['Westdamm',143,1580],['Kranich',915,2840],['Insel 09',240,2770],['Werftkai',1844,2420],['Schichtarchiv',1080,305],['Westwaage',773,1450],['Salzschleuse',900,2170,'zur See'],['Spindelgrund',520,2680],['Wolkenbruch',1210,2780],['Werft',1660,2370],['Bahnhof',1330,830],['Flugfeld',1560,470],['Flughafen Thorn',1500,1590],['Stahlwerk',1720,1180],['Freizeitpark',420,1480],['Neonhafen',1272,1500,'wer wohnt in 404?'],['Gläserne Wüste',1786,772,'sechs Sitze. zähl nach'],['Helios',1637,1100,'nicht anfassen, wenn es summt']];
+const KRT_DETAILS={
+ 'Hohlstadt':['Verlassene Hochhäuser und U-Bahn',[1129,1060,'U 3 West'],[1198,1060,'U 3 Ost']],
+ 'Nordstellung':['Raketenbasis · Zugang im Nordhof',[1515,119,'Abstieg']],
+ 'Bergbahn':['Schichtarchiv – Passwerk',[1120,420,'Bergstation'],[1120,665,'Talstation']],
+ 'Kernkraftwerk':['Kühltürme und Maschinenhallen',[1640,1450,'Turbinen'],[1770,1450,'Reaktor']],
+ 'Thorns Villa':['Galerie mit Zugang zum Bunker',[1943,476,'Heliport']],
+ 'Wrack':['Boot am Westkai der Salzschleuse',[661,2455,'Rückfahrt']],
+ 'Altgrund':['Versunkene Stadt · Glockenturm',[141,1350,'Marktstraße']],
+ 'Westdamm':['Zur Parkstraße über die Dammkrone',[145,1635,'Turbinenhalle']],
+ 'Kranich':['Flugzeugträger · Schiff ab Werft',[928,2890,'Hangar'],[913,2984,'Rückfahrt']],
+ 'Insel 09':['Gefängnis · Schiff ab Werft',[181,2750,'Block A'],[299,2750,'Block B'],[240,2928,'Anleger']],
+ 'Werftkai':['Güterbahn über Stahlwerk zum Bahnhof'],
+ 'Wäscherei Süd':['Sortierhof und Wäschebrücke',[275,1735,'Waschstraße'],[415,1735,'Trocknung'],[407,1832,'Lesesaal']],
+ 'Kühlinsel':['Seetreppen an beiden Flanken',[975,1534,'Wartungssteg']],
+ 'Passwerk':['Maschinenhaus über der Passstraße',[1095,797,'Spannbrücke']],
+ 'Hörgrat':['Schalltrichter über dem Steinbruch',[836,232,'Horchfeld']],
+ 'Rückguss':['Gleishof und Presshalle',[1560,980,'Gleise'],[1628,977,'Pressen']]
+};
+const krtLeer=()=>({z:Array(KRT_N*KRT_Z/32).fill(0),m:0});
 let KRT_VOR=krtLeer(); // merkt sich Wege, bevor die Karte gefunden ist
 const krtD=()=>HABE.talkarte||KRT_VOR;
 const krtBit=(a,b)=>{const i=b*KRT_N+a;return krtD().z[i>>5]>>>(i&31)&1};
-const krtKennt=(x,z)=>!!krtBit(clamp(x/KRT_F|0,0,KRT_N-1),clamp(z/KRT_F|0,0,KRT_N-1));
+const krtKennt=(x,z)=>!!krtBit(clamp(x/KRT_F|0,0,KRT_N-1),clamp(z/KRT_F|0,0,KRT_Z-1));
 function krtAuf(x,z,r){
   const d=krtD();let neu=false;
-  for(let b=Math.max(0,(z-r)/KRT_F|0);b<=Math.min(KRT_N-1,(z+r)/KRT_F|0);b++)for(let a=Math.max(0,(x-r)/KRT_F|0);a<=Math.min(KRT_N-1,(x+r)/KRT_F|0);a++){
+  for(let b=Math.max(0,(z-r)/KRT_F|0);b<=Math.min(KRT_Z-1,(z+r)/KRT_F|0);b++)for(let a=Math.max(0,(x-r)/KRT_F|0);a<=Math.min(KRT_N-1,(x+r)/KRT_F|0);a++){
     if(Math.hypot((a+.5)*KRT_F-x,(b+.5)*KRT_F-z)>r)continue;const i=b*KRT_N+a;if(!(d.z[i>>5]>>>(i&31)&1)){d.z[i>>5]=(d.z[i>>5]|1<<(i&31))>>>0;neu=true}}
   if(neu)KRT.nebN=-1;return neu}
 function karteFund(still){
@@ -45,9 +63,9 @@ function krtZeilen(n){
     KRT.g.putImageData(KRT.daten,0,KRT.zeile)}
 }
 function krtNebel(){
-  if(!KRT.neb){KRT.neb=document.createElement('canvas');KRT.neb.width=KRT.neb.height=KRT_N+2}
-  if(KRT.nebN>=0)return;KRT.nebN=1;const g=KRT.neb.getContext('2d'),d=g.createImageData(KRT_N+2,KRT_N+2);
-  for(let b=0;b<KRT_N+2;b++)for(let a=0;a<KRT_N+2;a++){const i=(b*(KRT_N+2)+a)*4;d.data[i]=214;d.data[i+1]=197;d.data[i+2]=158;d.data[i+3]=krtBit(clamp(a-1,0,KRT_N-1),clamp(b-1,0,KRT_N-1))?0:238}
+  if(!KRT.neb){KRT.neb=document.createElement('canvas');KRT.neb.width=KRT_N+2;KRT.neb.height=KRT_Z+2}
+  if(KRT.nebN>=0)return;KRT.nebN=1;const g=KRT.neb.getContext('2d'),d=g.createImageData(KRT_N+2,KRT_Z+2);
+  for(let b=0;b<KRT_Z+2;b++)for(let a=0;a<KRT_N+2;a++){const i=(b*(KRT_N+2)+a)*4;d.data[i]=214;d.data[i+1]=197;d.data[i+2]=158;d.data[i+3]=krtBit(clamp(a-1,0,KRT_N-1),clamp(b-1,0,KRT_Z-1))?0:238}
   g.putImageData(d,0,0)}
 /* Öffnen, Schließen, Bedienen */
 const krtFrei=()=>running&&HABE.talkarte&&!DLG&&!KAM.an&&!KRYO.in&&!FOTO.an&&!REP.an&&!EN.film&&!PINF.an&&!FLIEG.an&&!fin;
@@ -57,7 +75,7 @@ function karteAuf(reise){
   if(!KRT.el){const e=KRT.el=document.createElement('div');e.id='talkarte';e.style.cssText='position:fixed;inset:0;z-index:20;background:#1b1712;cursor:none';KRT.cv=document.createElement('canvas');KRT.cv.style.cssText='width:100%;height:100%;display:block';e.append(KRT.cv);document.body.append(e)}
   KRT.el.style.display='block';KRT.cv.width=innerWidth*(devicePixelRatio||1);KRT.cv.height=innerHeight*(devicePixelRatio||1);
   if(KRT.zeile<0)KRT.zeile=0;krtZeilen(D/2);
-  KRT.an=true;KRT.reise=reise||null;KRT.x=pl.x;KRT.z=pl.z;KRT.s=.95*KRT.cv.width/1700;KRT.c=[KRT.cv.width/2,KRT.cv.height/2];KRT.zieh=null;KRT.tasten={};
+  KRT.an=true;KRT.reise=reise||null;KRT.x=W/2;KRT.z=D/2;KRT.s=0;KRT.c=[KRT.cv.width/2,KRT.cv.height/2];KRT.zieh=null;KRT.tasten={};
   if(reise){KRT.x=880;KRT.z=1150;KRT.s=0}krtGrenzen();
   for(const k in keys)keys[k]=false;mouse=false;ton('papier',undefined,0,0,{v:.8});karteMal()}
 function karteZu(){if(!KRT.an)return;KRT.an=false;KRT.reise=null;KRT.el.style.display='none';ton('papier',undefined,0,0,{v:.5,r:1.2});merke();
@@ -97,20 +115,55 @@ function karteMal(){
   g.save();g.shadowColor='#000c';g.shadowBlur=50*k;g.fillStyle='#cdb98c';g.fillRect(x0-26*k,y0-26*k,W*s+52*k,D*s+52*k);g.restore();
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(KRT.bild,x0,y0,W*s,D*s);
   krtNebel();{const f=KRT_F*s;g.save();g.beginPath();g.rect(x0,y0,W*s,D*s);g.clip();g.drawImage(KRT.neb,x0-f,y0-f,W*s+2*f,D*s+2*f);g.restore()}
+  if(!KRT.reise){
+    g.save();g.strokeStyle='#48392b';g.lineWidth=2*k;g.setLineDash([6*k,3*k]);
+    for(const spur of GLEIS){
+      let offen=false;g.beginPath();
+      for(let i=0;i<spur.length;i+=4){
+        const [x,,z]=spur[i];
+        if(!krtKennt(x,z)){offen=false;continue}
+        const p=krtBildP(x,z);if(offen)g.lineTo(...p);else g.moveTo(...p);offen=true
+      }
+      g.stroke()
+    }
+    g.restore()
+  }
   // Falze
   for(let i=1;i<4;i++){for(const[a,b]of[[i/4,0],[0,i/4]]){const p=a?[x0+W*s*a,y0,3*k,D*s]:[x0,y0+D*s*b,W*s,3*k];g.fillStyle='#5b432020';g.fillRect(...p);g.fillStyle='#fff3';g.fillRect(p[0]+(a?3*k:0),p[1]+(a?0:3*k),a?1.5*k:p[2],a?p[3]:1.5*k)}}
   const hell=(t,x,y,f,col,r)=>{g.font=f;g.textAlign='center';g.lineJoin='round';g.lineWidth=(r||4)*k;g.strokeStyle='#e6d8b4e0';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
   let tip=null;const nah=(p,r)=>Math.hypot(p[0]-KRT.c[0],p[1]-KRT.c[1])<r*k;
-  for(const[n,x,z,notiz]of KRT_ORTE){const p=krtBildP(x,z),da=krtKennt(x,z);
-    if(da){g.fillStyle='#4a2f1c';g.beginPath();g.arc(...p,4.5*k,0,7);g.fill();hell(n.toUpperCase(),p[0],p[1]-11*k,`600 ${14*k}px Bahnschrift,sans-serif`,'#3a2415')}
-    if(notiz){g.save();g.translate(p[0],p[1]+28*k);g.rotate(-.05);hell(notiz,0,0,`${15*k}px "Segoe Print","Ink Free",cursive`,'#8f2d1c',3);if(!da){g.strokeStyle='#8f2d1c';g.lineWidth=2*k;g.beginPath();g.ellipse(0,-28*k,15*k,11*k,.3,.2,6.2);g.stroke()}g.restore()}}
+  const kompakt=s<.78*k,dist=(x,z)=>Math.round(Math.hypot(pl.x-x,pl.z-z)/4)+' m';
+  const posten=poListe().filter(o=>o.notiz||krtKennt(o.x,o.z));
+  if(!KRT.reise)for(const[n,x,z,notiz]of KRT_ORTE){const p=krtBildP(x,z),da=krtKennt(x,z);
+    if(da&&nah(p,18))tip=[n,dist(x,z)+'   ·   X '+x+'   Z '+z,KRT_DETAILS[n]?.[0]||notiz];
+    if(da&&s>1.3*k&&KRT_DETAILS[n])for(const [a,b,t] of KRT_DETAILS[n].slice(1)){
+      if(!krtKennt(a,b))continue;
+      const [u,v]=krtBildP(a,b);hell(t,u,v,`600 ${13*k}px Bahnschrift,sans-serif`,'#22595b')
+    }
+    if(da&&!(kompakt&&posten.some(o=>Math.hypot(o.x-x,o.z-z)*s<74*k))){g.fillStyle='#4a2f1c';g.beginPath();g.arc(...p,4.5*k,0,7);g.fill();hell(n.toUpperCase(),p[0],p[1]+(kompakt&&n==="Eden Valley"?23:-11)*k,`600 ${14*k}px Bahnschrift,sans-serif`,'#3a2415')}
+    if(notiz&&(!kompakt||!da)){g.save();g.translate(p[0],p[1]+28*k);g.rotate(-.05);hell(notiz,0,0,`${15*k}px "Segoe Print","Ink Free",cursive`,'#8f2d1c',3);if(!da){g.strokeStyle='#8f2d1c';g.lineWidth=2*k;g.beginPath();g.ellipse(0,-28*k,15*k,11*k,.3,.2,6.2);g.stroke()}g.restore()}}
+  if(!KRT.reise)for(const [n,x,z,typ] of WEGE_ORTE){
+    if(!krtKennt(x,z))continue;
+    const see=typ==='Boot'||typ==='Helikopter',p=krtBildP(x,z);
+    if(kompakt&&!see)continue;
+    g.fillStyle=see?'#12606b':'#6b4127';g.fillRect(p[0]-5*k,p[1]-5*k,10*k,10*k);
+    if(s>1.3*k)hell(n,p[0],p[1]-10*k,`600 ${14*k}px Bahnschrift,sans-serif`,g.fillStyle);
+    if(nah(p,16))tip=[n,typ+' · '+dist(x,z),'X '+x+'   Z '+z]
+  }
+  if(!KRT.reise)ECHO47.orte.forEach(({x,z},i)=>{
+    const d=echo47Stand();if(i>d.n||(!d.n&&!krtKennt(x,z)))return;
+    const p=krtBildP(x,z),an=i===Math.min(d.n,2)&&!d.wahl;
+    g.fillStyle=an?'#066b73':'#574e42';g.beginPath();g.arc(...p,10*k,0,7);g.fill();
+    g.fillStyle='#ffedc8';g.font=`bold ${15*k}px sans-serif`;g.textAlign='center';g.fillText('E',p[0],p[1]+5*k);
+    if(nah(p,18))tip=['Echo 0'+(i+1)+' · '+ECHO47.titel[i],echo47Weg(i),an?(d.n===3?'Fach 47 öffnen':'Schichtkarte lesen'):'Wiederholen']
+  });
   // Außenposten
-  for(const o of poListe()){const p=krtBildP(o.x,o.z);if(!krtKennt(o.x,o.z)&&!o.notiz)continue;
+  if(!KRT.reise)for(const o of posten){const p=krtBildP(o.x,o.z);
     const col={feind:'#a5281b',dein:'#1c6f73',ruine:'#77705f'}[o.stand];g.fillStyle='#eadcb8';g.strokeStyle=col;g.lineWidth=3.5*k;g.beginPath();g.arc(...p,14*k,0,7);g.fill();g.stroke();g.fillStyle=col;
     if(o.stand==='ruine'){g.beginPath();g.moveTo(p[0]-6*k,p[1]-6*k);g.lineTo(p[0]+6*k,p[1]+6*k);g.moveTo(p[0]+6*k,p[1]-6*k);g.lineTo(p[0]-6*k,p[1]+6*k);g.stroke()}
     else{g.fillRect(p[0]-5*k,p[1]-8*k,2*k,16*k);g.beginPath();g.moveTo(p[0]-3*k,p[1]-8*k);g.lineTo(p[0]+8*k,p[1]-4*k);g.lineTo(p[0]-3*k,p[1]);g.fill()}
-    hell(o.name.toUpperCase(),p[0],p[1]+(o.notiz?-21:29)*k,`600 ${14*k}px Bahnschrift,sans-serif`,col);if(o.notiz&&o.stand==='feind')hell(o.notiz,p[0],p[1]+33*k,`${15*k}px "Segoe Print","Ink Free",cursive`,'#8f2d1c',3);
-    if(nah(p,20))tip=[o.name,...o.zeilen]}
+    hell(o.name.toUpperCase(),p[0],p[1]+(o.notiz?-21:29)*k,`600 ${14*k}px Bahnschrift,sans-serif`,col);if(!kompakt&&o.notiz&&o.stand==='feind')hell(o.notiz,p[0],p[1]+33*k,`${15*k}px "Segoe Print","Ink Free",cursive`,'#8f2d1c',3);
+    if(nah(p,20))tip=[o.name+' · '+dist(o.x,o.z),...o.zeilen]}
   if(poStand()==='dein')for(const q of poStege()){const p=krtBildP(q.x,q.z),an=KRT.reise&&!q.zu;g.fillStyle=an?'#1c6f73':'#50605f';g.beginPath();g.arc(p[0],p[1],(an?9+3*puls:7)*k,0,7);g.fill();g.fillStyle='#eadcb8';g.font=`700 ${11*k}px Bahnschrift,sans-serif`;g.textAlign='center';g.fillText('F',p[0],p[1]+4*k);if(nah(p,24))tip=['Fähre · '+q.name,q.zu||(KRT.reise?q.hier?'Hier bist du.':'Klick · Ivo setzt dich über.':'An der Glocke rufst du Ivo.')]}
   for(const e of poRadar()){const p=krtBildP(e.x,e.z);g.fillStyle=e.alert>0?'#ff3a1c':'#a5281b';g.beginPath();g.arc(...p,3.6*k,0,7);g.fill()}
   // Auftrag, Marke, Spieler
@@ -122,6 +175,17 @@ function karteMal(){
   const gr=g.createRadialGradient(B/2,h/2,h*.45,B/2,h/2,B*.68);gr.addColorStop(0,'#0000');gr.addColorStop(1,'#0b0704b8');g.fillStyle=gr;g.fillRect(0,0,B,h);
   g.textAlign='left';g.fillStyle='#14100ce8';g.fillRect(0,h-46*k,B,46*k);g.fillStyle='#e9d9b4';g.font=`${15*k}px Bahnschrift,sans-serif`;
   g.fillText(KRT.reise?'Fähre · Ziel anklicken      M  bleiben':'M  schließen      Klick  Marke setzen      Rechtsklick  Marke weg      Mausrad  Zoom      Ziehen oder W A S D  verschieben      C  zu dir      N  Notizbuch      Umschalt + M  Fraktionen',28*k,h-17*k);
+  if(!KRT.reise){
+    const len=[100,50,25,10].find(m=>4*m*s<=180*k)||10;
+    g.save();g.scale(k,k);g.fillStyle='#19160ff2';g.fillRect(22,22,295,113);
+    g.font='600 18px Bahnschrift,sans-serif';g.fillStyle='#ffd79a';
+    g.fillText('TALÜBERSICHT',38,49);
+    g.font='16px Bahnschrift,sans-serif';g.fillStyle='#eadcb8';
+    g.fillText('C   Standort                  ↑ N',38,75);
+    const l=4*len*s/k;
+    g.fillRect(38,109,l,2);for(const x of [38,38+l])g.fillRect(x,103,2,10);
+    g.fillText(len+' m',50+l,114);g.restore()
+  }
   if(tip){g.font=`600 ${16*k}px Bahnschrift,sans-serif`;const z=tip.filter(Boolean),b=Math.max(...z.map((t,i)=>{g.font=`${i?'':'600 '}${(i?14:17)*k}px Bahnschrift,sans-serif`;return g.measureText(t).width}))+28*k,hh=(z.length*21+18)*k,X=Math.min(KRT.c[0]+20*k,B-b-10*k),Y=Math.min(KRT.c[1]+18*k,h-hh-56*k);g.fillStyle='#17120cf0';g.fillRect(X,Y,b,hh);g.fillStyle='#e6ac55';g.fillRect(X,Y,3*k,hh);
     z.forEach((t,i)=>{g.font=`${i?'':'600 '}${(i?14:17)*k}px Bahnschrift,sans-serif`;g.fillStyle=i?'#d9ccb0':'#ffd79a';g.fillText(t,X+15*k,Y+(25+i*21)*k)})}
   g.strokeStyle='#1c120a';g.lineWidth=4*k;const K=(l)=>{g.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(KRT.c[0]+a*5*k,KRT.c[1]+b*5*k);g.lineTo(KRT.c[0]+a*14*k,KRT.c[1]+b*14*k)}g.stroke()};K();g.strokeStyle='#fff4d6';g.lineWidth=2*k;K();

@@ -13,7 +13,7 @@ const inField=(x,z)=>(neuland(x,z)?FELDN:FIELDS).some(f=>x>=f[0]&&x<=f[2]&&z>=f[
 function biome(x,z){if(neuland(x,z)&&noise(x/140+80,z/140+80)>.62)return 3;const a=noise(x/120+7,z/120+2),b=noise(x/95+31,z/95+17);if(z<330&&x<560&&a>.36)return 3;if(b>.60)return 2;if(a>.47)return 1;return 0}
 const WATER=()=>GM;let GM=null; // je Spalte: 1 = Gewässer
 function terrain(){
-  for(let z=0;z<D;z++)RX[z]=z<ALT?riverX(z):riverX(z,RIVER2);GM=new Uint8Array(W*D);const top=new Uint8Array(W*D);
+  for(let z=0;z<D;z++)RX[z]=z<ALT?riverX(z):riverX(Math.min(z,2047),RIVER2);GM=new Uint8Array(W*D);const top=new Uint8Array(W*D);
   for(let z=0;z<ALT;z++)for(let x=0;x<ALT;x++){
     const lo=26+(noise(x/150,z/150)-.5)*30;let h=lo+(noise(x/52+9,z/52)-.5)*12+(noise(x/17,z/17+5)-.5)*2.4;
     const e=Math.min(x,z,ALT-1-x,ALT-1-z);let snow=false,cliff=false;
@@ -35,7 +35,7 @@ function terrain(){
     if(Math.hypot(x-540,z-640)<44+n*8)m=PATH;if(Math.hypot(x-380,z-250)<62)m=GRAVEL;if(Math.hypot(x-300,z-770)<20+n*9)m=ASH;
     {const cx=x-SITE.city.x,cz=z-SITE.city.z;if(Math.hypot(cx,cz)<82){if(Math.abs(cx+36)<6||Math.abs(cx-36)<6||Math.abs(cz-34)<7||Math.abs(cz+46)<5)m=ASPH;else if(Math.abs(cx)<30&&cz>-42&&cz<27)m=GRAVEL}}
     HM[z*W+x]=h;top[z*W+x]=m}
-  terrainNeu(top);
+  terrainNeu(top);kuesteBoden(top);
   // Zeilenweise: das meiste ist entweder ganz Fels oder ganz Luft
   for(let z=0;z<D;z++){let a=255,b=0;const r=z*W;for(let x=0;x<W;x++){const h=HM[r+x];if(h<a)a=h;if(h>b)b=h}
     for(let y=0;y<b;y++){const o=y*WD+r;if(y<a-4){V.fill(y?ROCK:BED,o,o+W);continue}for(let x=0;x<W;x++){const h=HM[r+x],t=top[r+x];if(y<h)V[o+x]=y===0?BED:y===h-1?t:y>h-5?(t===GRAVEL||t===ROCK||t===SNOW?ROCK:DIRT):ROCK}}}
@@ -140,14 +140,14 @@ function drawMill(){const x=MILL.x,y=MILL.y+2,z=MILL.z+11;if(!V[idx(x+5,y-6,MILL
 let wProg=null,wTex=null;
 const FS_WA=()=>FSH+LIGHT+`in vec3 vP;uniform sampler2D uHM,uSz,uSd;uniform float uT,uSp,uPg;uniform mat4 uVP;out vec4 o;${TIEF}
 vec4 spiegel(vec3 p,vec3 r){float s=1.2;for(int i=0;i<22;i++){vec3 q=p+r*s;vec4 c=uVP*vec4(q,1.);if(c.w<.3)break;vec2 e=c.xy/c.w*.5+.5;if(e.x<0.||e.x>1.||e.y<0.||e.y>1.)break;float d=lin(texture(uSd,e).r),k=c.w-d;if(k>0.&&k<s*.35+2.&&d>2.){vec2 g=min(e,1.-e);return vec4(min(texture(uSz,e).rgb,vec3(1.3)),smoothstep(0.,.08,min(g.x,g.y))*(1.-float(i)/26.));}s*=1.27;}return vec4(0.);}
-void main(){vec2 t=texture(uHM,vP.xz/${W}.).rg;float de=${WL}.-.35+uPg-t.r*255.;if(t.g<.02&&uPg<.2||de<-.4)discard;
+void main(){vec2 t=texture(uHM,vP.xz/vec2(${W}.,${D}.)).rg;float de=${WL}.-.35+uPg-t.r*255.;if(t.g<.02&&uPg<.2||de<-.4)discard;
  vec3 v=normalize(vP-uCam);float ds=distance(vP,uCam);vec2 q=vP.xz*.22,fl=vec2(uT*.12,uT*.5);float e=.35,a=vn(q+fl)+.5*vn(q*2.3-fl*1.4),b=vn(q+vec2(e,0)+fl)+.5*vn((q+vec2(e,0))*2.3-fl*1.4),c=vn(q+vec2(0,e)+fl)+.5*vn((q+vec2(0,e))*2.3-fl*1.4);
  vec3 n=normalize(vec3(a-b,3.2+ds*.012,a-c));float fr=.03+.97*pow(1.-max(dot(-v,n),0.),4.);vec3 r=reflect(v,n);r.y=abs(r.y);float sh=shadow(vP,vec3(0,1,0));
  vec3 deep=mix(vec3(.10,.24,.22),vec3(.02,.09,.12),clamp(de/5.,0.,1.))*(uA1*1.6+uSC*.35*sh*max(uSun.y,0.));float foam=smoothstep(.9,.1,de+a*.5)*.5;
  vec3 col=mix(deep,sky(r),fr*.85)+uSC*pow(max(dot(r,uSun),0.),220.)*1.5*sh;col=mix(col,(uA1+uSC*.5*sh)*.8,foam);float f=max(1.-exp(-pow(ds/uFog,1.6)),smoothstep(${SICHT*.68|0}.,${SICHT-20}.,ds));col=mix(col,sky(normalize(vec3(v.x,max(v.y,0.)*.6,v.z))),f);
  col=tone(col);if(uSp>.5&&fr>.05){vec4 w=spiegel(vP,normalize(vec3(r.x,max(r.y,.02),r.z)));col=mix(col,w.rgb,w.a*clamp(fr*1.15,0.,.8)*(1.-f)*(1.-foam));}
  o=vec4(col,mix(.62+.36*clamp(de/3.,0.,1.),1.,max(fr,f)));}`;
-function initWater(){wProg=prog(FSH+`uniform mat4 uVP;uniform float uPg;out vec3 vP;void main(){vP=vec3(float(gl_VertexID&1)*${W}.,${WL}.-.35+uPg,float(gl_VertexID>>1)*${W}.);gl_Position=uVP*vec4(vP,1.);}`,FS_WA());
+function initWater(){wProg=prog(FSH+`uniform mat4 uVP;uniform float uPg;out vec3 vP;void main(){vP=vec3(float(gl_VertexID&1)*${W}.,${WL}.-.35+uPg,float(gl_VertexID>>1)*${D}.);gl_Position=uVP*vec4(vP,1.);}`,FS_WA());
   const d=new Uint8Array(W*D*2);for(let i=0;i<W*D;i++){d[i*2]=HM[i];d[i*2+1]=GM[i]*255}
   for(let z=1;z<D-1;z++)for(let x=1;x<W-1;x++){const i=z*W+x;if(!GM[i]&&(GM[i-1]||GM[i+1]||GM[i-W]||GM[i+W]))d[i*2+1]=128}
   wTex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,W,D,0,gl.RG,gl.UNSIGNED_BYTE,d);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.activeTexture(gl.TEXTURE0)}

@@ -99,7 +99,11 @@ function poReise(s){
 function poListe(){
   const d=HABE.posten?.costa||{},st=poStand(),l=[{name:'Costa Ferrum',x:1092,z:1550,stand:st,notiz:'Kai 9. frag Ivo',zeilen:st==='dein'?['Dein Außenposten','Radar · Geschütz ('+(d.granaten||0)+' Granaten) · Fähre']:st==='ruine'?['Funkzentrale zerstört. Hier ist nichts mehr zu holen.']:
     ['Küstenwache · Funkzentrale in der Halle übernehmen',(HABE.kw_uniform?'✓':'·')+' Mantel im Spind am Wachhäuschen',(d.losung?'✓':'·')+' Losung bei den Wachen am Aufgang belauschen',(d.fort?'✓':'·')+' Falscher Befehl am Hafentelefon','· oder mit Gewalt']}];
-  for(const g of REVIER){const q=revD(g),[x,z]=g.weg[0];l.push({name:g.name+' · Posten',x,z,stand:q?.frei?'dein':'feind',zeilen:[q?.frei?'Befreit · '+TALRAT[g.f]:'Besetzt · Wachen ausschalten','Am Schild gibt es Hilfe und Vorräte.']})}
+  for(const g of REVIER){const q=revD(g),[x,z]=g.weg[0];
+    if(g.anlage){
+      l.push({name:g.name,x,z,stand:q?.frei?'dein':'feind',zeilen:[lieferStatus(g),lieferText(g),'Schild · '+x+' / '+z+' · E zur Bedienung']});continue
+    }
+    l.push({name:g.name+' · Posten',x,z,stand:q?.frei?'dein':'feind',zeilen:[q?.frei?'Befreit · '+TALRAT[g.f]:'Besetzt · Wachen ausschalten','Am Schild gibt es Hilfe und Vorräte.']})}
   return l}
 const poRadar=()=>poStand()==='dein'?foes.filter(e=>e.hp>0&&!e.ziv&&!e.frei&&Math.hypot(e.x-1092,e.z-1550)<460):[];
 /* Ablauf */

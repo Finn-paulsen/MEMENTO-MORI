@@ -35,9 +35,11 @@ function revInit(){
  revReset()
 }
 function revReset(){
+ wachReset();
  edenRuhe();vsReset();
  for(let i=foes.length-1;i>=0;i--)if(foes[i].streife)foes.splice(i,1);
  for(const g of REVIER){
+  if(g.anlage){lieferStand(g);continue}
   const d=revD(g);g.lokal=false;g.leute=[];g.bote=null;g.wache.forEach((e,i)=>{
    e.hp=d?.frei||d?.aus&(1<<i)?0:100;e.abgemeldet=!e.hp;e.route=i%4;e.warte=0;e.alert=e.sus=0;e.see=false;e.lk=e.way=null;e.frei=e.auf=e.ko=false;e.k=g.k;
    Object.assign(e,e.ursprung,{tx:e.ursprung.x,tz:e.ursprung.z,wait:2,vx:0,vy:0,vz:0})
@@ -46,6 +48,7 @@ function revReset(){
  REVT.t=0;REVT.zeit=0;$('#revinfo').hidden=true;revBruecken()
 }
 function revBruecken(){
+ REVT.gleis=lieferBahn();
  let anders=false;
  for(const b of REVT.br){
   let l=0,loch=0;
@@ -68,8 +71,8 @@ function revInfo(t){
 function revGruppe(g,freund,maske){
  const f=g.f;
  for(let i=0;i<4;i++)if(maske&(1<<i)){
-  const [x,z]=g.weg[freund?i%2:3-i%2],c=f===1?[.08,.38,.55]:[.12,.43,.24];
-  const e=neuerFoe(freund?'bund':g.k,x+i*2,z,12,{streife:true,bezirk:g.k,posten:i,freund,ziv:freund,
+  const [x,z,y]=g.weg[freund?i%2:3-i%2],c=f===1?[.08,.38,.55]:[.12,.43,.24];
+  const e=neuerFoe(freund?'bund':g.k,x+i*2,z,12,{...(g.anlage?{y}:{}),streife:true,bezirk:g.k,posten:i,freund,ziv:freund,
     ves:freund?c:[.44,.13,.06],coat:[.12,.16,.19],route:freund?i:2,warte:0,hp:freund?115:90});
   g.leute.push(e)
  }
@@ -177,8 +180,8 @@ function revStep(dt){
  if((REVT.t-=dt)>0||KRYO.in||!HABE.wach&&mission===0)return;
  REVT.t=.65;revBruecken();
  for(const g of REVIER){
-  const s=SITE[g.k],l=Math.hypot(pl.x-s.x,pl.z-s.z);
-  if(l<260)revLage(g);
+  const s=g.anlage||SITE[g.k],l=Math.hypot(pl.x-s.x,pl.z-s.z);
+  if(l<260){if(g.anlage)lieferLage(g);else revLage(g)}
   if(g.bote&&(g.bote.hp<=0||g.bote.fertig)){
    const i=foes.indexOf(g.bote);if(i>=0)foes.splice(i,1);g.bote=null
   }
@@ -188,6 +191,7 @@ function revNah(){
  return REVIER.find(g=>{const [x,z,y]=g.weg[0];return Math.hypot(pl.x-x,pl.z-z,pl.y-y)<10})
 }
 function revAktion(g,aus){
+ if(g.anlage)return lieferAktion(g,aus);
  const d=revSach(g),s=talStand();
  let text,aktion;
  if(HABE.still&&!HABE.warnnetz&&(HABE.ilseHilfe||HABE.akku)){
@@ -208,11 +212,16 @@ function revZeile(g){
 }
 function revBote(e,g,dt){
  const d=revD(g);
+ if(e.fertig)return true;
  if(!d||!d.frei){e.fertig=true;return true}
- const halt=d.sturm||revWeg(g)===undefined;
+ const halt=d.sturm||(g.anlage?!lieferRoute(g)[0]:revWeg(g)===undefined);
  const [x,z,y]=g.weg[halt?2:0];
  if(!halt&&Math.hypot(x-e.x,z-e.z)<5){
-   d.lager=true;d.lieferung=mission;e.fertig=true;merke();
+   d.lager=true;d.lieferung=mission;e.fertig=true;
+   if(g.anlage&&d.hilfe&&d.hilfe!==3){
+     const ersatz=3&~d.hilfe;d.hilfe|=ersatz;revGruppe(g,true,ersatz)
+   }
+   merke();
    revInfo(g.name+' · Der Bote hat die Kiste am Schild abgestellt.');return true
  }
  if(Math.hypot(x-e.x,z-e.z)>3){
@@ -232,7 +241,7 @@ function revBild(){
   cube(x,y+4,z,.31,8,.31,QT,[.2,.23,.22]);
   cube(x,y+7,z,10.2,2,.36,QT,c);
   cube(x,y+8.22,z,1.3,.22,.46,QT,c,2);
-  if(revD(g)?.lager&&revWeg(g)!==undefined){
+  if(revD(g)?.lager&&(g.anlage||revWeg(g)!==undefined)){
    cube(x+2,y+1,z,3.2,2,2.4,QT,[.32,.22,.12]);
    for(const a of [1,3])cube(x+a,y+1,z,.17,2.12,2.52,QT,c)
   }
@@ -241,6 +250,7 @@ function revBild(){
 function revBuch(T){
  for(const g of REVIER){
   const d=revD(g),[x,z]=g.weg[0];
+  if(g.anlage){T(g.name+' · '+lieferStatus(g),'hell');T(x+' / '+z+' · '+lieferText(g));continue}
   T(revZeile(g),'hell');T('Schild bei '+x+' / '+z+' · '+(d?.frei?d.sturm?'Gegenangriff':d.lager?'Vorräte am Posten':g.bote?'Bote unterwegs':'Lieferung abgeholt':d?.hilfe?'Unterstützung im Einsatz':d?.ruf?'Streife gefallen':TALRAT[g.f]+' ab Ruf +2'));
  }
  T('Brücken','hell');

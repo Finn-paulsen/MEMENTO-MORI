@@ -66,7 +66,7 @@ function wbDraw(w,q,P,v,rl,base){const p=WB.p,u=p.u,L=WB.w[w];if(!L)return;const
   // Nachladen mit Magazin: greifen, herausziehen, neues einschieben, durchladen
   let mag=0,zug=0;if(k>=0&&mitMag){mag=-34*(k<.5?wbS(.16,.42,k):1-wbS(.5,.72,k));zug=wbS(.78,.86,k)*(1-wbS(.9,.97,k))}
   const PB=w===3&&L[0].neu?pisBild():null;
-  const sprung=(FALL.frei||FALL.an)&&!mouse&&!zoom&&lade<=0&&pl.cool<=0;
+  const pose=griffPose(base),sprung=!!pose||(FALL.frei||FALL.an)&&!mouse&&!zoom&&lade<=0&&pl.cool<=0;
   if(sprung){q=base;P=[pl.x,pl.eye,pl.z]}
   if(!sprung)for(const l of L){let o=[0,0,0],r=null;
     if(PB){const g=PB.T[l.an];if(!g)continue;o=g[0];r=g[1]||null}
@@ -81,7 +81,7 @@ function wbDraw(w,q,P,v,rl,base){const p=WB.p,u=p.u,L=WB.w[w];if(!L)return;const
     const x=seite*(1.46-.31*f),y=-.91+.58*f-.86*zug*f+.063*Math.sin(t*5+seite);
     return [seite===1?'faust':'faustL',[x/WE,y/WE,-1.62/WE],seite*(.62-.5*f)]
   };
-  const H=sprung?{re:sprungHand(1),li:sprungHand(-1)}:WBH[w]||{},hand=(h,li)=>{if(!h)return;let o=h[1].slice(),typ=h[0],rz=h[2]?qz(h[2]):null;
+  const H=pose||(sprung?{re:sprungHand(1),li:sprungHand(-1)}:WBH[w]||{}),hand=(h,li)=>{if(!h)return;let o=h[1].slice(),typ=h[0],rz=h[2]?qz(h[2]):null;
     if(li&&PB&&!sprung){o=PB.li;rz=PB.rz?qz(PB.rz):null}
     else if(li&&!sprung){if(w===4||w===15)o[2]+=Math.sin(Math.min(1,v.pu)*3.14)*9;
       if(k>=0){if(mitMag){const g=wbS(0,.14,k)*(1-wbS(.74,.8,k)),z=w===3?[-.4,-10.2,3.6]:[-.2,-8.6,-5.4];o=o.map((a,i)=>a+(z[i]-a)*g);o[1]+=mag;o[2]-=mag*.12;o[0]+=mag*.13;}else{const s=Math.sin(k*3.14);o[1]-=s*13;o[2]+=s*11;o[0]+=Math.sin(k*18)*s*1.2}}}

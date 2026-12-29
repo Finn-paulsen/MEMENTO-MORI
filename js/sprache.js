@@ -50,12 +50,12 @@ async function sprich(L,o={}){if(!L.length||!AC||AC.state!=='running'||VOL.st<=0
       }else s.connect(f);
       f.connect(a).connect(p).connect(SPR.bus);
       const stell=()=>{if(!o.ort){a.gain.value=o.v??1;f.frequency.value=20000;return}const[x,y,z]=o.ort(),q=platz(x,y,z,o.v??1,o.ref||16),w=wand(x,y,z),t=AC.currentTime;a.gain.setTargetAtTime(q.g*Math.pow(.82,w),t,.06);f.frequency.setTargetAtTime(Math.max(400,16000*q.h*Math.pow(.6,w)),t,.06);p.pan.setTargetAtTime(q.p,t,.06)};
-      a.gain.value=o.ort?0:1;stell();const u=o.ort?setInterval(stell,120):0;SPR.jetzt={L:L.join(),s,a};s.onended=()=>{clearInterval(u);a.disconnect();p.disconnect();fertig()};s.start(AC.currentTime+(o.ort?.05:0))});if(nr!==SPR.nr)return false}
+      a.gain.value=o.ort?0:1;stell();const u=o.ort?setInterval(stell,120):0;SPR.jetzt={L:L.join(),s,a,mund:portrStimme(s,o.person)};s.onended=()=>{clearInterval(u);a.disconnect();p.disconnect();fertig()};s.start(AC.currentTime+(o.ort?.05:0))});if(nr!==SPR.nr)return false}
   }catch(e){console.warn('Stimme',e)}if(nr===SPR.nr){SPR.jetzt=null;sprLeiser(false)}return nr===SPR.nr}
 // Aufgerufen aus funk(), say() und den Gesprächen
 function sprFunk(t){const L=sprZitate(t);if(L.length){SPR.plausch=null;sprich(L,{radio:!t.startsWith('ELIC:')||!HABE.tief?.band,elic:t.startsWith('ELIC:'),da:d=>{if($('#funk').textContent===t)funkT=Math.max(funkT,d+.3)}})}}
 function sprSag(t){if(!t.includes('„'))return;const L=sprZitate(t);if(L.length){SPR.plausch=null;sprich(L,{da:d=>{if($('#msg').textContent===t)sayT=Math.max(sayT,d+.4)}})}}
-function sprRede(id,t){const k=sprKey(id,t);SPR.plausch=null;if(SPR.ton[k])sprich([k],{da:d=>{if(DLG&&DLG.id===id)DLG.bis=performance.now()*.001+d}});else sprStopp()}
+function sprRede(id,t){const k=sprKey(id,t);SPR.plausch=null;if(DLG?.id===id)DLG.aufnahme=!!SPR.ton[k]&&!!AC&&AC.state==='running'&&VOL.st>0;if(SPR.ton[k])sprich([k],{person:id,da:d=>{if(DLG&&DLG.id===id)DLG.bis=performance.now()*.001+d}});else sprStopp()}
 /* Wachen, die nichts ahnen, reden miteinander. Wer näher schleicht, hört mehr */
 const sprRuhig=e=>e.hp>0&&!e.ziv&&!e.boss&&!e.auf&&!e.art&&!e.mine&&!(e.alert>0)&&!(e.sus>0)&&!(e.flieht>0);
 function sprPaar(){const L=foes.filter(e=>sprRuhig(e)&&Math.hypot(e.x-pl.x,e.z-pl.z)<60&&Math.abs(e.y-pl.y)<14);for(const a of L)for(const b of L)if(a!==b&&Math.hypot(a.x-b.x,a.z-b.z)<22&&Math.abs(a.y-b.y)<5)return[a,b];return null}

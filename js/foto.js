@@ -18,8 +18,8 @@ addEventListener('wheel',e=>{if(FOTO.an)FOTO.fov=clamp(FOTO.fov+Math.sign(e.delt
 /* ------------------------------------------------------- Einsturz mit Vorwarnung */
 const VWARN=new Map();let vwT=0;
 // Wird der Bau überlastet, knarrt er erst. Rund anderthalb Sekunden später bricht er, wenn ihn niemand entlastet hat
-function vorwarnung(s,e,y0,b){if(BENCH||!running)return false;let x=0,z=0,n=0;const P=[];for(let i=s;i<e;i++){const j=Q[i];if((j>>2*SB)!==y0)continue;x+=j&XM;z+=j>>SB&XM;n++;if(R()<.03&&P.length<26)P.push(j)}if(!n)return false;x/=n;z/=n;const k=(y0>>3)+','+(x>>5)+','+(z>>5),w=VWARN.get(k);
+function vorwarnung(s,e,y0,b){if(BENCH||!running)return false;let x=0,z=0,n=0;const P=[];for(let i=s;i<e;i++){const j=Q[i];if((voxelY(j))!==y0)continue;x+=j&XM;z+=voxelZ(j);n++;if(R()<.03&&P.length<26)P.push(j)}if(!n)return false;x/=n;z/=n;const k=(y0>>3)+','+(x>>5)+','+(z>>5),w=VWARN.get(k);
   if(w)return!w.reif;
   if(VWARN.size>40)VWARN.clear();const u={reif:false};VWARN.set(k,u);const B=b.slice();spaeter(1.45,()=>u.reif=true);spaeter(10,()=>{if(VWARN.get(k)===u)VWARN.delete(k)});knarren(x,y0,z,P,1);spaeter(.65,()=>knarren(x,y0,z,P,1.5));spaeter(1.5,()=>checks.push(B));return true}
-function knarren(x,y,z,P,k){ton('schlag_holz',x,y,z,{v:.7*k,r:.38+R()*.1,ref:60});ton('schlag_metall',x,y,z,{v:.4*k,r:.3,ref:60});const d=Math.hypot(x-pl.x,z-pl.z);if(d<90)ruck=Math.max(ruck,.16*k*(1-d/90));for(const j of P){if(!V[j])continue;puff((j&XM)+.5,(j>>2*SB)-.5,(j>>SB&XM)+.5,(R()-.5)*6,-3,(R()-.5)*6,1.4*k,4,1.1,DUST,.45);if(R()<.4)debris((j&XM)+.5,(j>>2*SB)-.5,(j>>SB&XM)+.5,(R()-.5)*9,-4,(R()-.5)*9,.3,V[j])}
+function knarren(x,y,z,P,k){ton('schlag_holz',x,y,z,{v:.7*k,r:.38+R()*.1,ref:60});ton('schlag_metall',x,y,z,{v:.4*k,r:.3,ref:60});const d=Math.hypot(x-pl.x,z-pl.z);if(d<90)ruck=Math.max(ruck,.16*k*(1-d/90));for(const j of P){if(!V[j])continue;puff((j&XM)+.5,(voxelY(j))-.5,(voxelZ(j))+.5,(R()-.5)*6,-3,(R()-.5)*6,1.4*k,4,1.1,DUST,.45);if(R()<.4)debris((j&XM)+.5,(voxelY(j))-.5,(voxelZ(j))+.5,(R()-.5)*9,-4,(R()-.5)*9,.3,V[j])}
   if(!HABE.knarr&&d<120){HABE.knarr=true;say('Es knarrt. Geh lieber einen Schritt zurück.',2.5)}}

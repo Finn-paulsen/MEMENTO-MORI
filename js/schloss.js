@@ -11,7 +11,7 @@ const GAENGE=[['Sägewerk',540,640],['Thorns Turm',380,250],['Steinbruch',770,42
 const panzerNah=(x0,y0,z0,x1,y1,z1)=>{for(const r of PZ)if(x1>=r.x0&&x0<=r.x1&&y1>=r.y0&&y0<=r.y1&&z1>=r.z0&&z0<=r.z1)return true;return false};
 const pzI=(r,x,y,z)=>((y-r.y0)*r.d+z-r.z0)*r.w+x-r.x0;
 function panzer(x,y,z){for(const r of PZ)if(x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1&&z>=r.z0&&z<=r.z1&&r.m[pzI(r,x,y,z)])return true;return false}
-const panzerZelle=i=>panzer(i&XM,i>>2*SB,i>>SB&XM);
+const panzerZelle=i=>panzer(i&XM,voxelY(i),voxelZ(i));
 function pzNeu(x0,y0,z0,x1,y1,z1){const r={x0,y0,z0,x1,y1,z1,w:x1-x0+1,d:z1-z0+1};r.m=new Uint8Array(r.w*r.d*(y1-y0+1));PZ.push(r);return r}
 // Schützt, was in diesem Kasten steht. v=0 hebt den Schutz auf
 function pzMark(r,x0,y0,z0,x1,y1,z1,v=1){for(let y=Math.max(y0,r.y0);y<=Math.min(y1,r.y1);y++)for(let z=Math.max(z0,r.z0);z<=Math.min(z1,r.z1);z++)for(let x=Math.max(x0,r.x0);x<=Math.min(x1,r.x1);x++)r.m[pzI(r,x,y,z)]=v&&V[idx(x,y,z)]?1:0}

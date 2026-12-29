@@ -16,6 +16,11 @@ function waffenHaltung(v,w,O,q,dt){
   O[2]+=.018*v.gang*Math.sin(pl.bob*2)*ruhe;
   const roll=v.neige*.061*ruhe+druck+.013*Math.sin(pl.bob*.5)*v.gang*ruhe;
   // Kurzer Blick über die Seite des Modells. Die Hände folgen derselben Drehung.
+  const lauf=keys.ShiftLeft&&pl.ground&&!zoom&&!mouse&&lade<=0&&speed>23&&pl.cool<=0;
+  v.sprint=(v.sprint||0)+((lauf?1:0)-(v.sprint||0))*ease;
+  const s=v.sprint;
+  O[0]-=s*(.22+.09*Math.sin(pl.bob));O[1]-=s*(.18+.04*Math.cos(2*pl.bob));
+  q=qmul(q,qmul(qy(.38*s),qz(-.28*s)));
   const ansehen=w!==3&&keys.KeyI&&!mouse&&!zoom&&lade<=0&&pl.cool<=0&&!DLG&&v.la<.08?1:0;
   v.blick=(v.blick||0)+(ansehen-(v.blick||0))*(1-Math.exp(-dt*(ansehen?6:15)));
   const f=v.blick;

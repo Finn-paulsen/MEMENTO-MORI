@@ -83,7 +83,7 @@ function dialogBild(t,optionen,sprechen=true){
  DLG.o=optionen;
  $('#dlg b').textContent=NAMEN[id]||NPC[id].name;
  $('#dlg p').textContent=t;
- DLG.bis=performance.now()*.001+clamp(t.length/15,1.35,12);
+ DLG.satz=t;DLG.aufnahme=false;DLG.beginn=performance.now()*.001;DLG.bis=DLG.beginn+clamp(t.length/15,1.35,12);
  const l=$('#dlg div');l.textContent='';
  optionen.forEach((o,i)=>{const e=document.createElement('span');e.textContent=(i+1)+'  '+o[0];l.append(e)});
  $('#dlg').style.display='block';$('#msg').style.opacity=0;

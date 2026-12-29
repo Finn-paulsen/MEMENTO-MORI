@@ -11,7 +11,7 @@ function figurInit(){Object.assign(HELM,{lösch:GELB,mech:ORANGE,fahrplan:BLUE2}
 function kugelDraw(schatten){if(!kuN&&!warm)return;gl.bindVertexArray(kuV);gl.drawArraysInstanced(gl.TRIANGLES,0,kuI,kuN||1)}
 /* Aussehen: bleibt je Figur gleich */
 const HAUT=[[.62,.42,.30],[.70,.50,.38],[.50,.32,.21],[.36,.22,.14],[.66,.45,.34]],HAAR=[[.06,.045,.035],[.16,.09,.045],[.30,.18,.08],[.42,.36,.30],[.10,.08,.08],[.34,.12,.05]],ZEUG=[[.20,.15,.10],[.13,.15,.18],[.22,.20,.15],[.10,.10,.11]];
-function aussehen(e){const r=(e.sd0===undefined?(e.sd0=Math.random()):e.sd0),z=i=>(r*(i*37.7+11.3))%1,k=e.k,ziv=e.ziv||e.bro;return e.look={haut:HAUT[z(1)*HAUT.length|0],haar:HAAR[z(2)*HAAR.length|0],hut:e.k==='saw'&&!ziv?3:e.art==='lösch'||e.art==='mech'?2:e.art==='fahrplan'?1:e.boss||e.bro?0:k==='werk'||k==='stahl'?2:ziv?(z(3)<.3?1:0):z(3)<.35?1:z(3)<.7?3:z(3)<.88?4:0,bart:z(4)<.34&&!e.boss,lang:ziv&&z(5)<.45,gr:e.art==='ramm'?1.08:e.art==='koenigin'?1.12:e.boss||e.bro?1:.95+z(6)*.09,breit:e.art==='ramm'?1.3:e.art==='koenigin'?1.22:.94+z(7)*.14,gurt:ZEUG[z(8)*ZEUG.length|0],tasche:!ziv&&!e.boss,phase:z(9)*9,handschuh:!ziv&&z(10)<.6}}
+function aussehen(e){const profil=portrProfil(e);if(profil.id||e.wache)e.sd0=profil.seed;const r=(e.sd0===undefined?(e.sd0=Math.random()):e.sd0),z=i=>(r*(i*37.7+11.3))%1,k=e.k,ziv=e.ziv||e.bro;return e.look={haut:HAUT[z(1)*HAUT.length|0],haar:HAAR[z(2)*HAAR.length|0],hut:e.k==='saw'&&!ziv?3:e.art==='lösch'||e.art==='mech'?2:e.art==='fahrplan'?1:e.boss||e.bro?0:k==='werk'||k==='stahl'?2:ziv?(z(3)<.3?1:0):z(3)<.35?1:z(3)<.7?3:z(3)<.88?4:0,bart:z(4)<.34&&!e.boss,lang:ziv&&z(5)<.45,gr:e.art==='ramm'?1.08:e.art==='koenigin'?1.12:e.boss?1:profil.gr,breit:e.art==='ramm'?1.3:e.art==='koenigin'?1.22:profil.breit,gurt:ZEUG[z(8)*ZEUG.length|0],tasche:!ziv&&!e.boss,phase:z(9)*9,handschuh:!ziv&&z(10)<.6}}
 const HELM={};
 const heller=(c,k)=>[c[0]*k,c[1]*k,c[2]*k],SCHUH=[.05,.042,.038],HOLZG=[.26,.13,.055],LAUF=[.055,.06,.068],WEISS=[.72,.70,.66],AUGE=[.03,.03,.035];
 // Drehung, die die y-Achse auf die Richtung (x,y,z) legt
@@ -122,21 +122,20 @@ function figur(e){const L=e.look||aussehen(e),t=performance.now()*.001,wache=e.k
   if(menschlich)kn-=.095;
   e.nick=(e.nick||0)+(kn-(e.nick||0))*focus;
   if(detail&&menschlich){
-    const blink=(t+L.phase)%(3.05+L.phase*.19),redet=aktiv?Math.max(0,Math.sin(phase*1.7)+.21):0;
     // Stimmung: Ruf bestimmt, wie freundlich man angesehen wird. Angst und Kampf ziehen die Brauen.
     const nah=Math.hypot(pl.x-e.x,pl.z-e.z)<48,furcht=e.flieht>0||e.burn>0||knie||e.ziv&&!e.freund&&e.alert>0,kampf=e.bro?e.zielT>0:(!e.ziv||e.freund)&&e.alert>0;
     const ls=ko?0:furcht?-.8:kampf?-.5:feind?-.12:nah||aktiv?clamp((e.bro?.4:.3)+(RUF.ehre-RUF.angst*.6)*.025,-.7,1)*(aktiv?1:.7):.05;
     const lz=ko?0:furcht?-1:kampf?1:nah?clamp(-ls*.8,0,.6):0,l=e.laune||(e.laune=new Float32Array(2)),lk=1-Math.exp(-dt*5);
     l[0]+=(ls-l[0])*lk;l[1]+=(lz-l[1])*lk;
     const m=e.mimik||(e.mimik=new Float32Array(4));
-    m[0]=ko?1:Math.max(.2*Math.max(0,l[0]),1-Math.abs(blink-.088)/.087);
+    portrProfil(e);
     if(mod==='steinbruch'||mod==='ramm')m[0]=0; // Brille und Helm liegen über den Augen
     m[1]=mod==='steinbruch'||mod==='ramm'?0:clamp((kd-e.kd)*.036+.005*Math.sin(Math.floor(phase*1.7)*7.),-.016,.016);
-    m[2]=.009*Math.sin(phase)+.029*redet;
-    m[3]=(ko?0:redet)*(.5+.32*Math.sin(t*23)+.17*Math.sin(t*37));
+    portrMimik(e,m,t,dt,aktiv,ko,knie,kampf,phase);
+    if(mod==='steinbruch'||mod==='ramm')m[0]=m[1]=0;
   }
   const kq=qmul(qy(e.kd),qx(e.nick+(aktiv?.045*Math.sin(phase*3):0))),hals=O(0,3.35,-.02),HK=(x,y,z,a,b,c,f,em,lq)=>{const p=qrot(kq,x,y,z);K(hals[0]+p[0],hals[1]+p[1]*.90,hals[2]+p[2]*.94,a,b*.90,c*.94,f,lq?qmul(kq,lq):kq,em)},H1=L.haut,Ha=L.haar;
-  if(joint){joint(0,O(0,0,0),ne,1+atem*.08);joint(1,O(auf?.14:0,3.13,-.11),kq)}
+  if(joint){joint(0,O(0,0,0),ne,1+atem*.08);joint(1,O(auf?.14:0,3.13,-.11),kq);if(menschlich)portrTeile(e)}
   else{
   K(hals[0],hals[1]-.1,hals[2],.66,.8,.7,H1);HK(0,.83,-.03,1.12,1.36,1.22,H1);HK(0,.42,-.16,.84,.6,.92,H1);
   if(!fern){const zu=(t+L.phase)%3.7<.11?.018:.095;for(const s of[-1,1]){HK(s*.25,.93,-.588,.21,zu,.1,heller(WEISS,.68));HK(s*.25,.93,-.632,.11,zu*.95,.05,AUGE);HK(s*.26,1.07,-.60,.30,.07,.10,Ha,0,qz(s*(auf?.28:-.05)));HK(s*.58,.80,.02,.16,.32,.24,H1)}HK(0,.76,-.66,.19,.36,.24,heller(H1,.94));HK(0,.46,-.575,.36,.075,.1,heller(H1,.55));if(L.bart){HK(0,.36,-.30,.82,.46,.72,Ha);HK(0,.56,-.60,.46,.10,.12,Ha)}}

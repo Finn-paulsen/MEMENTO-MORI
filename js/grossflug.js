@@ -25,7 +25,7 @@ const gfBord=e=>!!FLO&&gfInnen(GF.an?gfLuft():FLO,e.x,e.y+.6,e.z);
 const PNR={os:['os','ow1','ow2','ow3'],n:['n','w','s','e'],w:['w','s','e','n'],s:['s','e','n','w'],e:['e','n','w','s'],on:['on','on','on','on']};
 function gfInitPN(){PN.ow1=[0,1,0,0,0,-1,-1,0,0];PN.ow2=[0,1,0,-1,0,0,0,0,1];PN.ow3=[0,1,0,0,0,1,1,0,0];NV.ow1=NV.ow2=NV.ow3=NV.os}
 // In der Luft gibt es keinen Boden: Was am Tragflächenkasten hängt, fliegt mit, alles Abgetrennte fällt
-function gfTraegt(s,e){const O=gfLuft(),y0=O.y;if((Q[s]>>2*SB)<y0)return false;for(let i=s;i<e;i++){const j=Q[i],b=(j>>2*SB)-y0;if(b<6||b>20)continue;const a=(j&XM)-O.x,c=(j>>SB&XM)-O.z;if(a>76&&a<97&&c>66&&c<108&&(V[j]===RUMPF||V[j]===HOLM))return true}return false}
+function gfTraegt(s,e){const O=gfLuft(),y0=O.y;if((voxelY(Q[s]))<y0)return false;for(let i=s;i<e;i++){const j=Q[i],b=(voxelY(j))-y0;if(b<6||b>20)continue;const a=(j&XM)-O.x,c=(voxelZ(j))-O.z;if(a>76&&a<97&&c>66&&c<108&&(V[j]===RUMPF||V[j]===HOLM))return true}return false}
 function gfZellen(A){const G=hautRaster(FLO.T,0),w=G.w,d=G.d,l=[];let i=0;for(let b=0;b<G.h;b++)for(let c=0;c<d;c++)for(let a=0;a<w;a++,i++){const m=G.g[i],innen=!m&&b>9&&b<31&&c>9&&c<192&&Math.abs(a-87)<10;if(!m&&!innen)continue;const q=gfDreh(A.r,a+.5,c+.5),j=idx(Math.floor(A.x+q[0]),A.y+b,Math.floor(A.z+q[1])),v=V[j];if(m?(v===m||m===KLICHT&&v===KABINE):v>TERR)l.push(j,v,a,b,c)}return l}
 const gfGeist=B=>{const G=hautRaster(FLO.T,B.r);GF.geist={x:B.x,y:B.y,z:B.z,w:G.w,h:G.h,d:G.d,G}};
 function gfHin(l,B){gfGeist(B);for(let i=0;i<l.length;i+=5){if(!l[i+1])continue;const q=gfDreh(B.r,l[i+2]+.5,l[i+4]+.5),x=Math.floor(B.x+q[0]),y=B.y+l[i+3],z=Math.floor(B.z+q[1]);if(y<1||y>=H||x<1||z<1||x>=W-1||z>=D-1)continue;const j=idx(x,y,z);V[j]=l[i+1]}gfMark(B)}

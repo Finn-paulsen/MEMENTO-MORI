@@ -90,7 +90,7 @@ uniform highp sampler2D uHoehe;
 uniform float uWind;
 out vec3 vHang;
 out float vRiss;
-float berg(vec2 p){return textureLod(uHoehe,p/2048.,0.).r*255.;}
+float berg(vec2 p){return textureLod(uHoehe,p/vec2(2048.,3072.),0.).r*255.;}
 vec3 zufall(vec3 p){
   p=fract(p*vec3(.1031,.103,.0973));
   p+=dot(p,p.yxz+33.33);
