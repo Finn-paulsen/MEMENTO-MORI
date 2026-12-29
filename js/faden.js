@@ -31,19 +31,19 @@ const FD_WARUM=['',
  'Der Kern aus Helios versorgt die Unterstadt. An ihr hängt das Tor zum Obelisken.',
  'Alle sechs zeigen auf denselben Stuhl. Der Obelisk ist offen.'];
 function fdSchritt(){
-  const k=fdKap(),e=HABE.eden||{},v=HABE.vesper||{};
+  const k=fdKap(),e=HABE.eden||{},v=HABE.vesper||{},T=thSchritt(k);if(T)return[T[2],T[3],T[4],T[5]];
   if(k===1){if(!HABE.heim)return['Unten am Hang steht ein Hof. An der Tür klebt ein Zettel in deiner Handschrift.',SITE.home.x-1,SITE.home.z+2,SITE.home.h+5];const[t,x,z]=edenZiel(e);return[t,x,z]}
   if(k===7&&v.vor===undefined&&!HABE.hollow)return['Über den Steg bei Eden zum Archiv.',243,640,25];
   if(k===7)return['Entscheide am Pult. Oder setz dich.',243,632,25];
   const[t,x,z,i]=vsZiel(v);return[t,x,z,i===0?25:i===4&&pl.y<24?14:0];
 }
 const FD_ZIEL={
-  get t(){const k=fdKap();return mission===11||k>7||k<1?'Freies Tal':k===1&&!HABE.heim?'Der Zettel an der Tür':k+' · '+FD_LEUTE[k-1].name+', '+FD_LEUTE[k-1].ort},
-  get s(){const k=fdKap();return mission===11||k>7||k<1?'Die sieben Lichter sind beantwortet. Alles andere im Tal wartet noch auf dich. M öffnet Karte und Notizen.':k===1&&!HABE.heim?fdSchritt()[0]:FD_WARUM[k]+'\n► '+fdSchritt()[0]},
+  get t(){const k=fdKap();return mission===11||k>7||k<1?'Freies Tal':k===1&&!HABE.heim?'Der Zettel an der Tür':thSchritt(k)?k+' · '+thSchritt(k)[0]:k+' · '+FD_LEUTE[k-1].name+', '+FD_LEUTE[k-1].ort},
+  get s(){const k=fdKap();return mission===11||k>7||k<1?'Die sieben Lichter sind beantwortet. Alles andere im Tal wartet noch auf dich. M öffnet Karte und Notizen.':k===1&&!HABE.heim?fdSchritt()[0]:(thSchritt(k)?.[1]||FD_WARUM[k])+'\n► '+fdSchritt()[0]},
   at(){const k=fdKap();if(mission===11||k>7||k<1)return null;const[,x,z,y]=fdSchritt();return{x,y:y||(HM[(z|0)*W+(x|0)]||20)+3,z}}};
 /* ----------------------------------------------------------- Aus dem Bunker */
 function fdRaus(still){
-  HABE.wach=true;mission=8;bro.act=false;bro.weg=true;WEST07.himmel=(AC?.currentTime||0)+16;
+  HABE.wach=true;mission=8;bro.act=false;bro.weg=true;thD();thStand();WEST07.himmel=(AC?.currentTime||0)+16;
   spStand();seeStand();saveS(1);merke();FD.k=1;
   if(still)return;
   rebuildHome();putTruck(332,822,-.9);setMood('morgen');setGoal();ton('gong',undefined,0,0,{v:.6});
@@ -62,16 +62,16 @@ function fdTurmblick(s){
 const FD_SZENE=[null,
  {wer:()=>({hirte:'Er zählt die Ampullen und nickt.',funk:'Über alle Empfänger laufen jetzt die Namen.',flug:'Sechs Plätze bleiben leer.'})[HABE.eden?.ende]+' Der Hirte heißt nicht Silvan. Auf der Liste unterschreibt er als Father Malach.',
   bild:'Eine Kapelle. Sieben Menschen legen die Hand auf denselben Tisch. Malach segnet sie der Reihe nach. Deine Hand kommt zuletzt.',
-  weiter:'Auf der Liste steht auch, wer den Flug bezahlt: ein Konto in Neonhafen. Die Nummer kennt nur die Frau in der Nachtbar, Madame Zero. Die Grenztore stehen offen.',
-  gabe:'gewehr'},
+  weiter:'Auf der Liste steht auch, wer den Flug bezahlt: ein Konto in Neonhafen. Die Nummer kennt nur die Frau in der Nachtbar, Madame Zero. Aber Neonhafen liegt hinter der Grenze, und die hat Thorn zugemacht.',
+  gabe:'mantel'},
  {wer:'Das Konto hat zwei Inhaber. Evelyn Cross, die sich Zero nennt. Und dich.',
   bild:'Cross schiebt dir einen Vertrag hin. Du bezahlst mit allem, was du über den Schwarzen Tag weißt. Du lächelst dabei.',
   weiter:'Bezahlt wurde eine Fracht. Sie ging zum Westkai nach Costa Ferrum, zu Händen von Marcus Voss. Der Lotse dort heißt Ivo.',
-  gabe:'handschuh'},
+  gabe:'konto'},
  {wer:'Unterschrift auf dem Frachtbrief: M. Voss, Küstenwache. Gesehen hat ihn hier keiner. Seine Befehle kommen seit Jahren vom Tonband.',
   bild:'Voss fragt, was er tun soll, wenn die Maschine umkehrt. Du sagst: Dann lass sie nicht landen.',
   weiter:'Flug 207 kam nie an. Die Maschine liegt weit im Osten in der Gläsernen Wüste. Viktor Rane saß an Bord.',
-  gabe:'ladung'},
+  gabe:'schirm'},
  {wer:'Im Cockpit hängt noch Ranes Jacke. Unter derselben Flugnummer fliegen sie bis heute. Diese Maschine war die erste.',
   bild:'Rane brüllt ins Funkgerät, ihr hättet versprochen, alle mitzunehmen. Deine Stimme antwortet ruhig: Es waren nie alle gemeint.',
   weiter:'Das Signal, das ihn vom Himmel geholt hat, kam aus Helios. Der Ring steht am Stahlwerk. Dort sitzt Helena Ward am Netz.',
@@ -79,22 +79,23 @@ const FD_SZENE=[null,
  {wer:'KASTOR hatte ihre Stimme. Helena Ward liegt in Kapsel 22. Wach ist sie hier, im Strom.',
   bild:'Ward weint nicht. Sie sagt: Einer von uns muss am Netz bleiben, sonst sterben die vierundzwanzig. Du hältst sie nicht auf.',
   weiter:'Der Kern gehört in den Verteiler der Unterstadt. An dieser Leitung hängt das Tor zum Obelisken. Elias Kane lebt dort, unter den Namenlosen.',
-  gabe:'tesla'},
+  gabe:'magazin'},
  {wer:'Lio war Elias Kane. Er hat die Akten der Sieben gelöscht, seine eigene zuerst.',
   bild:'Kane hält dir ein Formular hin. „Und wenn du wiederkommst?“ Du unterschreibst. „Dann sag mir nicht, wer ich war.“',
   weiter:'Der Obelisk ist offen. Der Steg beginnt am Ufer bei Eden. Oben steht der siebte Stuhl.',
   gabe:'granat'}];
+// Waffen liegen auf Thorns Geländen. Die Sieben geben, was zu ihnen passt
 const FD_GABE={
-  gewehr:[1,'Nela hat dir ein altes Jagdgewehr an den Hof gelegt. Du trägst es jetzt.'],
-  handschuh:[8,'Zero schiebt dir einen Schubhandschuh über den Tresen. Er wirft alles weg, was im Weg steht.'],
-  ladung:[7,'In der Frachtkiste liegen Haftladungen. Klick setzt sie, G zündet.'],
-  rucksack:[-1,'Ranes Raketenrucksack funktioniert noch. Halt in der Luft die Leertaste.'],
-  tesla:[9,'Aus dem Ring lässt sich eine Teslaspule ziehen. Der Blitz springt von einem zum nächsten.'],
-  granat:[2,'Die Namenlosen geben dir ihren Granatwerfer. Sie brauchen ihn nicht mehr.']};
+  mantel:['anzug',-1,'Nela gibt dir den gepanzerten Mantel ihres Bruders. Er fängt die Hälfte ab.'],
+  konto:[null,-1,'Zero zahlt dir deinen Anteil von Konto 714 aus. 300 Mark.',300],
+  schirm:['schirm',-1,'In der Frachtkiste liegt ein Fallschirm. Er öffnet sich, wenn du tief fällst.'],
+  rucksack:['rucksack',-1,'Ranes Raketenrucksack funktioniert noch. Halt in der Luft die Leertaste.'],
+  magazin:['magazin',-1,'Wards Werkbank steht noch. Deine Magazine fassen jetzt mehr.'],
+  granat:[null,2,'Die Namenlosen geben dir ihren Granatwerfer. Sie brauchen ihn nicht mehr.']};
 function fdGabe(k,still){
-  const g=FD_GABE[k];if(!g)return;const neu=g[0]>=0?!pl.has[g[0]]:!HABE[k];
-  if(g[0]>=0){pl.has[g[0]]=true;vor[g[0]]=VORR[g[0]]}if(k!=='gewehr'&&k!=='granat')HABE[k]=true;for(const o of ITEMS)if(o.id===k)o.weg=true;
-  if(still)return;if(neu){talk([g[1],6]);if(g[0]>=0&&!drive){pl.wp=g[0]}}else{GELD.n+=100;talk(['In der Kiste daneben: 100 Mark.',3])}weap();
+  const g=FD_GABE[k];if(!g)return;const[id,wp,t,mark]=g,neu=wp>=0?!pl.has[wp]:!id||!HABE[id];
+  if(wp>=0){pl.has[wp]=true;vor[wp]=VORR[wp]}if(id){if(id==='magazin'&&!HABE.magazin)magazin();HABE[id]=true;for(const o of ITEMS)if(o.id===id)o.weg=true}
+  if(still)return;if(neu){GELD.n+=mark||0;talk([t,6]);if(wp>=0&&!drive)pl.wp=wp}else{GELD.n+=100;talk(['Dazu 100 Mark für den Weg.',3])}weap();
 }
 function fdSzene(k){
   const S=FD_SZENE[k];if(!S)return;const p=FD_LEUTE[k-1],wer=typeof S.wer==='function'?S.wer():S.wer;
@@ -104,14 +105,11 @@ function fdSzene(k){
   spaeter(.6,vsSignal);
   spaeter(17,()=>{if(!fdRuhe())return;talk(['Am schwarzen Turm wird das '+['erste','zweite','dritte','vierte','fünfte','sechste'][k-1]+' Licht blau.',4]);fdTurmblick(4.2)});
   talk([S.weiter,9]);fdGabe(S.gabe);
-  if(k===1){spStand();spaeter(26,()=>funk('„Grenztore offen. Wer hat das befohlen?“',4))}
-}
+  }
 const fdRuhe=()=>pl.hp>0&&!fin&&!foes.some(e=>e.hp>0&&!e.ziv&&e.alert>0&&e.see);
 function fdStep(dt){
   if(FD.film>0){FD.film-=dt;const a=clamp(Math.min((13-FD.film)*.8,FD.film*.5),0,1);cv.style.filter=FD.film>0?`sepia(${(.75*a).toFixed(2)}) saturate(${(1-.35*a).toFixed(2)}) contrast(${(1+.12*a).toFixed(2)})`:''}
   if((FD.t-=dt)>0)return;FD.t=.3;if(mission!==8||wiese)return;
-  // Die Grenztore gehen auf, sobald du die Liste aus Eden hast
-  const zu=spZu.grenze();if(zu!==FD.zu){FD.zu=zu;spStand()}
   const s=FD_ZIEL.t+FD_ZIEL.s;if(s!==FD.text){FD.text=s;setGoal()}
   const k=fdKap();
   // Oben im Archiv: der Stuhl
@@ -133,7 +131,7 @@ function fdEnde(k){
   q({funk:'In Eden hängt die Liste an jeder Tür. Nelas Vater deckt wieder für drei.',hirte:'Eden schläft gut. Die Klinik hat Insulin für zwei Winter.',flug:'Flug 207 startet noch jeden Donnerstag. Er ist leer.'}[e.ende]||'Eden wartet.',7);
   q(d.kern==='ganz'?'Helios brennt ruhig. Manchmal flackert der Ring, als würde jemand grüßen.':'Helios steht still. Aus den Lautsprechern kommt kein Wort mehr.',6);
   q({wasser:'In der Unterstadt läuft Wasser. Zwölf Kapseln bleiben kalt.',schlaf:'Zwölf Namenlose sind wach. Sie holen das Wasser von oben, zu Fuß.',beide:'In der Unterstadt läuft Wasser, und zwölf Betten sind leer.'}[d.strom],6);
-  const r=ratEnde();if(r)q(r,6);
+  if(thSchluss(k))q(thSchluss(k),6);const r=ratEnde();if(r)q(r,6);
   q(HABE.tief?.ende==='aus'?'Im Bunker antwortet niemand mehr.':'Im Bunker zählt ELIC weiter Herzschläge. Deiner fehlt ihr.',6);
   q('MEMENTO MORI   ·   '+FD_ENDE[k][0]+'   ·   '+m+' Minuten',8);q('Du kannst weiterspielen. Das ganze Tal steht offen.',5);
   ended=true;lines=[];mission=11;FD.k=8;saveS(8);setMood(k==='namen'?'morgen':k==='aus'?'nacht':k==='stuhl'?'abend':'gold');setGoal();merke();
@@ -145,7 +143,8 @@ function fdLichtMat(i){const v=HABE.vesper||{},n=fdKap();if(v.ende==='aus')retur
 D_.wand={s:()=>HABE.heim?'a':'neu',n:{
   neu:{t:'Sieben Fotos, mit rotem Faden verbunden. Deine Handschrift, aber älter. „Wenn du das liest, bist du wieder wach. Sie haben sich dein Gedächtnis geteilt. Hol es dir oder lass es. Ich habe mich nie einigen können.“ Darunter liegt eine Pistole.',f:()=>{if(HABE.heim)return;HABE.heim=true;if(!HABE.pistole)gibt(3,'pistole');merke();setGoal();merk('Die Wand im Hof','Malach in Eden, Cross in Neonhafen, Voss in Costa Ferrum, Rane in der Gläsernen Wüste, Ward in Helios, Kane in der Unterstadt. Unter dem siebten Foto steht Hollow. Es ist leer.')},
     o:[['Wer sind die auf den Fotos?','wer'],['Wo fange ich an?','an']]},
-  wer:{t:'Father Malach. Evelyn Cross. Marcus Voss. Viktor Rane. Helena Ward. Elias Kane. Auf dem siebten Bild ist niemand. Darunter steht: Director Hollow.',o:[['Wo fange ich an?','an'],['(Gehen)',null]]},
+  wer:{t:'Father Malach. Evelyn Cross. Marcus Voss. Viktor Rane. Helena Ward. Elias Kane. Auf dem siebten Bild ist niemand. Darunter steht: Director Hollow.',o:[['Und der Zeitungsausschnitt daneben?','thorn'],['Wo fange ich an?','an'],['(Gehen)',null]]},
+  thorn:{t:'Thorn, Bergbau. Er steht vor seinem Turm und lacht nicht. Am Rand in deiner Schrift: „Der Wärter. Ihm gehört hier nichts. Er behält das Tal, solange ich schlafe. Wenn das erste Licht blau wird, schickt er seine Leute.“',o:[['Wo fange ich an?','an'],['(Gehen)',null]]},
   an:{t:'Beim ersten Foto steckt eine Nadel im Kartenrand. Eden, gleich nördlich am Ufer. „Malach war als Erster dabei. Er redet gern. Frag zuerst Nela in der Klinik.“ Vor dem Haus steht ein Truck. Der Schlüssel hängt an der Wand.',o:[['(Gehen)',null]]},
   a:{t:()=>{const k=fdKap();return k>7?'Alle sieben Fäden sind gelöst. Unter dem leeren Foto steht jetzt dein Name.':(k>1?FD_LEUTE.slice(0,k-1).map(p=>p.name.split(' ').pop()).join(', ')+(k>2?' sind':' ist')+' durchgestrichen. ':'')+'Der nächste Faden führt nach '+FD_LEUTE[k-1].ort+'. '+FD_WARUM[k]},o:[['Wer sind die auf den Fotos?','wer'],['(Gehen)',null]]}}};
 function fdWand(){
@@ -196,5 +195,6 @@ const FD_START=[null,[306,808],[336,806],[1262,1530],[1100,1560],[1770,800],[162
 function fdJournal(add){
   add('Die Sieben','b');const n=mission===11&&HABE.vesper?.ende?8:fdKap();
   FD_LEUTE.forEach((p,i)=>add((i<n-1?'✓  ':i===n-1&&n<8?'►  ':'     ')+(i===6&&n<7&&!HABE.tief?.band?'?':p.name+' · '+p.ort)));
-  if(n>0&&n<8){add('Warum jetzt '+FD_LEUTE[n-1].ort,'b');add(FD_WARUM[n])}
+  if(n>0)thJournal(add);
+  if(n>0&&n<8){add('Warum jetzt '+FD_LEUTE[n-1].ort,'b');add(FD_WARUM[n]);if(thSchritt(n))add(thSchritt(n)[1])}
 }

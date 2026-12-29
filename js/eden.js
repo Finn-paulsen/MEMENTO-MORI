@@ -116,6 +116,7 @@ function edenStrom(){
 function edenSender(){
   const d=edenD();if(d.ende)return say('Flug 207 · Fall abgeschlossen.',3);
   if(!d.grab)return say('Beleg fehlt. Suche das Grab westlich des Masts.',4);
+  if(!thTalfunk())return;
   if(!d.liste){d.liste=true;d.flug=false;return edenNotiz('Flug 207','Sechs Namen. Sechs Ampullen. Sende die Liste, übergib sie dem Hirten oder streiche sie im Cockpit am Flughafen Thorn.')}
   if(!edenNetz())return say('Der Sender ist offline. Prüfe das Relais rechts.',4);
   if(!d.warn){d.warn=true;return say('Noch einmal drücken veröffentlicht alle Namen. Die Direktion wird dich suchen.',5)}

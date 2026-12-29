@@ -139,6 +139,7 @@ function vsSchutz(){
   const d=vsD();if(!d.band)return say('Blackbox aus dem Glasfeld fehlt.',4);
   if(d.kern)return say('Kern bereits geborgen.',3);
   if(d.kastor)return say('Riesenmagnet im Stahlwerk einschalten oder die Drohne besiegen.',4);
+  if(!thRing())return;
   d.kastor=true;merke();vsWache();
   say(MAGNET.an?'Der Riesenmagnet hält KASTOR fest. Kern entnehmen.':'KASTOR wacht auf. Besiege die Drohne oder nutze den Riesenmagneten im Stahlwerk.',6);
 }
@@ -238,6 +239,7 @@ function vsEnde(i){
   const d=vsD();
   if(d.ende)return say('Das Archiv hat deine Entscheidung registriert.',4);
   if(!d.strom)return say('Kein Signal aus der Unterstadt. Der Verteiler in der Unterstadt muss zuerst laufen.',6);
+  if(!thSchluessel())return;
   const k=['namen','verkauf','aus','stuhl'][i];
   if(d.vor!==k){d.vor=k;return vsMeldung(null,['Alle Betroffenen erhalten ihre Erinnerungen zurück.','Die Erben kaufen das Archiv für 120 Mark.','Die Leitung verstummt. Niemand erhält eine Kopie.','Du setzt dich. Die Sechs gehorchen wieder dir, und keiner fragt mehr, wer du warst.'][i]+' Erneut drücken bestätigt endgültig.')}
   d.ende=k;if(i===1)GELD.n+=120;
@@ -268,7 +270,7 @@ function vsInit(){
   const el=document.createElement('div');el.id='vsRoute';el.hidden=true;
   el.style.cssText='position:absolute;right:2%;top:24%;width:min(310px,38vw);padding:13px 15px;background:#071317ed;border-left:3px solid #6be4db;color:#ebf4eb;font:600 14px/1.5 Bahnschrift,sans-serif;pointer-events:none;white-space:pre-line';
   $('#hud').append(el);VS07.fenster=el;
-  fdInit();
+  fdInit();thInit();
 }
 function vsZiel(d){
   if(!d.start)return ['Madame Zero · Nachtbar',1261,1516,0];

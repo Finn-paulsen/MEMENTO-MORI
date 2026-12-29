@@ -4,7 +4,7 @@
    HABE: geist ('rede' oder 'bruch'), geist_warm (Eis weg), salzakte, vertrag, spur_n, erster ('eis','frei','tot'), tot_kap_* */
 const GEIST={x:345,z:332,k:0,t:14,n:0,bew:new Set(),gesagt:{},rack:[],kern:null,fass:[],eis:[],box:null,nr:0,st:0,ro:0,lampe:null};
 BUNKER.geist={x:GEIST.x,z:GEIST.z,h:30,k:'nacht'};
-const geistWach=()=>mission>=8&&!HABE.geist&&!wiese;
+const geistWach=()=>mission>=8&&['tot','weg'].includes(HABE.th?.wahl)&&!HABE.geist&&!wiese;
 const GEIST_FUNK=['„Guten Morgen. Hier spricht Direktor Thorn. Sie dachten doch nicht, dass ich dafür einen Körper brauche.“','„Ich habe Ihnen beim Schießen zugehört. Sie atmen vorher aus. Immer.“','„Die drei, die Sie da suchen, habe ich bezahlt. Suchen Sie ruhig. Ich habe die Quittungen.“','„Alle fragen, wann ich schlafe. Fragen Sie doch mal, wann ich aufgewacht bin.“','„Es ist sehr aufgeräumt hier drin. Keine Hände. Keine Angst. Nur Strom.“'];
 const GEIST_RACK=['„Das war das Jahr einundsechzig. Das brauche ich noch.“','„Hören Sie auf. Ich weiß nicht mehr, wie meine Frau hieß.“','„Licht … an. Licht. Das Wort weiß ich noch.“','„Guten Morgen. Guten Morgen. Guten …“'];
 /* -------------------------------------------------------------------- Bauen */

@@ -81,7 +81,7 @@ function kiHind(F,P,i){const K=F.ki,p=F.b.p,v=Math.abs(vf),n=Math.min(16,5+v*v/3
 function kiSperr(F){const s=new Set();for(const O of WAGEN)if(O!==F&&O.b.rb&&Math.hypot(O.b.p[0]-F.b.p[0],O.b.p[2]-F.b.p[2])<150&&Math.hypot(O.b.v[0],O.b.v[2])<3){const h=qrot(O.b.q,0,0,-1),l=O.T.L/2+3;for(let k=-l;k<=l;k+=3)for(let c=-8;c<=8;c+=4)s.add((O.b.p[2]+h[2]*k+h[0]*c>>2)*KW+(O.b.p[0]+h[0]*k-h[2]*c>>2))}
   const m=(x,z)=>{for(let c=-6;c<=6;c+=4)for(let a=-6;a<=6;a+=4)s.add((z+c>>2)*KW+(x+a>>2))};for(const e of foes)if(e.hp>0&&Math.abs(e.x-F.b.p[0])+Math.abs(e.z-F.b.p[2])<130)m(e.x,e.z);if(!drive)m(pl.x,pl.z);
   for(const o of bodies)if(o.n>40&&!o.wagen&&o.rb&&Math.hypot(o.p[0]-F.b.p[0],o.p[2]-F.b.p[2])<130){const X=o.gw*.5+4,Z=o.d*.5+4,x=qrot(o.q,1,0,0),z=qrot(o.q,0,0,1);for(let c=-Z;c<=Z;c+=3)for(let a=-X;a<=X;a+=3)s.add((o.p[2]+x[2]*a+z[2]*c>>2)*KW+(o.p[0]+x[0]*a+z[0]*c>>2))}return s}
-function kiWeg(F,x,z,max){const w=kWeg(F.b.p[0],F.b.p[2],x,z,max,kiSperr(F));if(!w||w.length<2)return null;return kTempo(kTeil(kGlatt(w,false,5),false,5),false,F.ki.art==='jagd'?42:15)}
+function kiWeg(F,x,z,max){let w=kWeg(F.b.p[0],F.b.p[2],x,z,max,kiSperr(F));if(!w&&F.ki.art==='jagd')w=kWeg(F.b.p[0],F.b.p[2],x,z,max);if(!w||w.length<2)return null;return kTempo(kTeil(kGlatt(w,false,5),false,5),false,F.ki.art==='jagd'?42:15)}
 // Ein Schritt am Steuer, läuft aus wagenSchritt vor dem Fahrwerk
 function kiSchritt(){const F=wg,K=F.ki,b=F.b,v=vf,E=K.ein;if(AU.wrack||AU.motor<=0){kiRaus(F,true);return}
   if(qrot(b.q,0,1,0)[1]<.4){if((K.kipp+=HZ)>1.6){kiRaus(F);return}}else K.kipp=0;
@@ -142,7 +142,7 @@ function jagdStep(dt){const J=JAGD;if(!J.an)return;const p=[pl.x,pl.y,pl.z];if(J
   if(N&&nah<330)klang('sirene','l_sirene',...N.b.p,clamp(.62-nah*.0016,.06,.55),1.02);
   for(const F of WAGEN)if(F.blau&&F.b.rb&&(tick+F.nr*9)%34===0&&Math.hypot(F.b.p[0]-p[0],F.b.p[2]-p[2])<150)flash(F.b.p[0],F.b.p[1]+6,F.b.p[2],[2.2,1,.15],24,.16);
   // Nachschub aus der Umgebung, höchstens drei gleichzeitig
-  J.t-=dt;if(J.t<0&&J.nach>0&&L.length<3){J.t=.4;const v=drive?akt.b.v:[0,0,0];for(let k=0;k<26;k++){const r=VERK.R[R()*VERK.R.length|0],i=R()*r.length|0;if(k<18&&(r[i][0]-p[0])*v[0]+(r[i][1]-p[2])*v[2]<Math.hypot(v[0],v[2])*40)continue;const F=kiSetz(r,i,85,k<18?210:260,'einsatz','jagd');if(!F)continue;F.blau=true;F.nr=J.zahl++;F.kr=true;F.ki.P=null;if(!kiWeg(F,p[0],p[2],7000)){J.zahl--;kill(F.b);continue}J.nach--;J.t=J.zahl<2?1.5:7;if(J.zahl===3)funk('„Wagen drei ist dran. Schneidet ihm den Weg ab!“',3);break}}
+  J.t-=dt;if(J.t<0&&J.nach>0&&L.length<3){J.t=.4;const v=drive?akt.b.v:[0,0,0];for(let k=0;k<26;k++){const r=VERK.R[R()*VERK.R.length|0],i=R()*r.length|0;if(k<18&&(r[i][0]-p[0])*v[0]+(r[i][1]-p[2])*v[2]<Math.hypot(v[0],v[2])*40)continue;const F=kiSetz(r,i,85,k<18?210:260,'einsatz','jagd');if(!F)continue;F.blau=true;F.nr=J.zahl++;F.kr=true;F.ki.P=null;if(!kiWeg(F,p[0],p[2],7000)){J.zahl--;kill(F.b);continue}J.nach--;J.t=J.zahl<2?1.5:7;if(J.zahl===3)funk('„Wagen drei ist dran. Schneidet ihm den Weg ab!“',3);break}if(J.t<=.4)thWagen(J)}
   if(!L.length&&!J.nach){jagdEnde('platt');return}
   if(sieht&&nah<260||nah<140||J.zahl<2)J.weg=0;else if((!J.nach||L.length>1)&&(J.weg+=dt)>18)jagdEnde('weg')}
 // Freie Bahn auf dem Raster?

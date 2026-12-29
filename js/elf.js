@@ -61,7 +61,7 @@ function elfEinbau(){
  const J=D_.jule.n,V=D_.voss.n,B=D_.bruder.n,T=D_.krahl.n,M=D_.mara.n,I=D_.kap_ilse.n;
  if(J.spur)return;
  const node=(k,o,f)=>({t:elfText(k),o,f}),weg=['(Gehen)',null];
- const offen=()=>!HABE.elfBand;
+ const offen=()=>false; // Die Spule gehörte zur alten Geschichte
  for(const n of [J.neu,J.wieder])n.o.unshift(['Was hat mein Bruder hiergelassen?','spur',null,offen]);
  J.spur=node('spur',[['Was ist auf dem Band?','band'],weg]);
  J.band=node('band',[['Warum hast du es behalten?','warum']]);

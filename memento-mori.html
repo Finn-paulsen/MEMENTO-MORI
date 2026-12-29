@@ -395,6 +395,7 @@
 <script src="js/neonhafen.js"></script>
 <script src="js/orte-neu.js"></script>
 <script src="js/faden.js"></script>
+<script src="js/thorn.js"></script>
 <script src="js/karte.js"></script>
 <script src="js/posten.js"></script>
 <script src="js/sechser.js"></script>
@@ -1128,7 +1129,7 @@ document.addEventListener('keydown',e=>{if(e.code==='F3'){e.preventDefault();sho
 document.addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse=false});
 document.addEventListener('wheel',e=>{if(ratSeite&&running){$('#ratbuch').scrollTop+=e.deltaY;return}if(!running||drive||DLG||FLIEG.an||MASCH.an||GRIFF.zug||GRIFF.hand)return;if(pz&&!grab&&pz.typ!=='knopf'&&pz.typ!=='zeiger'){if(pz.typ!=='hebel'||(e.deltaY<0)!==!!pz.v)bedien(pz,e.deltaY<0?1:-1);return}if(grab){grab.dist=clamp(grab.dist-Math.sign(e.deltaY)*.8,5,14);return}if(!pl.has.some(Boolean))return;let n=pl.wp;do{n=(n+(e.deltaY>0?1:19))%20}while(!pl.has[n]);if(n!==pl.wp){lade=0;ton('leder',undefined,0,0,{v:.3,min:.1})}pl.wp=n;weap()},{passive:true});
-async function boot(){const pause=()=>new Promise(r=>setTimeout(r,0)),t0=performance.now();if(!RP)throw Error('Die Datei lib/rapier.js fehlt. Sie muss im Ordner lib neben memento-mori.html liegen.');feuerInit();russInit();await Promise.all([ladeToene().catch(e=>console.warn('Ton',e)),riLaden(),RP.init(),initNav(),initFx().catch(e=>{FX=null;console.warn(e)})]);titelLaden(.12,'CRYO-07 antwortet');await pause();terrain();titelLaden(.2,'Restenergie 4 %');await pause();build();titelLaden(.34,'24 Kapseln gefunden');await pause();await weltLaden();schlossNachLaden();werkPruefen(true);gebirgeInit();initWater();setMood(BENCH?"abend":"morgen",true);const t1=performance.now();
+async function boot(){const pause=()=>new Promise(r=>setTimeout(r,0)),t0=performance.now();if(!RP)throw Error('Die Datei lib/rapier.js fehlt. Sie muss im Ordner lib neben memento-mori.html liegen.');feuerInit();russInit();await Promise.all([ladeToene().catch(e=>console.warn('Ton',e)),riLaden(),RP.init(),initNav(),initFx().catch(e=>{FX=null;console.warn(e)})]);titelLaden(.12,'CRYO-07 antwortet');await pause();terrain();titelLaden(.2,'Restenergie 4 %');await pause();build();titelLaden(.34,'24 Kapseln gefunden');await pause();spFuss();await weltLaden();schlossNachLaden();werkPruefen(true);gebirgeInit();initWater();setMood(BENCH?"abend":"morgen",true);const t1=performance.now();
   pl.y=HM[805*W+300]+1;pl.eye=pl.y+6.3;pl.yaw=-.5;initPhys();for(const s of SL)for(let y=0;y<CH-1;y++)for(let z=(s.z-s.r)>>5;z<=(s.z+s.r)>>5;z++)for(let x=(s.x-s.r)>>5;x<=(s.x+s.r)>>5;x++)pbuild((y*CD+z)*CW+x);await pause();
   for(const[v,m]of LOOSE0){const n=v.length,b=mkBody(Int16Array.from(v,a=>a[0]),Int16Array.from(v,a=>a[1]),Int16Array.from(v,a=>a[2]),m?new Uint8Array(n).fill(m):Uint8Array.from(v,a=>a[3]),n);place(b,b.com,[0,0,0,1],[0,0,0],[0,0,0],true)}
   for(let i=0;i<240&&(i<4||bodies.some(wake));i++)physStep(); // Kisten kommen in der Ladezeit zur Ruhe

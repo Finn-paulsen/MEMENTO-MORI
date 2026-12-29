@@ -3,7 +3,7 @@
 const sperrNeu=n=>({n,i:[],m:[],o:[],tor:[],r:[],zu:null,hart:false}),SPERR={fluss:sperrNeu('fluss'),stadt:sperrNeu('stadt'),grenze:sperrNeu('grenze'),turm:sperrNeu('turm'),minen:[],warn:0,schuss:0,sag:{},t:0};
 const STZ=[697,707,880,885],GRZ=1021,BRUECKEN=[[1,14,0],[298,392,340],[474,556,514],[692,748,722],[768,814,790]];
 const spFrei=()=>kryoTest()||BENCH||wiese||WS.mein||WS.tot;
-const spZu={fluss:()=>mission<2&&!spFrei(),stadt:()=>mission<4&&!spFrei(),grenze:()=>(mission<8||mission===8&&!HABE.eden?.liste&&!HABE.vesper?.start)&&!spFrei(),turm:()=>mission<4&&!spFrei()};
+const spZu={fluss:()=>mission<2&&!spFrei(),stadt:()=>mission>0&&thStadt(),grenze:()=>thGrenze(),turm:()=>mission<4&&!spFrei()};
 // Die Turmtore bleiben stehen, bis man sie sprengt. Ohne Sprengkiste halten sie allem stand
 const spHart=k=>spZu[k]()&&(k!=='turm'||mission<3),TZ=[322,192,439,309];
 function bauSperren(){const holz=m=>SOFT[m]||m===WOOD||m===BIRCH;
@@ -24,9 +24,13 @@ function bauSperren(){const holz=m=>SOFT[m]||m===WOOD||m===BIRCH;
     for(let i=-58;i<=59;i++){for(const k of[-58,59])sp(s.x+i,s.z+k,i);if(i>-58&&i<59)for(const k of[-58,59])sp(s.x+k,s.z+i,i)}}
   const rot={at:-1,bg:'#7e1712',fg:'#f3eee0',weit:260};
   for(const[,,z]of BRUECKEN)if(z){let x=1e9;for(let k=-7;k<=7;k++)x=Math.min(x,Math.round(RX[z+k]));tafel(x-.6,37,z+.5,'w',13,4,'BRÜCKE GESPERRT\nNUR WERKSVERKEHR',{...rot,nur:()=>SPERR.fluss.zu})}
-  for(const[x,z,n]of[[x0-.6,806,'w'],[745,z0-.6,'n'],[x1+1.6,795,'e'],[790,z1+1.6,'s']])tafel(x,40,z,n,18,4.4,'STADT GESPERRT\nAUSGANG NUR MIT AUFTRAG',{...rot,nur:()=>SPERR.stadt.zu});
+  for(const[x,z,n]of[[x0-.6,806,'w'],[745,z0-.6,'n'],[x1+1.6,795,'e'],[790,z1+1.6,'s']])tafel(x,40,z,n,18,4.4,'STADT GESPERRT\nZUTRITT NUR MIT LIEFERSCHEIN',{...rot,nur:()=>SPERR.stadt.zu});
   for(const[x,z,n]of[[SITE.tower.x+.5,TZ[1]-.6,'n'],[SITE.tower.x+.5,TZ[3]+1.6,'s'],[TZ[0]-.6,SITE.tower.z+.5,'w'],[TZ[2]+1.6,SITE.tower.z+.5,'e']])tafel(x,SITE.tower.h+11,z,n,13,3.4,'TURM 1 · FUNKLEITUNG\nTORE BLEIBEN ZU',{...rot,nur:()=>SPERR.turm.hart});
   tafel(GRZ-.6,44,795,'w',26,6,'GRENZE DES TALS\nTHORN BERGBAU · KEIN DURCHGANG',{...rot,nur:()=>SPERR.grenze.zu})}
+// Das Gelände wird nach dem Mauerbau noch geglättet. Hier wachsen die Mauern bis zum fertigen Boden nach unten
+function spFuss(){for(const S of[SPERR.fluss,SPERR.stadt,SPERR.grenze]){const U=new Map();
+  for(let k=0;k<S.i.length;k++){const x=S.i[k]&XM,z=voxelZ(S.i[k]),y=voxelY(S.i[k]),q=z*W+x,u=U.get(q);if(!u||y<u[0])U.set(q,[y,k])}
+  for(const[q,[y0,k]]of U){const x=q%W,z=q/W|0;for(let y=y0-1;y>=HM[q]&&y>1;y--){const i=idx(x,y,z),o=V[i];if(o&&!SOFT[o]&&o!==WOOD&&o!==BIRCH)break;S.i.push(i);S.m.push(S.m[k]);S.o.push(o);S.tor.push(S.tor[k]);V[i]=S.m[k]}}}}
 function spSetzen(S,an){const B=new Map();for(let k=0;k<S.i.length;k++){const i=S.i[k],v=V[i],m=S.m[k];if(an){if(v===m||v&&v!==S.o[k]&&!SOFT[v])continue;V[i]=m}else{if(!S.tor[k]||v!==m)continue;V[i]=S.o[k]}
     const x=i&XM,z=voxelZ(i),y=voxelY(i),q=(x>>5)+','+(z>>5),b=B.get(q);if(!b)B.set(q,[x,y,z,x,y,z]);else{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.min(b[2],z);b[3]=Math.max(b[3],x);b[4]=Math.max(b[4],y);b[5]=Math.max(b[5],z)}}for(const b of B.values())markBox(...b);return B.size}
 function spPanzer(S,an){for(const r of S.r)PZ.splice(PZ.indexOf(r),1);S.r=[];if(!an)return;const L=S.n==='fluss'?BRUECKEN.map(([a,b])=>{let x0=1e9,x1=0;for(let z=a;z<=b+1;z++){x0=Math.min(x0,Math.round(RX[z]));x1=Math.max(x1,Math.round(RX[z]))}return[x0,4,a,x1,a<15?120:50,b]}):S.n==='stadt'?[[STZ[0],4,STZ[1],STZ[2],70,STZ[1]],[STZ[0],4,STZ[3],STZ[2],70,STZ[3]],[STZ[0],4,STZ[1],STZ[0],70,STZ[3]],[STZ[2],4,STZ[1],STZ[2],70,STZ[3]]]:S.n==='turm'?[[TZ[0],20,TZ[1],TZ[2],56,TZ[1]+1],[TZ[0],20,TZ[3]-1,TZ[2],56,TZ[3]],[TZ[0],20,TZ[1],TZ[0]+1,56,TZ[3]],[TZ[2]-1,20,TZ[1],TZ[2],56,TZ[3]]]:[[GRZ,4,1,GRZ,H-3,GRZ],[1,4,GRZ,GRZ,H-3,GRZ]];
@@ -52,8 +56,8 @@ function spStep(dt){if(SPERR.fluss.zu){for(const m of SPERR.minen)if(m.t>0)m.t-=
   if((SPERR.t+=dt)<.2)return;const q=SPERR.t;SPERR.t=0;spAbwehr(q);
   // Beim ersten Näherkommen ein Satz, was hier los ist
   const S=SPERR.sag,nah=(k,d,t)=>{if(d&&!S[k]&&sayT<=0&&!DLG){S[k]=1;say(t,5)}};if(KRYO.in||pl.hp<=0)return;const z=clamp(pl.z|0,0,GRZ);
-  nah('fluss',SPERR.fluss.zu&&pl.x<RX[z]&&RX[z]-pl.x<34,'Tore auf den Brücken, Minen im Wasser. Durch kommt nur Thorns eigener Verkehr. Dein Truck fuhr früher für ihn.');
-  nah('stadt',SPERR.stadt.zu&&pl.x>STZ[0]-34&&pl.x<STZ[2]+34&&pl.z>STZ[1]-34&&pl.z<STZ[3],'Die Stadt ist zu. Der Befehl dafür kommt über den Turm im Nordwesten.');
+  nah('fluss',SPERR.fluss.zu&&pl.x<RX[z]&&RX[z]-pl.x<34,'Tore auf den Brücken, Minen im Wasser. Durch kommt nur Thorns eigener Verkehr.');
+  nah('stadt',SPERR.stadt.zu&&pl.x>STZ[0]-34&&pl.x<STZ[2]+34&&pl.z>STZ[1]-34&&pl.z<STZ[3],'Die Stadt ist zu. Rein kommt nur, wer einen Lieferschein hat. Gestempelt wird im Steinbruch.');
   nah('turm',SPERR.turm.hart&&pl.x>TZ[0]-34&&pl.x<TZ[2]+34&&pl.z>TZ[1]-34&&pl.z<TZ[3]+34,'Thorns Turm. Die Tore lachen über deinen Hammer. Drüben im Steinbruch lagert Sprengstoff.');
-  nah('grenze',SPERR.grenze.zu&&(pl.x>GRZ-60||pl.z>GRZ-60),'Die Grenzmauer. Die Tore gehen nur mit einem Namen auf der Liste auf. Der Hirte in Eden führt sie.')}
+  nah('grenze',SPERR.grenze.zu&&(pl.x>GRZ-60||pl.z>GRZ-60),'Die Grenzmauer. Die Tore hängen an einem Hebel in Thorns Schaltraum, siebter Stock.')}
 function spBild(){if(!RI.vao||!SPERR.fluss.zu)return;for(const m of SPERR.minen){const dx=m.x-cx0,dz=m.z-cz0;if(m.t>0||dx*dx+dz*dz>32400)continue;const t=performance.now()*.001+m.p,a=m.p,b=Math.sin(t*.9)*.09;m.b=riTeil(m.b,'mine',[m.x,WL-.55+Math.sin(t*1.3)*.22,m.z],qmul([0,Math.sin(a/2),0,Math.cos(a/2)],[b,0,0,1]),1.15)}}
