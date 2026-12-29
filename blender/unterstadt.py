@@ -57,6 +57,49 @@ def us_brunnen():
     huelle(0,stein1,[P(2.75,0),P(2.75,1.7),P(2.95,1.7),P(2.95,2.15),P(2.2,2.15),P(2.2,2.02)],False);stab(0,dk,(0,1.9,0),(0,5.4,0),.32,.26,10)
     rohr(0,ku,[(0,5.0,0),(0,5.3,-.6),(0,5.2,-1.2),(0,4.7,-1.35)],.17,7);rohr(0,dk,[(0,5.4,0),(.2,5.9,.8),(.2,5.2,1.9)],.1,6);dreh(gold,0,0,[(5.4,.34),(5.6,.38),(5.9,.1)],10)
     for a in(.6,2.4,4.0):dreh(ku,2.55*cos(a),2.55*sin(a),[(2.15,.2),(2.6,.26),(2.62,.2)],9)
+@bau
+def us_tor():
+    # Eingang am Bahnhof, 12 breit. Die Voxelpfosten bei x -5,5 und 7,5 stecken in der Verkleidung, frei sind x -5 bis 5
+    for s in(-1,1):
+        x=7.4 if s>0 else -5.7;quader(0,gr,x-.95,x+.95,0,1.4,-1.0,1.0,.1);quader(0,dk,x-.7,x+.7,1.4,8.8,-.72,.72,.08)
+        for y in(2.2,4.4,6.6):quader(0,ku,x-.78,x+.78,y,y+.2,-.8,.8,0)
+        stab(0,dk,(x,8,-.7),(x-s*.4,8.2,-2.2),.09,None,6);dreh(bernst,x-s*.4,-2.2,[(7.2,.1),(7.3,.34),(7.8,.34),(8.0,.12)],10);dreh(dk,x-s*.4,-2.2,[(8.0,.5),(8.25,.12)],10)
+        rohr(0,gum,[(x-s*.75,1,-.76),(x-s*.8,5,-.8),(x-s*.7,8.6,-.6)],.09,6)
+    huelle(0,gruenst,[[(x,12.1,-3.0),(x,13.1,.0),(x,12.1,3.0),(x,11.85,3.0),(x,12.8,0),(x,11.85,-3.0)] for x in(-7.4,9.1)])
+    for x in(-7,-3,1,5,8.7):
+        for s in(-1,1):stab(0,dk,(x,12.75,0),(x,11.9,s*2.9),.1,None,5)
+    for s in(-1,1):x=7.4 if s>0 else -5.7;stab(0,dk,(x,8.6,0),(x,12.8,0),.22,None,8);stab(0,ku,(x,10,0),(x+s*1.1,11.95,-2.6),.1,None,6)
+    for i in range(6):quader(0,[papier,foto,crst][i%3],-6.32+(i%2)*.65,-5.8+(i%2)*.65,2.6+i//2*1.0,3.4+i//2*1.0,-.86,-.8,0)
+@bau
+def us_treppe():
+    # Handläufe, Lampen und Kabel über der Treppe. z 0 ist die oberste Stufe, 19 lang, fällt um 19
+    for s in(-1,1):
+        x=s*6;P=[(x,4.4,-4.5),(x,4.4,0),(x,-14.6,19),(x,-14.6,20)];rohr(0,ku,P,.17,7);rohr(0,dk,[(x,y-.75,z) for x,y,z in P],.09,6)
+        for z in(-4,-.5,3,6.5,10,13.5,17):y=3.0-max(0,z);stab(0,dk,(x,y,z),(x,y+1.4,z),.1,None,6)
+        rohr(0,gum,[(s*5.42,1.9,-4),(s*5.42,1.9,0),(s*5.42,-17,18.9)],.08,5)
+        for z in(1.5,7.5,13.5):
+            y=1.5-z;quader(0,dk,s*5.35-.16,s*5.35+.16,y-.1,y+.9,z-.4,z+.4,.04);quader(0,bernst,s*5.2-.14,s*5.2+.14,y+.08,y+.72,z-.27,z+.27,.03)
+def ruecken(name,art):
+    # Rückseite eines Pults, vorn -z. Vorher war hier eine glatte graue Fläche
+    quader(0,dk,-1.12,1.12,.45,2.95,-.95,-.68,.06);quader(0,ku,-1.0,1.0,2.45,2.8,-1.0,-.94,0);txt(schw,name,(0,2.62,-1.03),.2)
+    for x in(-.95,.95):
+        for y in(.65,2.2):dreh(ku,x,-.98,[(y,.07),(y+.12,.07)],6)
+    for i in range(5):quader(0,schw,-.7,.7,.7+i*.18,.78+i*.18,-.98,-.94,0)
+    if art==0:
+        rohr(0,ku,[(-.7,.1,-1.2),(-.7,3.4,-1.2),(0,3.8,-1.1),(.7,3.4,-1.2),(.7,.1,-1.2)],.16,8);reif(0,rotst,(0,3.8,-1.35),.45,.45,.08,'z',16,5);stab(0,ku,(0,3.8,-1.4),(0,3.8,-.6),.1,None,6)
+    elif art==1:
+        for x in(-.62,0,.62):quader(0,gr,x-.26,x+.26,3.2,4.9,-1.0,-.5,.04);quader(0,eisb,x-.16,x+.16,4.3,4.6,-1.04,-.98,0)
+        rohr(0,gum,[(-.6,3.2,-.9),(-.9,2.0,-1.2),(-1.2,.1,-1.3)],.11,6)
+    else:
+        quader(0,gr,-1.0,1.0,3.15,5.1,-1.0,-.4,.05)
+        for i in range(6):x=-.7+i%3*.7;y=3.45+i//3*.85;quader(0,schw,x-.2,x+.2,y,y+.55,-1.04,-.98,0);quader(0,[rotst,gruen][i%2],x-.07,x+.07,y+.2,y+.45,-1.16,-1.02,0)
+        for k in range(4):rohr(0,[gum,ku][k%2],[(-.9+k*.6,3.2,-.9),(-.95+k*.6,1.6,-1.25-k*.04),(-1.2+k*.8,.08,-1.5)],.09,6)
+@bau
+def us_rwasser():ruecken('WASSER',0)
+@bau
+def us_rkapsel():ruecken('KAPSELN',1)
+@bau
+def us_rstrom():ruecken('VERTEILER',2)
 arg=sys.argv[sys.argv.index('--')+1:];blend='blend' in arg;arg=[a for a in arg if a!='blend']
 for TYP in(list(B) if arg==['alle'] else arg):
     neu(TYP);B[TYP]();bpy.context.view_layer.update();print('==',TYP)

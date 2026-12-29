@@ -128,7 +128,7 @@ function edenEnde(w){
   edenNotiz('Eden Valley',({funk:'Die Liste läuft über alle Empfänger. Nela kennt jetzt den Namen ihres Bruders.',hirte:'Der Hirte verkauft die Aufnahmen. Die Klinik erhält Insulin. Dein Anteil beträgt 45 Mark.',flug:'Sechs Plätze gestrichen. Die Familien bleiben. Nela halbiert die Preise am Markt. 20 Mark Kurierlohn.'})[w]);
 }
 function edenInit(){
-  edenOrtInit();
+  edenOrtInit();usInit();
   const d=edenD,geh=['Gehen',null],fertig=()=>!!d().ende;
   mensch('hirte','Silvan · der Hirte',333,27.05,741,[.15,.18,.17],[.66,.53,.27],{fest:true,modell:'vp_hirte'});
   mensch('nela','Nela · Klinik',273,27.05,740,[.23,.42,.4],[.88,.8,.63],{fest:true,modell:'vp_nela'});
@@ -206,7 +206,7 @@ function edenZiel(d){
   return ED.frist>0?['Waffenruhe · Hirte',333,741]:['Liste senden · Hirte oder Nela fragen',316,716];
 }
 function edenStep(dt){
-  edenOrtStep(dt);
+  edenOrtStep(dt);usStep();
   if(HABE.eden?.termin>0){
     HABE.eden.termin=Math.max(0,HABE.eden.termin-dt);
     if(!HABE.eden.termin){merke();say('Eden · Patient 07-A bitte zur Anmeldung.',5)}
