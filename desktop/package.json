@@ -1,0 +1,16 @@
+{
+  "name": "memento-mori",
+  "version": "0.1.0",
+  "main": "main.cjs",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "electron": "^45.8.2"
+  },
+  "scripts": {
+    "build:tauri": "node stage.mjs && cargo build --locked --release",
+    "build:electron": "node stage.mjs && node pack.mjs",
+    "bench": "node bench.mjs edge electron tauri"
+  }
+}

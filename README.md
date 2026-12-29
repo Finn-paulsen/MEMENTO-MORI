@@ -1,3 +1,5 @@
+**Windows-Hauptversion: Tauri** · [Start und Build](desktop/README.md) · [Leistungsvergleich](desktop/MESSUNG.md)
+
 <p align="center"><img src="docs/bilder/banner.jpg" alt="Memento Mori: Der schwarze Obelisk über dem nächtlichen Tal" width="100%"></p>
 
 <p align="center">

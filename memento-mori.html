@@ -113,6 +113,11 @@
   <div id="lade"><div><span id="ladetext">CRYO-07 antwortet</span><span id="ladezahl">0 %</span></div><div id="ladebalken"><i></i></div></div>
   <div id="aktionen"><button id="go" disabled>Aufwachen</button><button id="titelton" hidden>Musik starten</button></div>
   <div id="optionen" hidden>
+    <details><summary>Spielstand übertragen</summary>
+      <button id="mmOut">Sicherung speichern</button>
+      <p>Nur eigene Sicherungen in ein leeres Profil laden. Nach dem Import startet das Spiel neu.</p>
+      <input id="mmIn" type="file" accept=".json"><p id="mmStatus" role="status"></p>
+    </details>
     <details><summary>Kapitel auswählen</summary><div id="kap"></div></details>
     <details><summary>Steuerung</summary>
   <dl><dt>WASD</dt><dd>laufen, Umschalt rennt, Leertaste springt, C weicht aus</dd><dt>Maus</dt><dd>links angreifen, rechts greifen und ziehen, Rad oder 1 bis 0 wechselt die Waffe, X die Tasche</dd><dt>T</dt><dd>Zweitfunktion der Waffe</dd><dt>V</dt><dd>Tritt, mit der Pistole Stoß und Schlag. Bei angeschlagenen oder ahnungslosen Gegnern: ausschalten</dd><dt>F</dt><dd>Fokus, die Zeit wird langsam. Lädt sich durch Treffer auf</dd><dt>G</dt><dd>Feuerzeug, oder alle Haftladungen zünden</dd><dt>R</dt><dd>nachladen, im Truck aufrichten</dd><dt>E und Q</dt><dd>benutzen, reden, einsteigen. Regler und Fahrstuhl: E hoch, Q runter</dd><dt>Zahlenfeld</dt><dd>E öffnet es. Vier Ziffern tippen, oder noch mal E: Dein Gerät klemmt sich an und knackt den Code</dd><dt>F6</dt><dd>Fotomodus: Spiel anhalten, Kamera frei bewegen, Klick speichert ein Bild</dd><dt>H, K, O</dt><dd>Statikblick, Kabel legen, Fernsteuer-Koffer</dd><dt>J</dt><dd>Missionsjournal, mit Haftladungen: Reihenfolge</dd><dt>K, L</dt><dd>mit Haftladungen: Abstand und Reihenfolge</dd><dt>Im Truck</dt><dd>Leertaste Handbremse, C wechselt die Sicht, Q Seil, Umschalt zieht ein</dd><dt>P</dt><dd>Jette wirft dir einen Container hin, sobald sie dabei ist</dd><dt>Umschalt + M</dt><dd>Fraktionen und Folgen · mehrmals drücken</dd><dt>M, U, Z</dt><dd>Notizbuch, Uniform, Abrisskamera nach einem Einsturz</dd><dt>F3, Esc</dt><dd>Leistungsanzeige, Pause</dd><dt>C im freien Fall</dt><dd>Fallschirm öffnen, oben erneut C zum Kappen</dd><dt>I halten</dt><dd>Ausrüstung ansehen</dd><dt>F3</dt><dd>Leistungsanzeige</dd></dl>
@@ -377,6 +382,7 @@
 <script src="js/feuer.js"></script>
 <script src="js/schilder.js"></script>
 <script src="js/werkzeug.js"></script>
+<script src="js/standtransfer.js"></script>
 <script src="js/kommentar-ton.js"></script>
 <script src="js/kommentar.js"></script>
 <script src="js/haltung.js"></script>

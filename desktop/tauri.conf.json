@@ -1,0 +1,40 @@
+{
+  "productName": "Memento Mori",
+  "version": "0.1.0",
+  "identifier": "games.mementomori.desktop",
+  "build": {
+    "frontendDist": "game"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Memento Mori",
+        "url": "memento-mori.html",
+        "fullscreen": true,
+        "backgroundColor": "#090d10"
+      }
+    ],
+    "withGlobalTauri": true,
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "desktop",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            "core:window:allow-close",
+            "core:window:allow-set-fullscreen",
+            "core:window:allow-is-fullscreen"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icon.ico"
+    ]
+  }
+}
