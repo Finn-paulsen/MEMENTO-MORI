@@ -99,6 +99,7 @@ function revVerlust(e){
  merke()
 }
 function revBefreit(g,d){
+ filmMoment('sieg');
  d.frei=true;d.angriff=fdSchicht();d.gewonnen=true;
  const s=talStand();d.hilfe|=s.r[g.f]>=3&&s.p['12']>=2?7:3;
  const da=g.leute.reduce((m,e)=>e.freund&&revL(e)?m|1<<e.posten:m,0);

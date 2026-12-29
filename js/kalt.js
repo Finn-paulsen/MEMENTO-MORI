@@ -31,6 +31,7 @@ function kaltTorStart(){
 function kaltFahrt(nach){
  const a=KALT,drin=Math.abs(pl.x-KFX)<4.7&&Math.abs(pl.z-KFZ)<4.7&&Math.abs(pl.y-KY-a.y)<3;
  if(a.fahrt)return;if(a.y===nach){if(!drin)return;nach=nach?0:18}
+ if(drin&&nach===18)filmMoment('korb');
  Object.assign(a,{fahrt:.001,nach,von:a.y,mit:drin,x0:pl.x,z0:pl.z});
  funk(nach?'„Förderkorb fährt aufwärts. … Hände weg vom Gitter.“':'„Förderkorb fährt abwärts. … Hände weg vom Gitter.“',5);
  ton('bunkertuer',KFX,KY+a.y+4,KFZ,{v:.7,r:.74,ref:30})

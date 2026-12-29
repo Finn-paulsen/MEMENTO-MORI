@@ -91,7 +91,7 @@ function edenTermin(){
   edenNotiz('Patient 07-A','Entlassung: heute. Todeszeit: morgen, 06:12. Unterzeichnet vom Obelisken. Die Behandlung heilt deine Verletzungen.');
 }
 function edenGrab(){
-  const d=edenD();d.start=d.grab=true;
+  const d=edenD();if(!d.grab)filmMoment('grab');d.start=d.grab=true;
   const aus=HABE.tief?.ende;
   edenNotiz('Ein Platz im Flieger','07-A · Flug 207. '+(aus==='insel'?'ECHO verweigert den Schreibzugriff.':aus==='aus'?'Der Westkern ist tot. Wer hat gestern unterschrieben?':'Abholung vom Obelisken bestätigt.')+' Der Beleg passt zum Talfunk östlich vom Grab.');
 }

@@ -61,7 +61,7 @@ function vsNeon(){
 }
 function vsStart(){
   const d=vsD();if(d.start)return say(vsZiel(d)[0],5);
-  d.start=true;
+  d.start=true;filmMoment('vesper');
   vsMeldung('Der siebte Passagier','Sechs Tickets, sieben Stimmen. In Wohnung 404 die Spiegel in der Reihenfolge Vorher, Preis, Nachher lesen.');
 }
 function vsSpiegel(i){
@@ -208,7 +208,7 @@ function vsSaft(k){
   if(d.strom)return say('Zuteilung verriegelt. Das Archiv im Obelisken erwartet dich.',4);
   if(k==='beide'&&d.kern!=='ganz')return say('Speicherbruch. Nur Wasser oder Kapseln sind möglich.',5);
   if(d.wahl!==k){d.wahl=k;return vsMeldung(null,({wasser:'Die Filter versorgen das Viertel. Die Kapseln bleiben kalt.',schlaf:'Zwölf Menschen wachen auf. Die Brunnen bleiben trocken.',beide:'Beide Kreise starten. Der Speicher entlädt sich vollständig.'})[k]+' Zum Bestätigen erneut drücken.')}
-  d.strom=k;vsMeldung('Zuteilung',k==='beide'?'Wasser fließt. Zwölf Stimmen antworten. Der Obelisk öffnet sich.':'Die Entscheidung ist gefallen. Zurück zum Obelisken im See bei Eden.');
+  d.strom=k;filmMoment(k==='beide'?'kreise':'preis');vsMeldung('Zuteilung',k==='beide'?'Wasser fließt. Zwölf Stimmen antworten. Der Obelisk öffnet sich.':'Die Entscheidung ist gefallen. Zurück zum Obelisken im See bei Eden.');
 }
 function vsTurm(){
   // Zugang durch den südlichen Spalt, mit ansteigenden Bohlen bis zum Ufer.

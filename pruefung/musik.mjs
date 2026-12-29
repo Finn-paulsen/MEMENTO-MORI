@@ -1,0 +1,16 @@
+const check=async expr=>{const r=await ev(expr);console.log(expr,r);if(!r)throw Error(expr)};
+await check("AC.state==='running'&&FILMTON.aktiv?.name==='halle'&&Object.keys(FILMTON.clips).length===9");
+await los();
+await sleep(600);
+await check("!FILMTON.aktiv");
+await check("Object.assign(pl,{x:KFX,y:KY,z:KFZ}),KALT.y=0,kaltFahrt(18),FILMTON.aktiv?.name==='korb'");
+await check("filmLage(1,.1)&&FILMTON.aktiv.name==='kampf'");
+await check("filmLage(0,3)&&!filmLage(0,2)");
+await check("filmLage(1,.1)&&FILMTON.aktiv.name==='sturm'");
+await check("filmMoment('sieg'),FILMTON.aktiv.name==='sieg'");
+await check("tonPause(),!FILMTON.aktiv");
+await check("HABE.eden={},edenGrab(),FILMTON.aktiv?.name==='grab'");
+await check("HABE.vesper={},vsStart(),FILMTON.aktiv?.name==='vesper'");
+await check("vsD().kern='ganz',vsSaft('beide'),FILMTON.aktiv.name==='vesper'");
+await check("vsSaft('beide'),FILMTON.aktiv.name==='kreise'");
+await check("HABE.vesper={kern:'ganz',wahl:'wasser'},vsSaft('wasser'),FILMTON.aktiv.name==='preis'");

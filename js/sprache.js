@@ -74,4 +74,4 @@ function sprStep(dt){if(!running||BENCH)return;
     else if(frei&&SPR.rt<0&&s>1&&moodTo==='nacht'){SPR.rt=230;const a=R()*6.28,x=pl.x+Math.cos(a)*34,z=pl.z+Math.sin(a)*34,y=pl.y+5;sprich([sprKey('',SPR_REIM[R()*SPR_REIM.length|0])],{ort:()=>[x,y,z],ref:22,v:.75})}}}
 /* Eigenes Motiv, solange du unbemerkt in der Nähe von Gegnern bist */
 function sprMusik(){if(!AC||AC.state!=='running'||!TB.m_jaga)return;if(!SPR.mu)return;
-  let nah=0,war=false;for(const e of foes)if(e.hp>0&&!e.ziv&&!e.mine&&!e.auf){const d=Math.hypot(e.x-pl.x,e.z-pl.z);if(e.alert>0&&d<230)war=true;else if(d<95)nah++}const v=war||drive||KAM.an?0:nah?Math.min(1,.55+stufeAngst()*.15):0;SPR.mu.gain.setTargetAtTime(v*.85,AC.currentTime,war?.4:1.8);SPR.mv=v}
+  let nah=0,war=false;for(const e of foes)if(e.hp>0&&!e.ziv&&!e.mine&&!e.auf){const d=Math.hypot(e.x-pl.x,e.z-pl.z);if(e.alert>0&&d<230)war=true;else if(d<95)nah++}const v=FILMTON.aktiv||war||drive||KAM.an?0:nah?Math.min(1,.55+stufeAngst()*.15):0;SPR.mu.gain.setTargetAtTime(v*.85,AC.currentTime,war?.4:1.8);SPR.mv=v}
