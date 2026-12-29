@@ -5,6 +5,7 @@ const result=await ev(`(async()=>{
  out.ton=Object.keys(TB).filter(x=>x.startsWith('west_'));
  out.stimme=(await sprPuffer('|'+TIEF_STIMMEN[0].stimme)).duration;
  out.pulte=PULT.filter(c=>c.id.startsWith('tief')&&!V[c.at]).map(c=>c.id);
+ HABE.tief||(HABE.tief={wege:[0,0,0,0],wort:0});HABE.wach=true;for(let i=0;i<40;i++)wwStep(.1);
  out.zugang=[];
  for(let x=TIEF_X+43;x<=KWEST+3;x++)for(let y=12;y<19;y++)if(V[idx(x,y,KZ+7)])out.zugang.push(x);
  out.test=[];
@@ -42,4 +43,4 @@ const result=await ev(`(async()=>{
  out.audio=[];for(const k of Object.keys(SPR.ton).filter(k=>k.includes('Tür selbst versiegelt')||k.includes('Stimme hier ist meine')||k.includes('Körper nachrangig')))out.audio.push((await sprPuffer(k)).duration);
  return out})()`)
 console.log(result);
-if(!result||result.vor||!result.nach||result.audio.length!==3||result.gang.length||result.mun!==12||result.insel!=='insel'||!result.reserve||result.mag.some(c=>!c[1])||result.wechsel.some(c=>!c[0]||c[1])||result.voices!==12||result.ton.length!==6||result.pulte.length||result.zugang.length||result.test.some(([,d,z])=>d<0?z>-44:z<102)||result.wege.some(n=>!n)||result.ende[0]!=='wache'||result.ende[2]<29||result.aus!=='aus')throw Error('Westflügel prüfen');
+if(!result||result.vor||!result.nach||result.audio.length!==3||result.gang.length||result.mun!==12||result.insel!=='insel'||!result.reserve||result.mag.some(c=>!c[1])||result.wechsel.some(c=>!c[0]||c[1])||result.voices!==12||result.ton.length!==6||result.pulte.length||result.zugang.length||result.test.some(([,d,z])=>d<0?z>-44:z<102)||result.wege.some(n=>!n)||result.ende[0]!=='wache'||Math.abs(result.ende[2]-12)>1||result.aus!=='aus')throw Error('Westflügel prüfen');

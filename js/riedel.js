@@ -124,7 +124,7 @@ function riInit(){
     o=vec4(shade(c,n,vP,.97,typ>13.5&&typ<16.5?-.34:typ==17.?-.2:typ==2.?-.82:typ==1.?-.34:typ==5.?-.18:-.018),1.);
   }`;
   RI.p=prog(vs,fs);RI.z=prog(vs,FS_Z);
-  RI.m={...nhModelle(),riedel:RIEDEL_MESH,bruder:BRUDER_MESH,jule:JULE_MESH,arbeiter:ARBEITER_MESH,meister:MEISTER_MESH,wirtin:WIRTIN_MESH,
+  RI.m={westschott:WESTSCHOTT_MESH,pfleger:PFLEGER_MESH,stuhl07:STUHL07_MESH,...nhModelle(),riedel:RIEDEL_MESH,bruder:BRUDER_MESH,jule:JULE_MESH,arbeiter:ARBEITER_MESH,meister:MEISTER_MESH,wirtin:WIRTIN_MESH,
     steinbruch:STEINBRUCH_MESH,
     turm:TURM_MESH,
     stadt:STADT_MESH,

@@ -75,7 +75,7 @@ function bauBunker(id,B){const X=B.x,Z=B.z,G=B.h,Y=G-18,silo=id==='silo',geist=i
   LICHTM.push([X,Y+9,Z-22,42,1.1,1,.85],[X,G-5,Z-3,22,.9,.8,.65]);
   // Einrichtung bleibt zerstörbar
   const nr=silo?2:3;
-  if(geist){geistRaum(X,Y,Z,P,r);schlossNeu({id,name:'Bunker 4: Ohne Schild',pin:'0304',tuer:[X-3,G,Z+13,X+3,G+8,Z+14],m:STEEL,r,feld:[X+5.6,G+5.4,Z+16.02],n:'s',zu:()=>mission<9&&!wiese?'Das Feld ist dunkel. Hier schläft etwas.':''});return}
+  if(geist){geistRaum(X,Y,Z,P,r);schlossNeu({id,name:'Bunker 4: Ohne Schild',pin:'0304',tuer:[X-3,G,Z+13,X+3,G+8,Z+14],m:STEEL,r,feld:[X+5.6,G+5.4,Z+16.02],n:'s',zu:()=>mission<8&&!wiese?'Das Feld ist dunkel. Hier schläft etwas.':''});return}
   tafelB(X,G+10.4,Z+18.02,'s',13,1.6,silo?'BUNKER 2 · THORN BERGBAU':'CRYO-07 · FÖRDERSCHACHT 3',{bg:'#d9a21b',fg:'#14120e'});
   if(silo){tisch(X-4,Y,Z-35,[['regler','siloz','Raketenziel',{kurz:'Ziel',v:0,st:1/7,txt:v=>SILOZ[Math.round(v*7)][0]}],['hebel','siloscharf','Zündschlüssel',{kurz:'Schlüssel',c:[1,.75,.1]}],['knopf','silostart','RAKETE STARTEN',{kurz:'Start',c:[1,.05,.03],sperr:()=>(HABE.silo_n||0)>2?'Drei Raketen, drei Krater. Der Schacht ist leer.':RAKETE.some(q=>q.atom)?'Eine nach der anderen.':strom()||(pv('siloscharf')?'':'Erst den Zündschlüssel umlegen.'),f:siloStart}]]);
     tafelB(X,Y+9.3,Z-35.98,'s',16,1.3,'EINE FÜR JEDEN, DER IHN GESEHEN HAT',{bg:'#1c2022',fg:'#ff8c5a'})}

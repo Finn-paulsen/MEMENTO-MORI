@@ -175,22 +175,15 @@ function nhStep(dt){
   klang('nhKueche','l_dampf',1274,27,1490,.12,1.3,{bus:TA,ref:14});
   if(Math.hypot(pl.x-1268,pl.z-1511)<30)klang('nhRoehre','l_brumm',1270,34,1511,.10,2.1,{bus:TA,ref:9});
 }
-/* ---- Eine Zielanzeige. OZ.folgt merkt sich, ob du gerade der Spur aus Vesper nachgehst */
-const OZ={folgt:false,m:-1,jetzt:null,el:null,t:0};
+/* ---- Zweite Zielanzeige, nur für die Fahndung in Eden. Die Hauptgeschichte steht in js/faden.js */
+const OZ={jetzt:null,el:null,t:0};
 const ozNah=(x,z,r)=>Math.hypot(pl.x-x,pl.z-z)<r;
 // In den neuen Regionen schweigen die alten Funksprüche
 function ozFremd(){if(KRYO.in||GF.an)return false;return edenHier()||vsOrt.some(([x,z],i)=>ozNah(x,z,i===4?60:130))}
 function ozWahl(){
   if(KRYO.in||!HABE.wach&&mission===0||KAM.an)return null;
-  const e=HABE.eden||{},d=HABE.vesper||{};
   if(ED.heat)return{t:'Fahndung · '+ED_STUFE[ED.heat],s:'Sichtkontakt lösen oder das Tal verlassen.',at:null};
-  if(edenHier()&&!e.ende&&!(d.strom&&!d.ende)||e.flug&&!e.ende){const[n,x,z]=edenZiel(e);return{t:'Eden Valley',s:n,at:[x,z]}}
-  if(d.ende||!d.start&&!ozNah(1270,1510,130)&&!(VS07.karte))return null;
-  const[n,x,z,i]=vsZiel(d);
-  if(OZ.m!==mission){OZ.m=mission;OZ.folgt=d.start&&ozFremd()}
-  if(VS07.karte||ozFremd()&&!edenHier()||edenHier()&&i===5)OZ.folgt=true;
-  else{const g=GOAL[mission].at();if(g&&ozNah(g.x,g.z,45))OZ.folgt=false}
-  return OZ.folgt?{t:'Der siebte Passagier',s:n+'   ·   F8 Regionen',at:[x,z],y:i===0?25:i===4&&pl.y<24?14:i===5?25:0}:null}
+  return null}
 function ozInit(){
   const g=$('#goal'),el=g.cloneNode(true);el.id='ziel2';el.hidden=true;
   el.style.cssText='position:absolute;left:32px;top:28px;max-width:420px;text-shadow:0 1px 3px #000,0 0 12px #000c';

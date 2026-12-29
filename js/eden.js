@@ -250,8 +250,8 @@ function edenStep(dt){
 function edenBild(){
   if(HABE.vesper?.ende!=='aus'&&Math.hypot(cx0-243,cz0-634)<480){
     const t=performance.now()*.001%10;
-    for(let i=0;i<7;i++)if(V[idx(243,24+i*19,645-i)]===NEON)
-      cube(243.5,20.5+i*19,646.05-i,.85,8.9,.12,QT,[1,.12,.04],.12+Math.max(0,1-Math.abs(t-i*.87)*3)*2.5);
+    for(let i=0;i<7;i++){const m=V[idx(243,i?24+i*19:33,645-i)];if(m===NEON||m===NEONB)
+      cube(243.5,i?20.5+i*19:33,646.05-i,.85,i?8.9:4,.12,QT,m===NEON?[1,.12,.04]:[.15,.7,1],.12+Math.max(0,1-Math.abs(t-i*.87)*3)*2.5)}
   }
   if(Math.hypot(cx0-302,cz0-740)>155)return;
   const t=performance.now()/1000;

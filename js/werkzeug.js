@@ -28,7 +28,7 @@ function werkzeugBild(){statikBild();for(const p of PLATTE)if(!p.weg&&Math.abs(p
 /* ------------------------------------------------------- Spielstand der Welt */
 const WELTBAU=8; // hochzählen, wenn sich die gebaute Welt ändert: alte Weltstände passen dann nicht mehr
 // Hochzählen, wenn sich Kryoanlage 07 ändert: nur dort werden alte Weltstücke dann verworfen, der Rest des Tals bleibt
-const KRYOBAU=6,imKryo=ci=>{const c=chunks[ci];return c.y<32&&c.x+31>=KWEST-20&&c.x<=KX+62&&c.z+31>=KZ-40&&c.z<=KZ+80};
+const KRYOBAU=7,imKryo=ci=>{const c=chunks[ci];return c.y<32&&c.x+31>=KWEST-20&&c.x<=KX+62&&c.z+31>=KZ-40&&c.z<=KZ+80};
 const GEAEND=new Set(),BASIS={turm:0,stadt:0};let spDB=null,spLauf=null,spT=0;
 const spOpen=()=>new Promise(ok=>{try{const r=indexedDB.open('schutt',1);r.onupgradeneeded=()=>r.result.createObjectStore('welt');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
 const spTx=(m,f)=>new Promise(ok=>{if(!spDB)return ok(null);const t=spDB.transaction('welt',m),r=f(t.objectStore('welt'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ok(null)});
@@ -49,7 +49,7 @@ function speicherStep(dt){if(!spDB||GF.an||GF.fertig)return;if(!spLauf&&(spT+=dt
 function speicherJetzt(){if(!spDB||!ready||GF.an||GF.fertig)return;for(const _ of weltSpeichern());}
 function zuruecksetzen(){try{localStorage.setItem('schutt-reset','1')}catch(e){}location.reload()}
 /* Neues Spiel: Geschichte, Ausrüstung, Notizen und Tal von vorn, Einstellungen bleiben. Der alte Fortschritt (ohne Tal) liegt danach in schutt-vorher */
-const STANDK=['schutt-kapitel','schutt-welt','schutt-buch'];
+const STANDK=['mm-kapitel','schutt-kapitel','schutt-welt','schutt-buch'];
 function hatStand(){try{const w=JSON.parse(localStorage.getItem('schutt-welt')||'null');return loadS()>0||!!(w&&w.habe&&w.habe.wach)}catch(e){return false}}
 function neuesSpiel(b){if(!b.sicher){b.sicher=true;b.textContent='Wirklich? Alter Stand geht verloren';setTimeout(()=>{b.sicher=false;b.textContent='Neues Spiel'},5000);return}
   try{const o={};for(const k of STANDK)o[k]=localStorage.getItem(k);localStorage.setItem('schutt-vorher',JSON.stringify(o));neuesSpiel.an=true;for(const k of STANDK)localStorage.removeItem(k)}catch(e){}zuruecksetzen()}

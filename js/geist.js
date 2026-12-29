@@ -4,7 +4,7 @@
    HABE: geist ('rede' oder 'bruch'), geist_warm (Eis weg), salzakte, vertrag, spur_n, erster ('eis','frei','tot'), tot_kap_* */
 const GEIST={x:345,z:332,k:0,t:14,n:0,bew:new Set(),gesagt:{},rack:[],kern:null,fass:[],eis:[],box:null,nr:0,st:0,ro:0,lampe:null};
 BUNKER.geist={x:GEIST.x,z:GEIST.z,h:30,k:'nacht'};
-const geistWach=()=>mission>=9&&!HABE.geist&&!wiese;
+const geistWach=()=>mission>=8&&!HABE.geist&&!wiese;
 const GEIST_FUNK=['„Guten Morgen. Hier spricht Direktor Thorn. Sie dachten doch nicht, dass ich dafür einen Körper brauche.“','„Ich habe Ihnen beim Schießen zugehört. Sie atmen vorher aus. Immer.“','„Die drei, die Sie da suchen, habe ich bezahlt. Suchen Sie ruhig. Ich habe die Quittungen.“','„Alle fragen, wann ich schlafe. Fragen Sie doch mal, wann ich aufgewacht bin.“','„Es ist sehr aufgeräumt hier drin. Keine Hände. Keine Angst. Nur Strom.“'];
 const GEIST_RACK=['„Das war das Jahr einundsechzig. Das brauche ich noch.“','„Hören Sie auf. Ich weiß nicht mehr, wie meine Frau hieß.“','„Licht … an. Licht. Das Wort weiß ich noch.“','„Guten Morgen. Guten Morgen. Guten …“'];
 /* -------------------------------------------------------------------- Bauen */
@@ -24,7 +24,7 @@ function geistRaum(X,Y,Z,P,r){const g=GEIST;g.y=Y;
   hautSetzen('kern',X-8,Y,Z-36,2);g.kern=[X-8,Y,Z-36,X+8,Y+13,Z-28];for(const s of[-1,1])for(const z of[-35,-28]){const x=s<0?X-18:X+15;hautSetzen('rechner',x,Y,Z+z,s<0?3:1);g.rack.push({x:x+2,y:Y+5,z:Z+z+3,b:[x,Y,Z+z,x+3,Y+9,Z+z+5]})}
   for(const[x,z]of[[11,-17],[14,-10],[-8,-18],[-14,-10]]){hautSetzen('salzfass',X+x,Y,Z+z,0);g.fass.push({x:X+x+2,y:Y+3,z:Z+z+2,b:[X+x,Y,Z+z,X+x+3,Y+5,Z+z+3]})}
   P(6,Y,-11,10,Y+3,-9,STEEL);
-  P(4,Y,-27,4,Y+4,-27,STEEL);pult('knopf','geistmik','Sprechen',X+4.5,Y+4.3,Z-25.98,'s',{kurz:'Sprechen',c:[1,.2,.1],sperr:()=>HABE.geist?'Es antwortet niemand mehr.':mission<9?'Es rauscht. Als würde jemand schlafen.':'',f:()=>{GEIST.t=60;rede('geist')}});
+  P(4,Y,-27,4,Y+4,-27,STEEL);pult('knopf','geistmik','Sprechen',X+4.5,Y+4.3,Z-25.98,'s',{kurz:'Sprechen',c:[1,.2,.1],sperr:()=>HABE.geist?'Es antwortet niemand mehr.':mission<8?'Es rauscht. Als würde jemand schlafen.':'',f:()=>{GEIST.t=60;rede('geist')}});
   g.lampe=[X,Y+7,Z-26,34,.2,.55,.8];LICHTM.push(g.lampe);
   for(const w of[g.kern,...g.rack.map(q=>q.b),...g.fass.map(q=>q.b)])w.n0=geistZahl(w)}
 const geistZahl=b=>{let n=0;for(let y=b[1];y<=b[4];y++)for(let z=b[2];z<=b[5];z++)for(let x=b[0];x<=b[3];x++)if(V[idx(x,y,z)]===FAHRW)n++;return n};
@@ -67,7 +67,7 @@ function initGeist(){const x=GEIST.x,y=GEIST.y,z=GEIST.z;NAMEN.geist='Thorns Sti
     dir:{t:'Früher wegen Ihnen. Jetzt, weil es so still ist. Ich sage ihnen immer: Wenn er käme, hätten Sie es nicht gehört.',o:[['Fehlt ihnen Thorn?','thorn'],['(Gehen)',null]]},
     thorn:{t:'Manchen schon. Unter ihm war es ruhig. Licht, Lohn, keiner bricht ein. Dass dafür neun Leute im Eis lagen, wollen sie nicht hören.',f:()=>merk('Unter ihm war es ruhig','Manche vermissen Thorn. Sie meinen das Licht.'),o:[['Geh nach Hause, Ilse.','gut']]},
     gut:{t:'Ich bin hier zu Hause. Kommen Sie her, Sie bluten ja schon wieder.',f:()=>{pl.hp=100},o:[['(Gehen)',null]]}}},
-   w_behn:{s:()=>'a',n:{a:{t:'Gärtner wollte ich werden. Jetzt gieße ich Transformatoren. Das Seewerk braucht einen, der weiß, welches Kabel was tut.',o:[['Da redet eine Stimme aus den Lautsprechern.','stimme',null,()=>mission>=9],['Gibt es hier noch Kaltsalz?','salz'],['(Gehen)',null]]},
+   w_behn:{s:()=>'a',n:{a:{t:'Gärtner wollte ich werden. Jetzt gieße ich Transformatoren. Das Seewerk braucht einen, der weiß, welches Kabel was tut.',o:[['Da redet eine Stimme aus den Lautsprechern.','stimme',null,()=>mission>=8],['Gibt es hier noch Kaltsalz?','salz'],['(Gehen)',null]]},
     stimme:{t:()=>HABE.geist?'Redete. Seit gestern zieht der Bunker am Turm keinen Strom mehr. Ich frage nicht.':'Der tote Thorn, ja. Von hier geht ein Kabel zum Turm. Nicht zum Turm. Daneben. Südlich, unter die Erde. Es zieht so viel wie die halbe Stadt.',f:()=>{if(!HABE.geist)geistSpur()},o:[['Gibt es hier noch Kaltsalz?','salz'],['(Gehen)',null]]},
     salz:{t:'Fässer, ja. Wenn eins aufgeht, friert alles in der Nähe fest. Auch Leute. Ich sage das nur, damit Sie Abstand halten.',f:()=>merk('Kaltsalz','Platzt ein Fass, friert alles in der Nähe fest. Auch Leute.'),o:[['(Gehen)',null]]}}}});
   geistStand()}
@@ -77,8 +77,8 @@ function geistStand(){const g=GEIST,r=PZ.find(r=>r.x0===g.x-21&&r.z0===g.z-39);g
   // Wer aus dem Eis kam, steht später im Tal
   for(const id of['w_ilse','w_behn','erster']){const i=foes.indexOf(NPC[id]);if(i>=0)foes.splice(i,1);delete NPC[id]}geistLeute()}
 function geistLeute(){const da=(id,k,n,x,z,o)=>{if(NPC[id]||HABE['tot_kap_'+id.slice(2)]||!HABE['kapl_'+k])return;const a=NPC['kap_'+id.slice(2)],q=KAPS[k-1];if(a){const i=foes.indexOf(a);if(i>=0)foes.splice(i,1);delete NPC['kap_'+id.slice(2)]}mensch(id,n,x,HM[z*W+x]+.02,z,q.ves,q.coat,o)};
-  if(Math.hypot(pl.x-KX,pl.z-KZ)>60||!running){if(mission>=5&&!cityDown||mission>=9)da('w_ilse',3,'Schwester Ilse',752,852);if(mission>=8)da('w_behn',6,'Elektriker Behn',733,886)}
-  if(!NPC.erster&&!HABE.erster&&mission>=9&&spurN()>=4&&HABE.kap_7){const e=mensch('erster','KEINE AKTE',KX+.5,KY+.05,KZ+5,[.2,.2,.2],[.1,.1,.1],{fest:true,modell:'erster',yaw:Math.PI/2});e.erster=true}}
+  if(Math.hypot(pl.x-KX,pl.z-KZ)>60||!running){if(mission>=5&&!cityDown||mission>=8)da('w_ilse',3,'Schwester Ilse',752,852);if(mission>=8)da('w_behn',6,'Elektriker Behn',733,886)}
+  if(!NPC.erster&&!HABE.erster&&mission>=8&&spurN()>=4&&HABE.kap_7){const e=mensch('erster','KEINE AKTE',KX+.5,KY+.05,KZ+5,[.2,.2,.2],[.1,.1,.1],{fest:true,modell:'erster',yaw:Math.PI/2});e.erster=true}}
 const spurN=()=>SPUREN.filter(s=>HABE['spur_'+s[0]]).length;
 /* ----------------------------------------------------------- Kälte und Eis */
 const geistDrin=()=>Math.abs(pl.x-GEIST.x)<19&&pl.z<GEIST.z-8&&pl.z>GEIST.z-37&&pl.y<GEIST.y+9;
@@ -109,17 +109,17 @@ function salzPlatz(f){f.weg=true;ton('zischen',f.x,f.y,f.z,{v:1.4,ref:40});ton('
   for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++)if(a*a+b*b<30+R()*8){const x=f.x+a|0,z=f.z+b|0;for(let y=f.y-5|0;y<f.y+2;y++){const i=idx(x,y,z);if(V[i]&&!V[i+WD]&&V[i]!==FAHRW&&V[i]!==STEEL){V[i]=EIS;break}}}markBox(f.x-7,f.y-6,f.z-7,f.x+7,f.y+2,f.z+7)}
 /* -------------------------------------------------------------------- Ablauf */
 let geT=0;function geistStep(dt){if((geT+=dt)<.25)return;const q=geT,g=GEIST;geT=0;if(!running||KRYO.in)return;geistKaelte(q);
-  if(g.lampe){const an=geistWach()||mission<9&&!HABE.geist,p=an?.75+.25*Math.sin(performance.now()*.002):0;g.lampe[4]=.18*p;g.lampe[5]=.5*p;g.lampe[6]=.75*p}
+  if(g.lampe){const an=geistWach()||mission<8&&!HABE.geist,p=an?.75+.25*Math.sin(performance.now()*.002):0;g.lampe[4]=.18*p;g.lampe[5]=.5*p;g.lampe[6]=.75*p}
   for(const f of g.fass)if(!f.weg&&geistZahl(f.b)<f.b.n0*.8)salzPlatz(f);
   if(Math.abs(pl.x-g.x)<60&&Math.abs(pl.z-g.z)<60&&!HABE.geist){let n=0;for(const r of g.rack){if(!r.weg&&geistZahl(r.b)<r.b.n0*.6){r.weg=true;for(let i=0;i<12;i++)puff(r.x,r.y,r.z,(R()-.5)*24,R()*14,(R()-.5)*24,.4,0,.4,[.6,.8,1],1);ton('energie_aus',r.x,r.y,r.z,{v:.7,r:1-g.n*.12});if(geistWach())funk(GEIST_RACK[Math.min(3,g.n)],5);g.n++}if(r.weg)n++}
-    if(geistZahl(g.kern)<g.kern.n0*.62||n===4){if(mission<9){}else geistEnde('bruch')}}
+    if(geistZahl(g.kern)<g.kern.n0*.62||n===4){if(mission<8){}else geistEnde('bruch')}}
   // Feuer taut die Wand auch. Ist die Tür frei, gilt das als offen
-  if(!HABE.geist_warm&&geistDrin()&&mission>=9){const E=g.eis;let n=0;for(let y=E[1];y<=E[4];y++)for(let x=E[0];x<=E[3];x++)if(V[idx(x,y,E[2])]||V[idx(x,y,E[5])])n++;if(n<22){HABE.geist_warm=true;merke();const r=PZ.find(r=>r.x0===g.x-21&&r.z0===g.z-39);if(r)pzMark(r,...E,0);say('Das Feuer hat ein Loch ins Eis gefressen. Es reicht für dich.',4)}}
+  if(!HABE.geist_warm&&geistDrin()&&mission>=8){const E=g.eis;let n=0;for(let y=E[1];y<=E[4];y++)for(let x=E[0];x<=E[3];x++)if(V[idx(x,y,E[2])]||V[idx(x,y,E[5])])n++;if(n<22){HABE.geist_warm=true;merke();const r=PZ.find(r=>r.x0===g.x-21&&r.z0===g.z-39);if(r)pzMark(r,...E,0);say('Das Feuer hat ein Loch ins Eis gefressen. Es reicht für dich.',4)}}
   if((g.st+=q)<1)return;const s=g.st;g.st=0;
   for(const id of['ilse','behn','leser'])for(const p of['kap_','w_']){const e=NPC[p+id];if(e&&e.hp<=0&&!HABE['tot_kap_'+id]){HABE['tot_kap_'+id]=true;merke()}}
   geistLeute();
   for(const p of SPUR)if(!HABE['spur_'+p.id]&&!p.s.weg&&Math.hypot(p.x-pl.x,p.z-pl.z)<13&&Math.abs(p.y-pl.y-5)<9&&(p.x-pl.x)*p.n[0]+(p.z-pl.z)*p.n[2]<0&&(p.id!=='halle'||HABE.kap_7)&&!ray(pl.x,pl.eye,pl.z,...(l=>[(p.x-pl.x)/l,(p.y-pl.eye)/l,(p.z-pl.z)/l,l-1.5])(Math.hypot(p.x-pl.x,p.y-pl.eye,p.z-pl.z)))){HABE['spur_'+p.id]=true;merke();const n=spurN();merk('Zeichen '+n,'„'+p.t.replace(/\n/g,' ')+'“');if(sayT<=0)say(n===1?'Kreide. Eine Hand mit einem kurzen Finger. Jemand war vor dir hier.':n===4?'Vier Zeichen. Wer so schreibt, will gefunden werden. Vielleicht dort, wo er aufgewacht ist.':'Wieder die Hand. Wieder war er zuerst da.',5)}
-  if(HABE.kapl_8&&mission>=9&&!HABE.pin_geist&&!HABE.geist){pinFund('geist',true);merk('Der Ring','Innen graviert: 3. April. Vier Ziffern, wenn man es richtig schreibt.')}
+  if(HABE.kapl_8&&mission>=8&&!HABE.pin_geist&&!HABE.geist){pinFund('geist',true);merk('Der Ring','Innen graviert: 3. April. Vier Ziffern, wenn man es richtig schreibt.')}
   if(!geistWach()||(g.t-=s)>0||SPR.jetzt||SPR.plausch||funkT>0||sayT>0||DLG||KAM.an)return;if(geistDrin()){g.t=20;return}g.t=g.nr<GEIST_FUNK.length?80+R()*50:160+R()*80;const i=g.nr++%GEIST_FUNK.length;
   // Aus dem nächsten Lautsprecher, sonst aus dem Funkgerät
   let b=null,d=120;for(const e of EITEL.l)if(e.art==='laut'&&!e.weg){const l=Math.hypot(e.x-pl.x,e.z-pl.z);if(l<d){d=l;b=e}}ton('gong',b?b.x:undefined,b?b.y:0,b?b.z:0,{v:.5,r:.7,ref:70});spaeter(1,()=>funk(GEIST_FUNK[i],6));

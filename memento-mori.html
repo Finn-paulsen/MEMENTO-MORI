@@ -12,7 +12,7 @@
   #tip{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);font-size:18px;white-space:nowrap;opacity:.95;text-shadow:0 1px 3px #000}
   #goal{position:absolute;left:32px;top:28px;max-width:420px;text-shadow:0 1px 3px #000,0 0 12px #000c}
   #goal b{display:block;font-size:22px;font-weight:600;line-height:1.2}
-  #goal span{font-size:15px;opacity:.85}
+  #goal span{font-size:15px;opacity:.85;white-space:pre-line}
   #mark,#mark2{position:absolute;transform:translate(-50%,-100%);font-size:14px;text-align:center;text-shadow:0 1px 3px #000;display:none}
   #mark i,#mark2 i{display:block;width:10px;height:10px;margin:4px auto 0;background:#ffb35c;transform:rotate(45deg)}
   #hp{position:absolute;left:32px;bottom:32px;width:240px;height:8px;background:#0007}
@@ -115,7 +115,7 @@
   <div id="optionen" hidden>
     <details><summary>Kapitel auswählen</summary><div id="kap"></div></details>
     <details><summary>Steuerung</summary>
-  <dl><dt>WASD</dt><dd>laufen, Umschalt rennt, Leertaste springt, C weicht aus</dd><dt>Maus</dt><dd>links angreifen, rechts greifen und ziehen, Rad oder 1 bis 0 wechselt die Waffe, X die Tasche</dd><dt>T</dt><dd>Zweitfunktion der Waffe</dd><dt>V</dt><dd>Tritt, mit der Pistole Stoß und Schlag. Bei angeschlagenen oder ahnungslosen Gegnern: ausschalten</dd><dt>F</dt><dd>Fokus, die Zeit wird langsam. Lädt sich durch Treffer auf</dd><dt>G</dt><dd>Feuerzeug, oder alle Haftladungen zünden</dd><dt>R</dt><dd>nachladen, im Truck aufrichten</dd><dt>E und Q</dt><dd>benutzen, reden, einsteigen. Regler und Fahrstuhl: E hoch, Q runter</dd><dt>Zahlenfeld</dt><dd>E öffnet es. Vier Ziffern tippen, oder noch mal E: Dein Gerät klemmt sich an und knackt den Code</dd><dt>F6</dt><dd>Fotomodus: Spiel anhalten, Kamera frei bewegen, Klick speichert ein Bild</dd><dt>H, K, O</dt><dd>Statikblick, Kabel legen, Fernsteuer-Koffer</dd><dt>J</dt><dd>Missionsjournal, mit Haftladungen: Reihenfolge</dd><dt>K, L</dt><dd>mit Haftladungen: Abstand und Reihenfolge</dd><dt>B und N</dt><dd>Bruder: kommen oder warten, Deckung geben</dd><dt>Im Truck</dt><dd>Leertaste Handbremse, C wechselt die Sicht, Q Seil, Umschalt zieht ein</dd><dt>P</dt><dd>Jette wirft dir einen Container hin, sobald sie dabei ist</dd><dt>Umschalt + M</dt><dd>Fraktionen und Folgen · mehrmals drücken</dd><dt>M, U, Z</dt><dd>Notizbuch, Uniform, Abrisskamera nach einem Einsturz</dd><dt>F3, Esc</dt><dd>Leistungsanzeige, Pause</dd><dt>C im freien Fall</dt><dd>Fallschirm öffnen, oben erneut C zum Kappen</dd><dt>I halten</dt><dd>Ausrüstung ansehen</dd><dt>F3</dt><dd>Leistungsanzeige</dd></dl>
+  <dl><dt>WASD</dt><dd>laufen, Umschalt rennt, Leertaste springt, C weicht aus</dd><dt>Maus</dt><dd>links angreifen, rechts greifen und ziehen, Rad oder 1 bis 0 wechselt die Waffe, X die Tasche</dd><dt>T</dt><dd>Zweitfunktion der Waffe</dd><dt>V</dt><dd>Tritt, mit der Pistole Stoß und Schlag. Bei angeschlagenen oder ahnungslosen Gegnern: ausschalten</dd><dt>F</dt><dd>Fokus, die Zeit wird langsam. Lädt sich durch Treffer auf</dd><dt>G</dt><dd>Feuerzeug, oder alle Haftladungen zünden</dd><dt>R</dt><dd>nachladen, im Truck aufrichten</dd><dt>E und Q</dt><dd>benutzen, reden, einsteigen. Regler und Fahrstuhl: E hoch, Q runter</dd><dt>Zahlenfeld</dt><dd>E öffnet es. Vier Ziffern tippen, oder noch mal E: Dein Gerät klemmt sich an und knackt den Code</dd><dt>F6</dt><dd>Fotomodus: Spiel anhalten, Kamera frei bewegen, Klick speichert ein Bild</dd><dt>H, K, O</dt><dd>Statikblick, Kabel legen, Fernsteuer-Koffer</dd><dt>J</dt><dd>Missionsjournal, mit Haftladungen: Reihenfolge</dd><dt>K, L</dt><dd>mit Haftladungen: Abstand und Reihenfolge</dd><dt>Im Truck</dt><dd>Leertaste Handbremse, C wechselt die Sicht, Q Seil, Umschalt zieht ein</dd><dt>P</dt><dd>Jette wirft dir einen Container hin, sobald sie dabei ist</dd><dt>Umschalt + M</dt><dd>Fraktionen und Folgen · mehrmals drücken</dd><dt>M, U, Z</dt><dd>Notizbuch, Uniform, Abrisskamera nach einem Einsturz</dd><dt>F3, Esc</dt><dd>Leistungsanzeige, Pause</dd><dt>C im freien Fall</dt><dd>Fallschirm öffnen, oben erneut C zum Kappen</dd><dt>I halten</dt><dd>Ausrüstung ansehen</dd><dt>F3</dt><dd>Leistungsanzeige</dd></dl>
     </details>
     <details><summary>Ton und Stimme</summary><div id="laut"></div></details>
     <details><summary>Grafik und Verkehr</summary><div id="bild"></div></details>
@@ -251,6 +251,9 @@
 <script src="js/cf_steg-mesh.js"></script>
 <script src="js/kt_karte-mesh.js"></script>
 <script src="js/portraet.js"></script>
+<script src="js/westschott-mesh.js"></script>
+<script src="js/pfleger-mesh.js"></script>
+<script src="js/stuhl07-mesh.js"></script>
 <script src="js/riedel.js"></script>
 <script src="js/figur.js"></script>
 <script src="js/natur.js"></script>
@@ -371,6 +374,7 @@
 <script src="js/bv-tiefe.js"></script>
 <script src="js/erkundung.js"></script>
 <script src="js/west-detail.js"></script>
+<script src="js/west-weg.js"></script>
 <script src="js/magazin07.js"></script>
 <script src="js/bv-technik.js"></script>
 <script src="js/ereignisse.js"></script>
@@ -390,6 +394,7 @@
 <script src="js/vesper.js"></script>
 <script src="js/neonhafen.js"></script>
 <script src="js/orte-neu.js"></script>
+<script src="js/faden.js"></script>
 <script src="js/karte.js"></script>
 <script src="js/posten.js"></script>
 <script src="js/sechser.js"></script>
@@ -1031,11 +1036,10 @@ function szene(kr){
   // Würfel sammeln: Trümmer, Gegner, Projektile, Missionsziel
   cuN=0;for(const o of deb){const k=Math.sin(o.a/2),s=o.s*Math.min(1,o.life);cube(o.x,o.y,o.z,s*(o.form===1?1.54:1.04),s*(o.form===2?.091:o.form===1?.24:.57),s*(o.form===1?.32:.83),[o.ax*k,o.ay*k,o.az*k,Math.cos(o.a/2)],o.c,o.e)}
   if(bro.ride&&wg.b.rp){const T=wg.T,b=wg.b,w=istTruck()?tLoc(5,3.05,18.5,b.rp,b.rq):tLoc(2*T.mitte-T.sitz.H[0],T.sitz.H[1]-1.5,T.sitz.H[2],b.rp,b.rq);bro.x=w[0];bro.y=w[1];bro.z=w[2];bro.yaw=tYaw(b.rq);bro.walk=0}
-  kuN=0;wachBild();revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();nhBild();orteBild();spBild();drawTruck();drawMill();
+  kuN=0;wachBild();revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();nhBild();orteBild();spBild();fdBild();drawTruck();drawMill();
   for(const e of[...foes,bro]){if(e.hp<=0||e.art==='drohne'||!e.act&&e.bro||e.bro&&e.ride&&!istTruck())continue;const X=e.x-cx0,Z=e.z-cz0,D=X*X+Z*Z;if(D>620*620||D>900&&planes[16]*e.x+planes[17]*e.y+planes[18]*e.z+planes[19]<-60)continue;figur(e)}
   for(const g of rags){const L=g.parts.map(o=>o.pp!==o.p?{p:mix3(o.pp,o.p),q:mixq(o.pq,o.q)}:o);if(!leiche(g,L))g.parts.forEach((o,i)=>puppe(o,i,L[i].p,L[i].q))}fallBild();
   for(const o of nades){const s=o.art==='bombe'?1.6:o.art==='atom'?1.8:.7;cube(o.x,o.y,o.z,s,s,s*(o.art==='bombe'?2:1),o.art==='bombe'?qx(1.4):qmul(qy(o.life*9),qx(o.life*7)),o.art==='atom'?PAL[GELB]:o.art==='beton'?PAL[CONC]:GUN,o.art==='loch'?3:0)}waffenWelt();eitelBild();nachtBild();hgBild();tatenBild();hundBild();mehrBild();kellerBild();regenBild();
-  if((mission===0&&HABE.heim||mission===2)&&running){const g=GOAL[mission].at(),y=SITE[mission?'quarry':'saw'].h;cube(g.x,y+1.2,g.z,4,2.4,2.4,QT,PAL[CRATE],.15);cube(g.x,y+2.6+Math.sin(tick/20)*.2,g.z,2.6,.3,.5,qy(tick/60),[1,.7,.35],1.6)}
   maschBild();flugSchadenBild();feuerBild();stoffBild();kampfBild();pultBild();werkBild();werkzeugBild();
   const world=cuN;
   gl.bindBuffer(gl.ARRAY_BUFFER,cuB);if(cuN)gl.bufferSubData(gl.ARRAY_BUFFER,0,cuA,0,cuN*14);
@@ -1116,7 +1120,7 @@ function bench(ms){if(!rec){rec={dt:[],cpu:[],gpu:[]};bt=0}const dt=ms/1000;bt+=
 /* --------------------------------------------------------------- Start */
 function start(){for(const e of document.querySelectorAll('#go'))e.blur();audio();AC.resume&&AC.resume();$('#menu').style.display='none';$('#hud').style.display='block';const first=!running&&!start.did;start.did=true;running=true;if(first){setGoal();weap();if(mission===0&&!BENCH)kryoStart()}if(!BENCH)try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 $('#go').onclick=start;
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!BENCH){if(ECHO47.an)echo47Ende();fotoAus();running=false;mouse=false;keys.KeyI=false;hushTruck();ichPause();tonPause();merke();speicherJetzt();if((GELD.n||RUF.angst)&&(mission||HABE.wach))$('#story').textContent=`Dein Ruf: ${RUF.ehre>9?'geachtet':RUF.ehre<-14?'verhasst':'umstritten'}, ${RUF.angst>30?'im ganzen Tal gefürchtet':RUF.angst>10?'gefürchtet':'noch unterschätzt'}. ${GELD.n} Mark. Längste Serie: ${KO.best}.`;for(const k in keys)keys[k]=false;$('#menu').style.display='flex';$('#go').textContent='Weiterspielen'}});
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!BENCH){if(ECHO47.an)echo47Ende();fotoAus();running=false;mouse=false;keys.KeyI=false;hushTruck();ichPause();tonPause();merke();speicherJetzt();if((GELD.n||RUF.angst)&&mission)$('#story').textContent=`Dein Ruf: ${RUF.ehre>9?'geachtet':RUF.ehre<-14?'verhasst':'umstritten'}, ${RUF.angst>30?'im ganzen Tal gefürchtet':RUF.angst>10?'gefürchtet':'noch unterschätzt'}. ${GELD.n} Mark. Längste Serie: ${KO.best}.`;for(const k in keys)keys[k]=false;$('#menu').style.display='flex';$('#go').textContent='Weiterspielen'}});
 document.addEventListener('pointerlockerror',()=>{if(BENCH||Qs.has('test'))return;running=false;$('#menu').style.display='flex';$('#go').textContent='Noch einmal klicken'});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==cv)return;camT=0;if(KAM.an&&!FOTO.an||DLG)return;const zf=.0021*(1-VW.ziel*(pl.wp===3?.35:.62))*(FOTO.an?FOTO.fov/1.28:1);if(FLIEG.an){flugMaus(e.movementX,e.movementY);return}pl.yaw-=e.movementX*zf;pl.pitch=clamp(pl.pitch-e.movementY*zf,-1.55,1.55)});
 document.addEventListener('mousedown',e=>{if(FOTO.an){if(e.button===0)FOTO.knips=true;return}if(e.button===0&&document.pointerLockElement===cv)mouse=true});document.addEventListener('mousedown',e=>{if(!FOTO.an&&!GRIFF.zug&&!GRIFF.hand&&e.button===2&&document.pointerLockElement===cv)take()});document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('mouseup',e=>{if(e.button===0)mouse=false;if(e.button===2)drop()});

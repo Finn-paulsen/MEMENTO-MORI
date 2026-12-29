@@ -89,7 +89,7 @@ function revSach(g){
 function revVerlust(e){
  if(!e.bezirk||e.abgemeldet)return;
  e.abgemeldet=true;
- if(e.bote){revSach(REVIER.find(a=>a.k===e.bezirk)).boteTot=mission;merke();return}
+ if(e.bote){revSach(REVIER.find(a=>a.k===e.bezirk)).boteTot=fdSchicht();merke();return}
  const g=REVIER.find(a=>a.k===e.bezirk),d=revSach(g),bit=1<<e.posten;
  if(e.streife){
   if(e.freund)d.hilfe&=~bit;
@@ -99,11 +99,11 @@ function revVerlust(e){
  merke()
 }
 function revBefreit(g,d){
- d.frei=true;d.angriff=mission;d.gewonnen=true;
+ d.frei=true;d.angriff=fdSchicht();d.gewonnen=true;
  const s=talStand();d.hilfe|=s.r[g.f]>=3&&s.p['12']>=2?7:3;
  const da=g.leute.reduce((m,e)=>e.freund&&revL(e)?m|1<<e.posten:m,0);
  revGruppe(g,true,d.hilfe&~da);
- d.lager=d.lieferung!==mission;d.lieferung=mission;merke();revInfo(g.name+' · '+TALRAT[g.f]+' übernimmt.'+(d.lager?' Vorräte am Schild.':''));
+ d.lager=d.lieferung!==fdSchicht();d.lieferung=fdSchicht();merke();revInfo(g.name+' · '+TALRAT[g.f]+' übernimmt.'+(d.lager?' Vorräte am Schild.':''));
  merk('Wachwechsel · '+g.name,'Am Schild am Rand des Geländes gibt es Nachschub. Offene Brücken ermöglichen Gegenangriffe.')
 }
 function revLage(g){
@@ -117,7 +117,7 @@ function revLage(g){
  const frei=d.aus===(1<<g.wache.length)-1;
  if(!d.frei&&frei&&!d.sturm){revBefreit(g,d);return}
  if(!d.frei)return;
- if(!d.sturm&&mission>d.lieferung&&!d.lager&&revWeg(g)!==undefined&&d.boteTot!==mission&&!g.bote){
+ if(!d.sturm&&fdSchicht()>d.lieferung&&!d.lager&&revWeg(g)!==undefined&&d.boteTot!==fdSchicht()&&!g.bote){
   const [x,z]=g.weg[revWeg(g)===g.br[0]?2:3];
   g.bote=neuerFoe('ziv',x,z,9,{ziv:true,bote:true,streife:true,bezirk:g.k,coat:[.73,.41,.09],ves:[.38,.21,.08]})
  }
@@ -126,10 +126,10 @@ function revLage(g){
   return
  }
  if(!d.hilfe){d.frei=false;d.lager=false;d.sturm=3;revGruppe(g,false,3);merke();revInfo(g.name+' · Die letzte Streife ist gefallen.');return}
- if(mission<=d.angriff||mission>=10||revWeg(g)===undefined)return;
+ if(fdSchicht()<=d.angriff||mission>=10||revWeg(g)===undefined)return;
  const s=talStand();
  if(s.p['0'+g.f]>=2||s.r[0]>=3)return;
- d.angriff=mission;
+ d.angriff=fdSchicht();
  const n=HABE.still?1:s.p['03']>=2?3:2;
  d.sturm=(1<<n)-1;revGruppe(g,false,d.sturm);merke();
  if(!HABE.still||HABE.warnnetz)revInfo(g.name+' · '+n+' Angreifer auf der Zufahrt!')
@@ -217,7 +217,7 @@ function revBote(e,g,dt){
  const halt=d.sturm||(g.anlage?!lieferRoute(g)[0]:revWeg(g)===undefined);
  const [x,z,y]=g.weg[halt?2:0];
  if(!halt&&Math.hypot(x-e.x,z-e.z)<5){
-   d.lager=true;d.lieferung=mission;e.fertig=true;
+   d.lager=true;d.lieferung=fdSchicht();e.fertig=true;
    if(g.anlage&&d.hilfe&&d.hilfe!==3){
      const ersatz=3&~d.hilfe;d.hilfe|=ersatz;revGruppe(g,true,ersatz)
    }

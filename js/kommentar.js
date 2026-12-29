@@ -3,7 +3,7 @@
 const ICH={
   modus:2,zeit:0,frei:0,gesagt:new Set(),clips:{},jetzt:null,offen:null,
   text:{
-    weg:'Den Weg zum Sägewerk kenn ich noch im Schlaf.',
+    lichter:'Sieben Lichter. Und ich weiß nicht, warum mir das Angst macht.',
     werk:'Da hinten. Das Seewerk läuft also noch.',
     still:'Verdammt. Das ganze Werk steht still.',
     auto:'Na, immerhin fährt er noch.',
@@ -48,7 +48,7 @@ function ichStep(dt){
     if(WS.still&&dist<95&&!s.gesagt.has('still'))ichSag('still');
     else if(!WS.tot&&!WS.still&&WS.P>10&&dist<128&&dist>26&&!s.gesagt.has('werk')&&
       (742-pl.x)*fwd()[0]+(930-pl.z)*fwd()[2]>dist*.62)ichSag('werk');
-    else if(mission===0&&HABE.wach&&s.zeit>6&&s.zeit<27&&Math.hypot(pl.x-300,pl.z-805)<140)ichSag('weg');
+    else if(mission===8&&fdKap()===1&&s.zeit>6&&s.zeit<27&&Math.hypot(pl.x-300,pl.z-805)<140)ichSag('lichter');
     else if(pl.hp<25&&pl.hp>0)ichSag('knapp');
     else if(drive&&Math.hypot(pl.vx,pl.vz)>9)ichSag('auto');
     else if(FALL.an)ichSag('hoch');

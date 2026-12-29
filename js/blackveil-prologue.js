@@ -94,7 +94,7 @@ function bvTerminalOverlay(){
   root=document.createElement('div');root.id='bv-terminal';
   let karte='';
   const raum=(a,b,c,d,t,x,y)=>`<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}"/><text x="${x??(a+c)/2}" y="${y??(b+d)/2}">${t}</text>`,R=BV_RAUM;
-  karte+=raum(-84,-15,-14,16,'SILENT WARD',-50,1.2)+raum(-14,-15,20,16,'VORRAUM',3,1.2);
+  karte+=raum(-100,3,-84,12,'WEST',-92,8.6)+raum(-84,-15,-14,16,'SILENT WARD',-50,1.2)+raum(-14,-15,20,16,'VORRAUM',3,1.2);
   karte+=raum(R.nische[0],16,R.nische[2]+1,R.nische[3]+1,'OSTNISCHE',-38,35)+raum(0,16,18,52,'AGGREGAT')+raum(0,53,18,78,'PUMPE')+raum(0,-35,18,-15,'SICHERHEIT');
   karte+=`<path class="tor" d="M20.6-5V6"/><path class="tuer" d="M-15.5 0h3M-10 16h4M7 16h4M7-15h4"/><text x="26" y="1.6" class="gate" transform="rotate(90 25 .5)">TITAN-GATE</text>`;
   for(const[n]of BV_KAPS){const[x,z]=bvPositions(n),a=x-KX+.5,b=z-KZ+.5;karte+=`<g class="kap ${bvArt(n)}" data-n="${n}"><rect x="${a-3}" y="${b-3}" width="6" height="6" rx="1.2"/><text x="${a}" y="${b+1.1}">${String(n).padStart(2,'0')}</text></g>`}
@@ -126,7 +126,7 @@ function bvTerminalOverlay(){
 #bv-terminal button:hover{filter:brightness(1.35)}#bv-terminal button:focus-visible{outline:2px solid #fff}
 #bv-terminal footer{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #24484e;padding-top:12px;color:#86abad}
 </style><div class="glas"><header><h2>ASCENSION</h2><span>CRYO-07, Saal A. 17. März 2194</span><span class="lage"></span><span class="elic"></span></header>
-<div class="plan"><svg class="karte" viewBox="-87 -37 118 117">${karte}</svg><div class="wacht"></div><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
+<div class="plan"><svg class="karte" viewBox="-102 -37 133 117">${karte}</svg><div class="wacht"></div><div class="leg"><span class="ok"><i></i>stabil</span><span class="warn"><i></i>auffällig</span><span class="rot"><i></i>kritisch</span><span class="zu"><i></i>gesperrt</span><span class="weg"><i></i>leer</span></div></div>
 <div class="akte"></div><footer><span>Kapsel anklicken oder mit den Pfeiltasten blättern</span><button id="bv-zu" class="still">Terminal verlassen (E)</button></footer></div>`;
   document.body.append(root);
   root.querySelector('#bv-zu').onclick=()=>bvTerminalClose();
@@ -300,7 +300,7 @@ function bvStep(dt){
 
 // Strom allein öffnet das Tor nicht. Erst der Hebel im Generatorraum, dann die Druckschleuse
 const bvTorAuf=()=>!!(HABE.bv_tor||HABE.wach);
-function bvTor(){if(!HABE.kryo||!HABE.bv_frei||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal();if(bwHier())bwSag('SUBJEKT 07-A VERLÄSST DIE ANLAGE. … BITTE BLEIBEN SIE.',6)}
+function bvTor(){if(!HABE.kryo||!HABE.bv_frei||!HABE.tief?.ende||bvTorAuf())return;HABE.bv_tor=true;merke();kaltTorStart();setGoal();if(bwHier())bwSag('SUBJEKT 07-A VERLÄSST DIE ANLAGE. … BITTE BLEIBEN SIE.',6)}
 
 const BV_AGG=[KX+12.3,KY,KZ+32],BV_SCHRANK=[KX,KY,KZ+34];
 const bvTeil=(n,m,p,q)=>{BV.teil[n]=riTeil(BV.teil[n],m,p,q,1)};

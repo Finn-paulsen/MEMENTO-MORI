@@ -9,7 +9,6 @@ const SPR_WACHEN=[
 ['Thorn zahlt doppelt für die Nachtschicht.','Der Letzte hat gesagt, er nimmt lieber halb und schläft.'],
 ['Er klopft nicht, sagen sie.','Wieso sollte er klopfen? Er kommt ja nicht durch die Tür.'],
 ['In Hollenbach standen siebzehn Häuser.','Und heute?','Heute steht da ein Schild.'],
-['Ich hab den Bruder gefragt, wie er so ist.','Und?','Er hat gefragt, ob die Lampe an bleiben darf.'],
 ['Ist doch nur ein Mann mit einem Hammer.','Sag das noch mal lauter. Ich geh so lange da rüber.'],
 ['Bei drei drehen wir uns um. Eins. Zwei.','Zähl langsamer.'],
 ['Was macht Thorn im Bunker?','Er wartet, dass es hell wird.','Es ist Mittag.'],
@@ -68,7 +67,7 @@ function sprStep(dt){if(!running||BENCH)return;
   SPR.pt-=dt;SPR.st-=dt;SPR.rt-=dt;const s=stufeAngst();if(SPR.stufe<0||s<SPR.stufe)SPR.stufe=s;else if(s>SPR.stufe){SPR.stufe=s;if(!ozFremd()){ton('glocke',undefined,0,0,{v:.8,str:0});say('Im Tal nennen sie dich jetzt: '+SPR_STUFE[s]+'.',4)}}
   for(const id in BUNKER){const B=BUNKER[id];if(pl.y<B.h-5&&Math.abs(pl.x-B.x)<36&&Math.abs(pl.z-B.z+12)<32)klang('bunker','l_bunker',undefined,0,0,.5,1,{bus:TA})}
   if(tick%30===9){sprMusik();const frei=!SPR.jetzt&&!SPR.plausch&&funkT<=0&&sayT<=0&&!lines.length&&!DLG&&!KAM.an&&!drive;
-    if(mission===0&&HABE.wach&&!HABE.ruf1&&frei&&SPR.ton['|Er kommt. Macht die Lichter an.']&&(SPR.r1=(SPR.r1||0)+.5)>2){HABE.ruf1=true;funk('„Er kommt. Macht die Lichter an.“',4)}
+    if(mission===8&&!HABE.ruf1&&frei&&SPR.ton['|Er kommt. Macht die Lichter an.']&&(SPR.r1=(SPR.r1||0)+.5)>2){HABE.ruf1=true;funk('„Er kommt. Macht die Lichter an.“',4)}
     else if(frei&&ozFremd()){}
     else if(frei&&SPR.pt<0){const P=sprPaar();if(P){SPR.pt=38+R()*30;sprPlausch(P)}else SPR.pt=2}
     else if(frei&&SPR.st<0){SPR.st=95+R()*60;const c=SITE.city;if(!cityDown&&Math.hypot(pl.x-c.x,pl.z-c.z)<190){const t=SPR_STADT[R()*SPR_STADT.length|0];ton('gong',c.x,c.h+30,c.z,{v:.7,ref:120});spaeter(1.1,()=>{if(!SPR.jetzt)sprich([sprKey('',t)],{ort:()=>[c.x,c.h+30,c.z],ref:110,v:.9})})}}

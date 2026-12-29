@@ -4,10 +4,17 @@ Hinter Kapsel 01 an der westlichen Stirnwand beginnt der Nebentrakt. Die breite 
 
 ## Spielablauf
 
-1. Im Altbau N-07 einschalten. In UG 1 den Ausweis aus der Kontrolle holen. Ein weiterer Druck öffnet die Kameras des Altbaus.
-2. In UG 2 die Archivnummer im Kühlarchiv finden. Für die Rettung zuerst in UG 3 das Kühlbecken öffnen und danach in Kryo B die vier Kapseln stabilisieren.
-3. Im Umspannwerk die Überwachung unterbrechen oder mit einem entfernten schweren Aufprall ablenken. Die Turbinen versorgen den Lastenaufzug nach UG 1.
-4. In UG 4 Speicher 03 lesen. Für die Trennung im Drohnenlabor umschalten. Am Kern zweimal bestätigen. Der Fluchtstollen im Südosten führt direkt ins Freie. Der abgeschaltete Westkern lässt den ursprünglichen Sicherheitskreis des Altbaus intakt.
+Der Flügel ist beim Aufwachen verriegelt. Jedes Schott nennt auf dem Schild, was fehlt. Eine Leitlinie am Boden und die Übersichtstafeln zeigen den nächsten Raum.
+
+1. Das TITAN-Gate verlangt deine Stimme und lehnt ab. Damit geht die Westtür auf.
+2. UG 1, Ausweiskontrolle. Der Ausweis öffnet den Operationssaal.
+3. UG 2, Operationssaal. Die Akte gibt die Quarantäne frei, der Pfleger wacht auf. Er bringt dich zurück ins Bett, wenn er dich erreicht.
+4. Quarantäne, dann Kühlarchiv. Die Blutprobe öffnet das Archiv, die Archivnummer den Abgang nach UG 3.
+5. UG 3, Turbinen. Die Reserve gibt dem Schott nach UG 4 Strom.
+6. UG 4, Speicher 03. Die Aufzeichnung zeigt die sieben Stühle. Danach über ELIC entscheiden und am Kern zweimal bestätigen.
+7. Durch die Schleuse zurück in den Kryosaal. Das TITAN-Gate erkennt deine Stimme.
+
+Schotts, Schilder, Leitlinie und Pfleger stehen in js/west-weg.js, die Modelle in blender/faden.py.
 
 ## Lokale Produktion
 

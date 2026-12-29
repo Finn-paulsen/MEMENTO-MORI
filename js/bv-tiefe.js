@@ -19,7 +19,7 @@ const TIEF_RAUM=[
  ['Unterkünfte','Kantine','Krankenstation','Ausweiskontrolle'],
  ['Kryo B','Operationssaal','Quarantäne','Kühlarchiv'],
  ['Umspannwerk','Kühlbecken','Turbinen','Lastenaufzug'],
- ['Speicher 03','Drohnenlabor','ELIC · Kern','Fluchtstollen']
+ ['Speicher 03','Drohnenlabor','ELIC · Kern','Schleuse']
 ];
 const WEST07={zeit:0,zu:false,ort:-1,licht:null,alarm:0,spur:null};
 const tiefZ=i=>TIEF_Z+(i-1)*48;
@@ -97,7 +97,7 @@ function tiefBau(q){
     }
     for(const j of [-17,0,17]){
       b(-2,9,j,2,9,j,NEONB);
-      for(const n of [-1,1])schild(X+.5,Y+8.8,Z+j+.5,n<0?'n':'s','UG '+(i+1)+'   /   '+TIEF_NAMEN[i],8);
+      for(const n of [-1,1])schild(X+.5,Y+7.85,Z+j+.5,n<0?'n':'s','UG '+(i+1)+'   /   '+TIEF_NAMEN[i],8);
     }
     // Zerstörbarer Kamerasensor mit eigener Sichtprüfung
     b(0,8,2,0,8,2,DGLASS);
@@ -124,8 +124,8 @@ function tiefBau(q){
   // Durchbruch vom Anschluss bis zum Mittelgang
   box(X+5,KY,TIEF_Z+1,X+46,KY+8,TIEF_Z+7,0);
   box(X+40,KY,TIEF_Z-2,X+46,KY+8,TIEF_Z+7,0);
-  schild(KWEST+.06,KY+9.45,KZ+7,'e','WESTFLÜGEL   /   UG 02',9);
   schild(X+44.95,KY+8.4,TIEF_Z,'w','ZUR KRYOHALLE',8);
+  wwBau();
 }
 function tiefFahrt(x,y,z){
   if(hitBox(x+.5,y+.05,z+.5,1.1,6.9)||!solid(x,y-1,z))return say('Ausstieg blockiert.');
@@ -134,8 +134,8 @@ function tiefFahrt(x,y,z){
 }
 function tiefAktion(n){
   const d=tiefDaten();
-  const fund=(k,t)=>{d[k]=k==='ende'?(d.trennen?'aus':'wache'):1;merk(TIEF_RAUM[n>>2][n%4],t);say(t,6);merke()};
-  if(!HABE.kryo&&![0,1,3,7].includes(n))return say('Kein Strom. Starte N-07 östlich der Kryohalle.');
+  const fund=(k,t)=>{const neu=!d[k];d[k]=k==='ende'?(d.trennen?'aus':'wache'):1;merk(TIEF_RAUM[n>>2][n%4],t);say(t,6);merke();if(neu)wwFund(k)};
+  if(!HABE.kryo&&![0,1,3,7].includes(n))return say('Kein Strom.');
   switch(n){
     case 0:return fund('brief','Deine Handschrift am Bettgestell. „Wenn ich wieder aufwache, such die Karte in der Kontrolle.“');
     case 1:return fund('plan','Wartungsplan · Seitengänge hinter den Trennwänden umgehen jedes Schott. Im Süden geht es abwärts.');
@@ -144,15 +144,15 @@ function tiefAktion(n){
       pl.hp=100;return fund('hilfe','Blutung gestillt. Neben dir liegt ein Armband mit deiner Nummer.');
     case 3:
       if(d.karte)return kamera(BV_KAMS);
-      return fund('karte','Dienstausweis 07-A · ausgestellt sechs Jahre vor deiner Geburt. Öffnet das Magazin im Norden. An der Wand gegenüber hängt eine Karte vom Tal. Erneut drücken für Kameras.');
+      return fund('karte','Dienstausweis 07-A · ausgestellt sechs Jahre vor deiner Geburt. Öffnet den OP in UG 2 und das Magazin im Norden. Gegenüber hängt eine Karte vom Tal. Erneut drücken für Kameras.');
     case 4:
       if(!d.kalt)return say('Kryo B läuft heiß. Kühlbecken in UG 3 öffnen.');
       if(d.rettung)return say('Vier stabile Lebenszeichen.');
       tiefSprich(8);return fund('rettung','Vier Kapseln stabilisiert. Am Kern kannst du die Lebenserhaltung an ELIC übergeben.');
-    case 5:return fund('op','OP 12 · Gedächtnis gelöscht. Patient hat die Einwilligung selbst unterschrieben.');
+    case 5:return fund('op','OP 12 · Gedächtnis gelöscht, Stimme entfernt. Der Patient hat selbst unterschrieben. Die Quarantäne ist freigegeben.');
     case 6:
       if(!d.karte)return say('Dienstausweis fehlt. Ausweiskontrolle in UG 1.');
-      tiefSprich(3);return fund('probe','Deine Blutprobe ist mit 07-A beschriftet. Eine zweite, identische Probe mit 07-B.');
+      tiefSprich(3);return fund('probe','Deine Blutprobe ist mit 07-A beschriftet. Eine zweite, identische Probe mit 07-B. Damit öffnet das Kühlarchiv.');
     case 7:return fund('code','Eingekratzt im Eisfach: „03 · Archiv unter dem Umspannwerk. Hör dir die ganze Aufnahme an.“');
     case 8:
       d.still=!d.still;merke();ton('relais');
@@ -161,6 +161,7 @@ function tiefAktion(n){
     case 10:
       if(d.ende==='insel')return say('Reserve verriegelt. Vier Kapseln hängen daran.');
       d.reserve=!d.reserve;merke();ton('energie');
+      if(d.reserve&&!d.auf4){d.auf4=1;merke();setGoal();return say('Die Reserve läuft an. Hinten im Süden fährt das Schott zu UG 4 hoch.',5)}
       return say(d.reserve?'Reserve speist den Lastenaufzug.':'Reserve abgeschaltet.');
     case 11:
       if(!d.reserve)return say('Reserve im Turbinenraum zuschalten.');
@@ -174,22 +175,23 @@ function tiefAktion(n){
       if(!d.band)return say('Zuerst Speicher 03 lesen.');
       d.insel=false;delete d.frage;d.trennen=!d.trennen;merke();return say(d.trennen?'Abschaltung vorgewählt. Am Kern bestätigen.':'Kooperation vorgewählt. Am Kern bestätigen.');
     case 14:
-      if(d.ende)return say('Fluchtstollen im Südosten freigegeben.');
+      if(d.ende)return say('Deine Stimme ist übertragen. Die Schleuse im Südosten führt zurück zur Kryohalle.');
       if(!d.band)return say('Autorisierung fehlt. Lies Speicher 03.');
       if(!d.trennen&&!d.rettung)return say('Kryo B stabilisieren oder im Drohnenlabor Abschaltung wählen.');
       if(d.insel){
         if(!d.reserve)return say('Reserve fehlt. Turbine in UG 3 starten oder Vorwahl im Drohnenlabor ändern.');
         if(d.frage!=='insel'){d.frage='insel';return say('Inselbetrieb bestätigen? Vier Körper bleiben versorgt. Neue Kopien werden gesperrt.',7)}
-        d.ende='insel';if(!HABE.bv_frei)bwFrei();
+        d.ende='insel';wwFund('ende');if(!HABE.bv_frei)bwFrei();
         merk('ECHO · Vier Leben','Die Pumpen laufen unabhängig. Veyrs Aufzeichnung bleibt erhalten. Der Speicher ist schreibgeschützt.');
-        merke();return say('Vier Pulse. Kein neuer Eintrag. Der Fluchtstollen im Südosten ist offen.',7);
+        merke();return say('Vier Pulse. Kein neuer Eintrag. Die Schleuse im Südosten ist offen.',7);
       }
       if(d.frage!==!!d.trennen){d.frage=!!d.trennen;tiefSprich(6);return say(d.trennen?'Noch einmal drücken trennt ELIC dauerhaft.':'Noch einmal drücken übergibt ELIC die Wache.')}
       if(!HABE.bv_frei)bwFrei();
       if(d.trennen){BW.q=BW.q.filter(q=>!q.el);sprStopp()}
       return fund('ende',d.trennen?'Westkern getrennt. Nur die autonome Sicherung im Altbau bleibt aktiv.':'Wache übergeben. Die vier Kapseln bleiben versorgt.');
     case 15:{
-      if(!d.ende)return say('Fluchtstollen gesperrt. Entscheidung am Kern fehlt.');
+      if(!d.ende)return say('Die Schleuse ist gesperrt. Es fehlt die Entscheidung am Kern.');
+      if(!bvTorAuf()){tiefFahrt(KWEST+14,KY,KZ+1);pl.yaw=-Math.PI/2;return say('Zurück in der Kryohalle. Das TITAN-Gate liegt geradeaus.',5)}
       for(let r=0;r<14;r++)for(let a=-r;a<=r;a++){
         const x=TIEF_X+a,z=tiefZ(3)+r;
         for(let y=Math.min(H-9,HM[z*W+x]+4);y>=29;y--){
@@ -211,13 +213,13 @@ function tiefTor(zu){
 }
 function tiefReset(){
   erkStart();
-  mag07Tor(!!HABE.tief?.tor);
+  mag07Tor(!!HABE.tief?.tor);wwReset();
   WEST07.zu=!!V[idx(TIEF_X,11,tiefZ(2)+19)];
   tiefTor(false);Object.assign(WEST07,{ort:-1,zeit:0,alarm:0,spur:null,echo:null,himmel:0});
 }
 function tiefStep(dt){
   if(!WEST07.licht)return;
-  erkStep(dt);
+  erkStep(dt);wwStep(dt);
   const x=pl.x-TIEF_X,i=pl.z>=tiefZ(0)-50&&pl.z<tiefZ(0)-24&&x>=-46&&x<=5?0:Math.floor((pl.z-TIEF_Z+72)/48);
   if(i<0||i>3||Math.abs(x)>62||pl.y>TIEF_Y[i]+7||KRYO.in){
     WEST07.licht[3]=0;WEST07.ort=-1;WEST07.spur=null;WEST07.alarm=0;tiefTor(false);return;
@@ -253,7 +255,7 @@ function tiefStep(dt){
   else if(WEST07.spur&&Math.abs(x)>39){WEST07.spur=null;if(an)tiefSprich(11)}
   const wut=elMiss()+Number(!!d.blind)-2*Number(!!d.rettung);
   WEST07.haltung=d.band?'verzweifelt':wut>=4?'feindlich':wut>=3?'manipulativ':wut>=1?'misstrauisch':'fürsorglich';
-  if(sieht&&i===2&&!d.ende&&!HABE.bv_frei&&(wut>=4||d.wege[2]>=3)&&!d.sperre){
+  if(sieht&&i===2&&!d.ende&&(wut>=4||d.wege[2]>=3)&&!d.sperre){
     d.sperre=1;WEST07.alarm=18;tiefSprich(5);
   }
   tiefTor(an&&!d.ende&&WEST07.alarm>0);

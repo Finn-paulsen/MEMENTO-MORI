@@ -97,7 +97,7 @@ Das Spiel läuft ohne fertige Spiel-Engine und ohne Build-Schritt.
 
 ## Stand
 
-Memento Mori ist in Entwicklung. Der Prolog, zwölf Kapitel und alle gezeigten Orte sind eingebaut. Rechne noch mit Fehlern und Umbauten, denn die Kampagne wurde noch nicht am Stück durchgespielt.
+Memento Mori ist in Entwicklung. Der Prolog, sieben Kapitel und alle gezeigten Orte sind eingebaut. Rechne noch mit Fehlern und Umbauten, denn die Kampagne wurde noch nicht am Stück durchgespielt.
 
 Wie alles angefangen hat, zeigt die [Entwicklungsgeschichte](docs/entwicklung/README.md).
 

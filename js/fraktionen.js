@@ -54,7 +54,7 @@ function ratHilfe(s=talStand()){
  r[0]>=3,
  r[1]>=3&&r[2]>=1&&p['12']>=2,
  r[2]>=3&&r[4]>=1&&p['24']>=2,
- r[3]>=3&&p['03']>=2&&!HABE.nacht_feind&&!HABE.nacht_zu&&mission<9,
+ r[3]>=3&&p['03']>=2&&!HABE.nacht_feind&&!HABE.nacht_zu&&mission<8,
  r[4]>=3&&r[1]>=1&&p['14']>=2]
 }
 const RATBONUS=['Kant · 60 Mark Lieferkredit','Jule · 45 Patronen für die Pistole','Jule · Verbandszeug heilt vollständig','Torwache · freier Zutritt ohne Verzerrer','Voss · 80 Mark aus der Hilfskasse'];

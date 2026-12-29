@@ -222,7 +222,8 @@ function vsTurm(){
   box(240,21,642,246,30,646,0);
   box(235,20,626,251,20,645,STEEL);
   box(237,33,628,249,33,628,NEON);
-  vsSchild(243.5,31.8,644.06,'ARCHIV   /   07',12,5);
+  box(243,31,645,243,34,645,NEON); // Das erste der sieben Lichter sitzt über dem Eingang
+  vsSchild(243.5,28.4,646.06,'ARCHIV   /   07',12,5);
   for(let j=0;j<3;j++){
     const x=237+6*j;
     box(x-2,21,626,x+2,28,626,RUSSB);
@@ -236,11 +237,12 @@ function vsTurm(){
 function vsEnde(i){
   const d=vsD();
   if(d.ende)return say('Das Archiv hat deine Entscheidung registriert.',4);
-  if(!d.strom)return say('Kein Signal aus der Unterstadt. Die Spur beginnt an Zeros Bar in Neonhafen.',6);
-  const k=['namen','verkauf','aus'][i];
-  if(d.vor!==k){d.vor=k;return vsMeldung(null,['Alle Betroffenen erhalten ihre Erinnerungen zurück.','Die Erben kaufen das Archiv für 120 Mark.','Die Leitung verstummt. Niemand erhält eine Kopie.'][i]+' Erneut drücken bestätigt endgültig.')}
-  d.ende=k;if(i===1)GELD.n+=120;vsSignal();
-  vsMeldung('Der siebte Passagier',['Ein Kind nennt zum ersten Mal seinen Namen. Auf Konto 714 bleibt nur eine Null.','120 Mark. Auf der Quittung steht dein nächstes Geburtsdatum.','Im Tal ist es still. Zum ersten Mal hörst du nur deinen eigenen Atem.'][i]);
+  if(!d.strom)return say('Kein Signal aus der Unterstadt. Der Verteiler in der Unterstadt muss zuerst laufen.',6);
+  const k=['namen','verkauf','aus','stuhl'][i];
+  if(d.vor!==k){d.vor=k;return vsMeldung(null,['Alle Betroffenen erhalten ihre Erinnerungen zurück.','Die Erben kaufen das Archiv für 120 Mark.','Die Leitung verstummt. Niemand erhält eine Kopie.','Du setzt dich. Die Sechs gehorchen wieder dir, und keiner fragt mehr, wer du warst.'][i]+' Erneut drücken bestätigt endgültig.')}
+  d.ende=k;if(i===1)GELD.n+=120;
+  vsMeldung('Der siebte Passagier',['Ein Kind nennt zum ersten Mal seinen Namen. Auf Konto 714 bleibt nur eine Null.','120 Mark. Auf der Quittung steht dein nächstes Geburtsdatum.','Im Tal ist es still. Zum ersten Mal hörst du nur deinen eigenen Atem.','Der Bügel klappt herunter. Er ist noch warm.'][i]);
+  fdEnde(k);
 }
 function vsInit(){
   postenInit();
@@ -266,6 +268,7 @@ function vsInit(){
   const el=document.createElement('div');el.id='vsRoute';el.hidden=true;
   el.style.cssText='position:absolute;right:2%;top:24%;width:min(310px,38vw);padding:13px 15px;background:#071317ed;border-left:3px solid #6be4db;color:#ebf4eb;font:600 14px/1.5 Bahnschrift,sans-serif;pointer-events:none;white-space:pre-line';
   $('#hud').append(el);VS07.fenster=el;
+  fdInit();
 }
 function vsZiel(d){
   if(!d.start)return ['Madame Zero · Nachtbar',1261,1516,0];
@@ -304,7 +307,7 @@ function vsStep(dt){
   const dir=['N','NO','O','SO','S','SW','W','NW'][(Math.round(Math.atan2(x-pl.x,pl.z-z)*4/Math.PI)+8)%8];
   el.style.borderColor=vsFarb[i];
   const zeilen=vsTitel.map((n,j)=>(j<i||d.ende?'✓ ':j===i?'→ ':'    ')+n+'   '+vsOrt[j].join(' / '));
-  el.textContent='VESPER    /    '+(d.ende?'ARCHIV GESCHLOSSEN':vsTitel[i].toUpperCase())+'\n'+(d.ende?({namen:'Namen zurückgegeben',verkauf:'Archiv verkauft',aus:'Verbindung getrennt'})[d.ende]:name+'\n'+dir+'   ·   '+Math.round(dist(x,z))+' Voxel')+'\n'+(v.karte?'\n'+zeilen.join('\n')+'\n\nF8   Schließen':'F8   Regionen');
+  el.textContent='VESPER    /    '+(d.ende?'ARCHIV GESCHLOSSEN':vsTitel[i].toUpperCase())+'\n'+(d.ende?({namen:'Namen zurückgegeben',verkauf:'Archiv verkauft',aus:'Verbindung getrennt',stuhl:'Der Stuhl ist besetzt'})[d.ende]:name+'\n'+dir+'   ·   '+Math.round(dist(x,z))+' Voxel')+'\n'+(v.karte?'\n'+zeilen.join('\n')+'\n\nF8   Schließen':'F8   Regionen');
 }
 document.addEventListener('keydown',e=>{
   if(e.code==='F8'&&running&&!e.repeat&&!DLG&&!KRYO.in){e.preventDefault();VS07.karte=!VS07.karte;VS07.zeit=0}
@@ -346,12 +349,11 @@ function vsBild(){
   }
 }
 function vsSignal(){
-  const aus=HABE.vesper?.ende==='aus';
   for(let i=0;i<7;i++){
-    const z=645-i;
-    for(let y=16+i*19;y<=24+i*19;y++){
+    const z=645-i,m=fdLichtMat(i);
+    for(let y=i?16+i*19:31;y<=(i?24+i*19:34);y++){
       const n=idx(243,y,z);
-      if(V[n]===(aus?NEON:DGLASS)){V[n]=aus?DGLASS:NEON;markBox(243,y,z,243,y,z)}
+      if(V[n]!==m&&(V[n]===NEON||V[n]===NEONB||V[n]===DGLASS)){V[n]=m;markBox(243,y,z,243,y,z)}
     }
   }
 }

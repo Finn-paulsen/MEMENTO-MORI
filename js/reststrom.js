@@ -78,7 +78,7 @@ const WEST_PARTITUR=[
  ['Zum ersten Mal Himmel',[12,16,19,null,26,null,23,19],.13]
 ];
 function westMusik(t,m){
-  if(mission!==0||!TB.west_score)return;
+  if(mission!==0&&!WEST07.himmel||!TB.west_score)return;
   const d=HABE.tief;
   if(HABE.wach&&(!WEST07.himmel||t>WEST07.himmel))return;
   const i=HABE.wach?8:KRYO.in?0:BW.d?.m==='jagt'||m>.65?5:BW.alarm||WEST07.alarm>0?4:

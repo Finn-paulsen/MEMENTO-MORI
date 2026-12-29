@@ -3,7 +3,7 @@
 const sperrNeu=n=>({n,i:[],m:[],o:[],tor:[],r:[],zu:null,hart:false}),SPERR={fluss:sperrNeu('fluss'),stadt:sperrNeu('stadt'),grenze:sperrNeu('grenze'),turm:sperrNeu('turm'),minen:[],warn:0,schuss:0,sag:{},t:0};
 const STZ=[697,707,880,885],GRZ=1021,BRUECKEN=[[1,14,0],[298,392,340],[474,556,514],[692,748,722],[768,814,790]];
 const spFrei=()=>kryoTest()||BENCH||wiese||WS.mein||WS.tot;
-const spZu={fluss:()=>mission<2&&!spFrei(),stadt:()=>mission<4&&!spFrei(),grenze:()=>mission<8&&!spFrei(),turm:()=>mission<4&&!spFrei()};
+const spZu={fluss:()=>mission<2&&!spFrei(),stadt:()=>mission<4&&!spFrei(),grenze:()=>(mission<8||mission===8&&!HABE.eden?.liste&&!HABE.vesper?.start)&&!spFrei(),turm:()=>mission<4&&!spFrei()};
 // Die Turmtore bleiben stehen, bis man sie sprengt. Ohne Sprengkiste halten sie allem stand
 const spHart=k=>spZu[k]()&&(k!=='turm'||mission<3),TZ=[322,192,439,309];
 function bauSperren(){const holz=m=>SOFT[m]||m===WOOD||m===BIRCH;
@@ -41,11 +41,6 @@ function spStand(){let neu=false;for(const k of['fluss','stadt','grenze','turm']
     if(!zu||hart||S.zu===false)spSetzen(S,zu);if(S.zu!==zu)neu=true;S.zu=zu;if(S.hart!==hart||hart)spPanzer(S,hart);S.hart=hart}
   // Der Verkehr plant neu, damit niemand gegen ein geschlossenes Tor fährt
   if(neu&&VERK.plan){for(const F of WAGEN.slice())if(F.ki&&F.ki.art==='verkehr'&&F.b.rb&&!(F===akt&&drive))kill(F.b);VERK.plan=false;VERK.R=[];KT.fill(-1e9)}}
-function spMelden(n){if(spFrei()&&n<8)return;const auf=(x,y,z)=>{ton('bunkertuer',x,y,z,{v:1.6,r:.7,ref:220})};
-  if(n===2){auf(663,30,512);talk(['Im Handschuhfach liegt ein Sender für Werksverkehr. Irgendwo am Fluss quietscht Stahl.',5]);spaeter(3,()=>funk('„Die Brücken gehen auf. Wer sitzt da im Truck?“',4))}
-  if(n===3){talk(['Damit bekommst du auch die Tore an Thorns Turm auf. Vier Stück, such dir eins aus.',5]);spaeter(5,()=>funk('„Er hat die Sprengkiste. Macht die Tore am Turm zu! – Die sind zu. – Dann macht sie dicker!“',5))}
-  if(n===4){eitelStill();auf(700,30,720);talk(['Über den Turm liefen alle Befehle. Jetzt weiß in der Stadt keiner mehr, warum die Sperre zu ist. Also machen sie auf.',6]);spaeter(4,()=>funk('„Die Stadtsperre ist weg. Wer hat das befohlen? Hallo?“',4))}
-  if(n===8){auf(1000,40,795);talk(['Die Grenztore hängen am Seewerk. Ohne Thorns Strom stehen beide offen: am Bahnpass und unten am Fluss.',6]);spaeter(4,()=>funk('„Grenztore offen. Der geht jetzt überallhin.“',4))}}
 /* Wer die Sperre umgeht, wird trotzdem bemerkt */
 function spOrt(x,z){if(SPERR.grenze.zu&&(x>GRZ+1||z>GRZ+1))return'grenze';if(SPERR.stadt.zu&&x>STZ[0]+1&&x<STZ[2]&&z>STZ[1]+1&&z<STZ[3])return'stadt';if(SPERR.turm.hart&&x>TZ[0]+2&&x<TZ[2]-1&&z>TZ[1]+2&&z<TZ[3]-1)return'turm';if(SPERR.fluss.zu&&z<GRZ&&x>RX[clamp(z|0,0,GRZ)]+12)return'fluss';return''}
 const SPTX={turm:'Vom Turm aus sehen sie jeden Schritt. Raus aus dem Gelände!',grenze:'Hinter der Mauer schießen sie auf alles. Zurück ins Tal!',stadt:'Scharfschützen auf den Dächern. Raus aus der Stadt!',fluss:'Am Ostufer liegen Schützen. Zurück über den Fluss!'};
@@ -60,5 +55,5 @@ function spStep(dt){if(SPERR.fluss.zu){for(const m of SPERR.minen)if(m.t>0)m.t-=
   nah('fluss',SPERR.fluss.zu&&pl.x<RX[z]&&RX[z]-pl.x<34,'Tore auf den Brücken, Minen im Wasser. Durch kommt nur Thorns eigener Verkehr. Dein Truck fuhr früher für ihn.');
   nah('stadt',SPERR.stadt.zu&&pl.x>STZ[0]-34&&pl.x<STZ[2]+34&&pl.z>STZ[1]-34&&pl.z<STZ[3],'Die Stadt ist zu. Der Befehl dafür kommt über den Turm im Nordwesten.');
   nah('turm',SPERR.turm.hart&&pl.x>TZ[0]-34&&pl.x<TZ[2]+34&&pl.z>TZ[1]-34&&pl.z<TZ[3]+34,'Thorns Turm. Die Tore lachen über deinen Hammer. Drüben im Steinbruch lagert Sprengstoff.');
-  nah('grenze',SPERR.grenze.zu&&(pl.x>GRZ-60||pl.z>GRZ-60),'Thorns Grenzmauer. Die Tore hängen am Strom vom Seewerk.')}
+  nah('grenze',SPERR.grenze.zu&&(pl.x>GRZ-60||pl.z>GRZ-60),'Die Grenzmauer. Die Tore gehen nur mit einem Namen auf der Liste auf. Der Hirte in Eden führt sie.')}
 function spBild(){if(!RI.vao||!SPERR.fluss.zu)return;for(const m of SPERR.minen){const dx=m.x-cx0,dz=m.z-cz0;if(m.t>0||dx*dx+dz*dz>32400)continue;const t=performance.now()*.001+m.p,a=m.p,b=Math.sin(t*.9)*.09;m.b=riTeil(m.b,'mine',[m.x,WL-.55+Math.sin(t*1.3)*.22,m.z],qmul([0,Math.sin(a/2),0,Math.cos(a/2)],[b,0,0,1]),1.15)}}

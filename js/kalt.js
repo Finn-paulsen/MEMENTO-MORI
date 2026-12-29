@@ -16,7 +16,7 @@ function kaltBau(){
  pult('knopf','foerder32','Förderkorb nach unten',KFX,KY+22.7,KFZ+4.47,'n',{kurz:'Abwärts',c:[1,.63,.1],sperr:()=>KALT.fahrt?'Korb in Fahrt.':'',f:()=>kaltFahrt(0)});
  tafel(KFX,KY+24.9,KFZ+4.44,'n',6.6,1,'03    /    MASCHINENRAUM',{at:-1,bg:'#243038',fg:'#ffda7a',e:.65,weit:50});
  // Links neben dem Tor. Nach rechts rollt die Scheibe weg.
- pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?HABE.bv_frei?'':'„Subjekt 07-A verbleibt in der Anlage.“ Protokoll 07 hält das Tor zu. Aufheben kann man es im Sicherheitsraum.':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
+ pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?HABE.bv_frei?'':'„Subjekt 07-A verbleibt in der Anlage.“ Protokoll 07 hält das Tor zu. Aufheben kann man es im Sicherheitsraum.':'Die Druckschleuse wartet auf Notstrom.',f:wwTor});
  LICHTM.push([KX+15,KY+6,KZ,12,.87,.61,.35])
 }
 function kaltReset(){KALT.schleuse=0;setz("bunkerraus",HABE.auf_stollen?1:0);Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:pl.y>KY+12,y:pl.y>KY+12?18:0})}

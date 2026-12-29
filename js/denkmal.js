@@ -36,9 +36,9 @@ function eitelSeil(c){const s=EITEL.st;if(!s||c[0]<s[0]-1||c[0]>s[0]+19||c[2]<s[
 // Kippt um die Fußkante in Zugrichtung
 function eitelKipp(b,x,z){const l=Math.hypot(x,z)||1,w=.95,h=b.p[1]-EITEL.st[1]-10;x/=l;z/=l;b.rb.setTranslation({x:b.p[0],y:b.p[1]+.6,z:b.p[2]},true);b.rb.setAngvel({x:z*w,y:0,z:-x*w},true);b.rb.setLinvel({x:x*w*h,y:1,z:z*w*h},true);ton('bruch_metall',...b.p,{v:1.2,r:.5,ref:120})}
 const eitelMast=()=>{const m=EITEL.mast;if(!m)return false;let n=0;for(let i=3;i<7;i++)if(V[m[i]]===FAHRW)n++;return n>1};
-const eitelTon=()=>mission<4&&eitelMast();
+const eitelTon=()=>mission<9&&eitelMast();
 // Wer spricht gerade als Thorn? Erst er selbst, später seine Stimme in der Maschine
-const thornDa=()=>krahl&&krahl.hp>0&&mission<6&&!HABE.krahlweg||typeof geistWach==='function'&&geistWach();
+const thornDa=()=>krahl&&krahl.hp>0&&mission<9&&!HABE.krahlweg||typeof geistWach==='function'&&geistWach();
 /* -------------------------------------------------------------------- Ablauf */
 function eitelWeg(e){EITEL.n++;if(EITEL.start<0)return;RUF.angst+=e.art==='statue'?8:.5;const nah=Math.hypot(e.x-pl.x,e.z-pl.z)<220;
   if(e.art==='statue'){ton('glocke',e.x,e.y,e.z,{v:1.4,r:.6,ref:160});HABE.statue=true;merke();merk('Thorn in Bronze','Er liegt jetzt. Er zeigt immer noch auf jemanden.');spaeter(2.6,()=>thornDa()?funk('„Der Bildhauer hat zwei Jahre gebraucht. Sie hatten wohl gerade nichts vor.“',6):say('Thorn liegt auf dem Gesicht. Endlich hört er jemandem zu.',5));return}

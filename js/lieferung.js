@@ -77,7 +77,7 @@ function lieferRoute(g){
 }
 function lieferText(g){
  const d=revD(g),[ok,weg]=lieferRoute(g);
- return (ok?'Versorgt · ':'Unterbrochen · ')+weg+(d?.lager?' · Kiste am Schild':g.bote?' · Bote unterwegs':d?.lieferung===mission?' · Abgeholt':'')
+ return (ok?'Versorgt · ':'Unterbrochen · ')+weg+(d?.lager?' · Kiste am Schild':g.bote?' · Bote unterwegs':d?.lieferung===fdSchicht()?' · Abgeholt':'')
 }
 function lieferStatus(g){
  const d=revD(g);
@@ -94,9 +94,9 @@ function lieferAktion(g,aus){
    if(aus){
      const s=revSach(g);
      revBestand(g);
-     s.aus=(1<<g.wache.length)-1;s.frei=true;s.angriff=mission;s.hilfe=3;
+     s.aus=(1<<g.wache.length)-1;s.frei=true;s.angriff=fdSchicht();s.hilfe=3;
      if(!s.gewonnen){
-       s.gewonnen=true;s.lager=true;s.lieferung=mission;
+       s.gewonnen=true;s.lager=true;s.lieferung=fdSchicht();
        merk('Außenposten · '+g.name,'Die Schicht übernimmt. Am Schild liegt der erste Vorrat. Weitere Lieferungen hängen vom Versorgungsweg ab.')
      }
      wachStumm(g.anlage);revGruppe(g,true,s.hilfe);merke();
@@ -104,7 +104,7 @@ function lieferAktion(g,aus){
    }
    return 'Posten an '+TALRAT[g.f]+' übergeben'
  }
- if(!d.lager)return d.boteTot===mission?'Bote ausgefallen · nächste Schicht abwarten':lieferText(g);
+ if(!d.lager)return d.boteTot===fdSchicht()?'Bote ausgefallen · nächste Schicht abwarten':lieferText(g);
  if(aus){
    d.lager=false;pl.hp=Math.min(100,pl.hp+40);
    for(const i of [1,3,4])if(pl.has[i])vor[i]=Math.min(VORR[i],vor[i]+[0,24,0,18,8][i]);
@@ -126,8 +126,8 @@ function lieferLage(g){
  }
  if(d.sturm)return;
  const [ok]=lieferRoute(g);
- if(mission>d.angriff){
-   d.angriff=mission;
+ if(fdSchicht()>d.angriff){
+   d.angriff=fdSchicht();
    const s=talStand();
    if(s.p['0'+g.f]<2&&s.r[0]<3){
      d.sturm=ok?3:7;
@@ -137,7 +137,7 @@ function lieferLage(g){
    }
    merke();if(d.sturm)return
  }
- if(ok&&!d.lager&&mission>d.lieferung&&d.boteTot!==mission&&!g.bote){
+ if(ok&&!d.lager&&fdSchicht()>d.lieferung&&d.boteTot!==fdSchicht()&&!g.bote){
    const [x,z,y]=g.weg[2];
    if(!firm(x,Math.floor(y)-1,z)||hitBox(x,y,z,1.3,7))return;
    g.bote=neuerFoe('ziv',x,z,6,{y,ziv:true,bote:true,streife:true,bezirk:g.k,coat:[.73,.41,.09],ves:[.38,.21,.08]})

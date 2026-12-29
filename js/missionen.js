@@ -99,7 +99,7 @@ function missJournal(){
     add(active.titel,'b');add(active.beschreibung);
     add('Aktiv','b');add(active.objective());
     add(d.konsequenz||'Keine Entscheidung abgeschlossen.','span');
-  }else add('Keine aktive Mission.');
+  }else fdJournal(add);
   add('Abgeschlossen','b');
   for(const m of MISSIONS.defs)if(d.done[m.id])add(m.titel);
   add('Fehlgeschlagen','b');
