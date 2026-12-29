@@ -7,7 +7,7 @@ sys.argv=['bunker.py','',str(Path(__file__).parent/'arbeit-bunker')]
 exec(src[:src.index('for e in Z:')])
 L.clear();ROLLE['anlage']=('Hedda',.86,.86)
 wacht=(R/'js/bv-wacht.js').read_text(encoding='utf8')
-for t in re.findall(r"bwSag\('([^']+)'",wacht)+re.findall(r"bwSag\('([^']+)'",(R/'js/blackveil-prologue.js').read_text(encoding='utf8'))+re.findall(r"bwSag\('([^']+)'",(R/'js/bv-energie.js').read_text(encoding='utf8')):
+for t in re.findall(r"bwSag\('([^']+)'",wacht)+re.findall(r"bwSag\('([^']+)'",(R/'js/blackveil-prologue.js').read_text(encoding='utf8'))+re.findall(r"bwSag\('([^']+)'",(R/'js/bv-energie.js').read_text(encoding='utf8'))+re.findall(r"bwSag\('([^']+)'",(R/'js/bv-technik.js').read_text(encoding='utf8')):
     s=t.replace('07-A','null sieben A').replace('07-D','null sieben D').replace('07','null sieben').replace('TITAN-GATE','Titan Geht').replace('SABLE','Säibel')
     dazu('|'+t,t,'anlage','laut',sprich=s)
 # WRAITHs Aufzeichnung und Dr. Veyr

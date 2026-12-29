@@ -1,7 +1,8 @@
 """Kryoanlage 07: Druckschleuse, Aggregat, Terminal, Schränke. Maße in Spielvoxeln, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -- titanrahmen|titantuer|titanrad|aggregat|schwungrad|terminal|schaltschrank|spind|kiste|tank|wartungstor|wache|drehstuhl|waffengitter|aktenschrank|
    platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel|
-   steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter|schott|sprechstelle|elauge|elhalter
+   steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter|schott|sprechstelle|elauge|elhalter|
+   druckstelle|druckstellek|kuehlrohre|lichtkasten|lichtkastenk|hydraulik|hydraulikk|elaugek
 Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet in bvBild (js/blackveil-prologue.js)."""
 import sys,math
 from pathlib import Path
@@ -381,6 +382,85 @@ if TYP=='elhalter':
     for x in(-.55,.55):
         for z in(-.55,.55):stab(0,hell,(x,-.14,z),(x,-.24,z),.08,.07,6)
     rohr(0,gummi,[(.3,-.05,.3),(.5,-.5,.35),(.95,-.95,.25),(1.05,-1.5,.1)],.05,8)
+if TYP in('druckstelle','druckstellek'):
+    # Rohrschelle mit Prüfstutzen am Kühlrohr. Rohr läuft entlang x, Achse in (0,0,0), Rohrradius .34. Mit k: aufgeplatzt
+    k=TYP[-1]=='k'
+    def ring(m,x0,x1,r,f=.08):
+        ob=dz(m,0,0,[(x0,.3),(x0,r-f),(x0+f,r),(x1-f,r),(x1,r-f),(x1,.3)],32);ob.rotation_euler=(0,0,pi/2);return ob
+    for a in(-1,1):
+        ring(dk,*sorted((a*.95,a*1.25)),.62)
+        for i in range(8):
+            q=2*pi*i/8+.2;stab(0,hell,(a*1.24,.5*cos(q),.5*sin(q)),(a*1.36,.5*cos(q),.5*sin(q)),.07,.06,6)
+    if not k:
+        ring(gb,-.92,.92,.5,.05)
+        for x in(-.6,0,.6):ring(tin,x-.11,x+.11,.515,.01)
+        stab(0,hell,(0,-.45,0),(0,-.8,0),.2,.2,12);stab(0,rt,(0,-.78,0),(0,-.98,0),.3,.26,14);ring(lc,-.93,-.86,.53,.01);ring(lc,.86,.93,.53,.01)
+    else:
+        ring(gb,-.92,-.55,.5,.05);ring(gb,.62,.92,.5,.05);ring(tin,-.56,-.48,.44,.02);ring(tin,.54,.63,.44,.02)
+        # Aufgebogenes Blech, oben hält es noch
+        huelle(0,dk,[[(x,.36,-.28),(x,.36,.28),(x,.43,.28),(x,.43,-.28)] for x in(-.5,.56)],False)
+        for q,l,b,o in((-.5,.95,.24,.25),(.7,.75,.2,-.2),(2.3,1.05,.22,.1),(3.6,.8,.26,-.1)):
+            c,e=cos(q),sin(q);P=lambda r,x:(x,-r*abs(c)*.9-.1,r*e);huelle(0,hell,[[P(.4,o-b),P(.4,o+b),P(.46,o+b),P(.46,o-b)],[P(l,o*2.4-b*.35),P(l,o*2.4+b*.35),P(l+.05,o*2.4+b*.35),P(l+.05,o*2.4-b*.35)]],False)
+        for i in range(11):
+            x=-.95+i*.19;h=.28+.3*abs(sin(i*2.3));stab(0,ws,(x,-.42,.12*sin(i*1.7)),(x,-.42-h,.12*sin(i*1.7)),.07,.012,6)
+if TYP=='kuehlrohre':
+    # Kühlverteiler an der Wand (z 0), 7.6 breit. Drei Stränge bei x -2.3, 0, 2.3, Handräder bei y 4.8, z -1.75. Uhr bei y 8
+    quader(0,gr,-3.8,3.8,1.4,9.3,-.18,0,.06)
+    for y in(1.6,9.1):
+        for x in(-3.55,3.55):stab(0,hell,(x,y,-.16),(x,y,-.28),.12,.1,6)
+    stab(0,bl,(-3.6,2.2,-.75),(3.6,2.2,-.75),.5,.5,20)
+    for a in(-1,1):stab(0,dk,(a*3.45,2.2,-.75),(a*3.75,2.2,-.75),.68,.68,20)
+    for x in(-2.3,0,2.3):
+        rohr(0,bl,[(x,2.3,-.75),(x,3.4,-.75),(x,4.1,-.75)],.36,14)
+        rohr(0,bl,[(x,5.5,-.75),(x,6.4,-.75),(x*1.0,6.9,-.75)] if x else [(0,5.5,-.75),(0,6.0,-.75),(0,6.5,-.75)],.36,14)
+        for y in(3.0,4.0,5.6):stab(0,dk,(x,y-.13,-.75),(x,y+.13,-.75),.56,.56,18)
+        dz(gr,x,4.8,[(-1.3,.001),(-1.3,.42),(-1.1,.7),(-.4,.7),(-.25,.42),(-.25,.001)],26);stab(0,hell,(x,4.8,-1.25),(x,4.8,-1.8),.14,.14,10)
+        quader(0,ws,x-1.05,x+1.05,3.05,3.5,-1.34,-1.28,.02);stab(0,dk,(x,3.28,-1.3),(x,3.28,-1.0),.1,.1,8)
+    for a in(-1,1):rohr(0,bl,[(a*2.3,6.7,-.75),(a*2.3,8.4,-.75),(a*2.3,10.6,-.75)],.36,14);stab(0,dk,(a*2.3,8.9,-.75),(a*2.3,9.2,-.75),.56,.56,18)
+    rohr(0,bl,[(0,6.3,-.75),(0,6.7,-.7),(0,7.2,-.45)],.3,12)
+    dz(hell,0,8.0,[(-.75,.98),(-.75,1.1),(-.5,1.2),(-.1,1.2),(-.1,.9),(-.6,.9)],40);dz(dk,0,8.0,[(-.58,.001),(-.58,.95),(-.3,.95),(-.3,.001)],32)
+    for x,t in((-2.3,'WEST'),(0,'MITTE'),(2.3,'OST')):schrift(0,tin,t,(x,3.27,-1.35),.34,'v',.01)
+    quader(0,gb,-1.75,1.75,9.45,10.05,-.2,-.1,0);schrift(0,tin,'KÜHLVERTEILER',(0,9.75,-.21),.4,'v',.01)
+if TYP in('lichtkasten','lichtkastenk'):
+    # Lichtverteiler an der Wand (z 0), 3 breit, y 3 bis 7.4. Mit k: Tür verbogen, Klemmen verbrannt
+    k=TYP[-1]=='k'
+    quader(0,gr,-1.5,1.5,3.0,7.4,-.55,0,.08);quader(0,tin if k else dk,-1.32,1.32,3.18,7.22,-.6,-.5,.02)
+    for x in(-.9,-.3,.3,.9):rohr(0,gummi,[(x,7.3,-.28),(x,8.4,-.28),(x,10.6,-.28)],.1,8)
+    if not k:
+        quader(0,gr,-1.38,1.38,3.12,7.28,-.72,-.58,.06);quader(0,gb,-.95,.95,5.9,6.6,-.78,-.7,.02);schrift(0,tin,'LICHT',(0,6.25,-.79),.46,'v',.01)
+        huelle(0,gb,[[(-.42,4.2,z),(.42,4.2,z),(0,5.0,z)] for z in(-.78,-.7)],False);huelle(0,tin,[[(.06,4.85,z),(-.14,4.52,z),(.0,4.52,z),(-.08,4.27,z),(.14,4.6,z),(.0,4.6,z)] for z in(-.8,-.76)],False)
+        quader(0,dk,1.08,1.24,4.9,5.6,-.86,-.7,.03)
+        for y in(3.6,6.8):stab(0,hell,(-1.42,y-.2,-.66),(-1.42,y+.2,-.66),.08,.08,8)
+        quader(0,la,-.85,-.55,3.45,3.65,-.78,-.7,.01);quader(0,la,.55,.85,3.45,3.65,-.78,-.7,.01)
+    else:
+        # Tür hängt schief an der unteren Angel
+        T=lambda u,v,w:(-1.42-u*.82-w*.2,3.2+v*.95-u*.42,-.62-u*1.35+w*.55)
+        huelle(0,gr,[[T(0,0,w),T(1.7,0,w),T(1.6,3.9,w),T(0,3.9,w)] for w in(0,.18)],False)
+        for x in(-.9,-.3,.3,.9):
+            quader(0,dk,x-.2,x+.2,4.3,5.9,-.78,-.58,.03);quader(0,ku,x-.09,x+.09,5.9,6.2,-.72,-.6,.01)
+        for x,a in((-.8,-.5),(-.25,.3),(.35,-.2),(.85,.5)):
+            rohr(0,gummi,[(x,7.0,-.62),(x+a*.3,6.3,-1.0),(x+a,5.4,-1.25)],.07,7);stab(0,ku,(x+a,5.42,-1.25),(x+a*1.15,5.15,-1.3),.045,.02,6)
+        for i in range(9):
+            q=2*pi*i/9;stab(0,tin,(.1,5.0,-.61),(.1+1.15*cos(q),5.0+1.5*sin(q),-.6),.3,.03,6)
+if TYP in('hydraulik','hydraulikk'):
+    # Zylinder, der das Schott hebt. Wand bei z 0, y .6 bis 9.6. hydraulikk: Schlauch abgerissen
+    k=TYP=='hydraulikk'
+    for y in(1.0,6.4):quader(0,dk,-.75,.75,y-.3,y+.3,-.95,0,.06)
+    stab(0,gr,(0,.7,-.62),(0,6.7,-.62),.5,.5,24);stab(0,gb,(0,3.0,-.62),(0,3.7,-.62),.53,.53,24);stab(0,hell,(0,6.7,-.62),(0,9.5,-.62),.2,.2,16);quader(0,dk,-.4,.4,9.3,9.8,-.95,0,.06)
+    stab(0,dk,(0,.6,-.62),(0,.9,-.62),.6,.6,24);stab(0,dk,(0,6.55,-.62),(0,6.85,-.62),.6,.6,24)
+    schrift(0,tin,'HYDRAULIK',(0,5.4,-1.14),.3,'v',.01)
+    stab(0,ku,(0,2.0,-1.0),(0,2.0,-1.35),.16,.16,10);stab(0,ku,(.0,8.0,-.1),(.95,8.0,-.35),.12,.12,10)
+    if not k:rohr(0,rt,[(0,2.0,-1.3),(.35,2.1,-1.75),(.95,3.2,-1.6),(1.05,5.0,-1.1),(.95,7.0,-.7),(.95,8.0,-.35)],.17,10)
+    else:
+        rohr(0,rt,[(0,2.0,-1.3),(.2,1.8,-1.65),(.5,1.2,-1.75),(.75,.35,-1.7)],.17,10);rohr(0,rt,[(.95,8.0,-.35),(1.0,7.0,-.7),(1.1,5.9,-1.0),(1.5,5.2,-1.2)],.17,10)
+        quader(0,oel,-.9,1.7,.01,.05,-2.6,-.3,.01);quader(0,oel,-.2,.2,.05,1.9,-1.14,-1.1,.01)
+if TYP=='elaugek':
+    # Zerschossenes Kugelauge, dieselben Maße wie elauge
+    dz(gr,0,0,[(-.5,.42),(-.45,.6),(-.35,.7),(0,.78),(.35,.7),(.62,.47),(.75,.2),(.78,.001),(-.2,.001)],40);dz(tin,0,0,[(-.46,.001),(-.46,.44),(-.2,.44),(-.2,.001)],32)
+    for i in range(9):
+        q=2*pi*i/9+.2*sin(i*3);r=.3+.16*abs(sin(i*2.1));huelle(0,dk if i%3 else lc,[[(.52*cos(q-.2),.52*sin(q-.2),z),(.52*cos(q+.2),.52*sin(q+.2),z),(r*cos(q),r*sin(q),z-.12)] for z in(-.55,-.5)],False)
+    for a,b,c in((.2,-.5,-1.2),(-.25,-.7,-1.0),(.05,-.9,-.8)):rohr(0,gummi,[(a*.3,-.1,-.4),(a,b*.5,c),(a*1.3,b,c*.8)],.05,6);stab(0,ku,(a*1.3,b,c*.8),(a*1.4,b-.15,c*.78),.035,.01,6)
+    for s in(-1,1):stab(0,hell,(s*.74,0,0),(s*.9,0,0),.16,.13,14)
 if TYP=='sicherkasten':
     # Offener Sicherungskasten, Mitte ist die Patrone, Wand bei z 0
     quader(0,gr,-1.0,1.0,-1.3,1.3,-.12,0,.04)

@@ -71,7 +71,7 @@ function bwModus(e,m){if(e.m===m)return;const alt=e.m;e.m=m;e.mt=0;BW.alarm=m===
 const bwWeite=()=>(LAMPE.u[3]>0?64:HABE.bv_licht?42:26)*elBlick();
 function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=pl.eye-1-(e.y+3.8),unten=pl.y<KY+9;e.mt+=dt;e.a+=dt;e.cool-=dt;
   if((tick+3)%6===0){const L=Math.hypot(l,hoch)||1,c=(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz)/(l||1);
-    e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1);
+    e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1)&&!tkDampf(e.x,e.z,pl.x,pl.z);
     // Rennen und Schüsse hört sie auch von hinten
     if(e.m==='streife'&&unten&&(l<30&&Math.hypot(pl.vx,pl.vz)>24||e.alert>0)){e.alert=0;e.lk=[pl.x,0,pl.z];bwModus(e,'sucht');ton('geraet',e.x,e.y,e.z,{v:.8,r:1.2,ref:40})}}
   if(e.see){e.lk=[pl.x,0,pl.z];e.weg=0;e.sus+=dt*clamp(2.1-l/bwWeite()*1.5,.5,2);if((e.piep=(e.piep||0)-dt)<=0&&e.m!=='jagt'){e.piep=.42-Math.min(.3,e.sus*.3);ton('geraet',e.x,e.y+4,e.z,{v:.7,r:1.5+e.sus*.6,ref:40,min:.05})}}else{e.sus=Math.max(0,e.sus-dt*.4);e.weg=(e.weg||0)+dt}

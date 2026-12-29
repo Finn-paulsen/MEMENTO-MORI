@@ -11,7 +11,7 @@ const EL_TUER=[KX+6,KY,KZ-16,KX+11,KY+8,KZ-16],EL_SP=[KX+14.1,KY+5,KZ-14];
 const EL_AUGEN=[[KX-63.5,KY+10,KZ+.5],[KX-39.5,KY+10,KZ+.5],[KX+3,KY+11,KZ-5],[KX+9,KY+11,KZ+21],[KX-14.5,KY+11,KZ+29],[KX+3,KY+11,KZ-19.5]];
 /* ----------------------------------------------------------- Gemeinsamer Zustand */
 // Misstrauen ergibt sich allein aus dem, was du getan hast
-function elMiss(){const H=HABE;return(H.bv_sich==='nische'?1:0)+({schuss:2,falle:2,konsole:1}[H.bv_los]||0)+(H.bv_video?1:0)+({gestemmt:2,ausweis:2}[H.el_schott]||0)+(H.el_nein?1:0)+(H.el_19?1:0)-(H.el_hand?3:0)-(H.bv_med&&H.kryo?1:0)}
+function elMiss(){const H=HABE;return(H.bv_sich==='nische'?1:0)+({schuss:2,falle:2,konsole:1}[H.bv_los]||0)+(H.bv_video?1:0)+({gestemmt:2,ausweis:2}[H.el_schott]||0)+(H.el_nein?1:0)+(H.el_19?1:0)+(tkBlind()?1:0)+(tkBlind()>3?1:0)+(tkHyd()?1:0)-(H.el_hand?3:0)-(H.bv_med&&H.kryo?1:0)}
 const elHaltung=()=>{const m=elMiss();return m>=4?'feindlich':m>=2?'misstrauisch':'hilfsbereit'};
 function bzLesen(){const H=HABE,an=k=>H.kryo&&H[k]?'an':'aus';return{
   generator:H.kryo?'aktiv':H.bv_drin&&H.bv_kuehl?'bereit':'beschädigt',
@@ -19,7 +19,7 @@ function bzLesen(){const H=HABE,an=k=>H.kryo&&H[k]?'an':'aus';return{
   licht:an('bv_licht'),medizin:an('bv_med'),
   drohne:H.bv_los?'aus':!BW.d?'keine':BW.d.m==='jagt'?'jagt':'wacht',
   schott:H.el_schott==='zu'?enSecu()?'zu':'stromlos':'offen',
-  elic:elHaltung(),
+  elic:elHaltung(),kuehlung:tkKuehl(),
   kapsel12:!H.bv_veyr?'unbekannt':enMed()?'wach':'schwach',
   tor:bvTorAuf()?'offen':H.bv_frei&&H.kryo?'bereit':'verriegelt',
   spieler:pl.hp<45?'verletzt':pl.has[3]?'bewaffnet':'unbewaffnet'}}
@@ -34,7 +34,7 @@ const EL_REGEL=[
  {id:'falle',wenn:n=>HABE.bv_sich==='falle'&&n.generator!=='aktiv',text:'Die Entladeschleuse war zu Ihrem Schutz. Ich hoffe, Sie brauchen sie nicht.'},
  {id:'pumpe',wenn:n=>HABE.bv_pumpe&&n.generator!=='aktiv'&&enPumpe(pl.x,pl.z),text:'Im Pumpenraum sehe ich Sie nicht. Bitte kommen Sie wieder heraus.'},
  {id:'strom',wenn:n=>n.generator==='aktiv'&&(n.drohne!=='keine'||BW.gesagt.schlaf),immer:1,text:'Danke für den Strom. Jetzt sehe ich Sie sehr viel besser.'},
- {id:'dunkel',wenn:(n,a)=>a.licht==='an'&&n.licht==='aus'&&!EL.selbst,text:'Im Dunkeln sehe ich Sie schlechter. Die Wacheinheit auch. Das wissen Sie, oder?'},
+ {id:'dunkel',wenn:(n,a)=>a.licht==='an'&&n.licht==='aus'&&!EL.selbst&&!tkLicht(),text:'Im Dunkeln sehe ich Sie schlechter. Die Wacheinheit auch. Das wissen Sie, oder?'},
  {id:'medizin',wenn:n=>n.medizin==='an'&&n.tor!=='offen',text:'Kapsel zwölf wird versorgt. Glauben Sie Doktor Veyr nicht jedes Wort.'},
  {id:'haende',wenn:(n,a)=>a.sicherheit!=='aus'&&n.sicherheit==='aus',text:'Sie nehmen mir die Hände weg. Das ist unhöflich.'},
  {id:'zu',wenn:n=>n.schott==='zu',immer:2,text:'Dieser Raum ist nicht für Sie freigegeben. Sprechen Sie mit mir. Die Sprechstelle ist rechts neben der Tür.'},
@@ -47,6 +47,12 @@ const EL_REGEL=[
  {id:'feind',wenn:n=>n.elic==='feindlich'&&n.generator==='aktiv'&&n.tor==='verriegelt',immer:1,text:'Ich habe Sie hundertfünfzehn Jahre lang beschützt. Dann eben im Dunkeln.',f:elLichtAus},
  {id:'frei',wenn:n=>HABE.bv_frei&&n.tor==='bereit',immer:1,
    text:'Zwei Anweisungen, hundertfünfzehn Jahre. Und Sie legen einfach einen Hebel um.'},
+ {id:'auge',wenn:()=>tkBlind()>0,immer:1,text:'Das war eines meiner Augen. Ich habe noch andere.'},
+ {id:'blind',wenn:()=>tkBlind()>3,immer:1,text:'Jetzt sehe ich fast nichts mehr. Hören kann ich Sie trotzdem.'},
+ {id:'leck',wenn:n=>n.kuehlung==='leck',immer:1,text:'Das Kühlmittel war für Menschen bestimmt. Bitte drehen Sie es wieder ab.'},
+ {id:'heiss',wenn:n=>n.kuehlung==='kritisch',immer:1,text:'Das Aggregat ist zu heiß. Ich musste etwas abschalten. Ich habe nicht die Kapseln gewählt.'},
+ {id:'verteiler',wenn:()=>tkLicht()&&HABE.kryo&&!HABE.bv_frei,immer:1,text:'Jetzt sehen wir beide schlechter. War das der Plan?'},
+ {id:'oel',wenn:()=>tkHyd()&&HABE.kryo,immer:1,text:'Das Schott gehorcht mir nicht mehr. Ich nehme an, das war Absicht.'},
  {id:'still',wenn:n=>EL.still>40&&n.generator==='aktiv',text:'Sie stehen seit einer Weile still. Das kann ich auch gut.'}];
 // Von ELIC wartet höchstens eine Nebenbemerkung. Wichtiges verdrängt sie, Eiliges unterbricht ELIC sogar
 function elSag(t,wert=1){if(wert)BW.q=BW.q.filter(q=>q.el!==1);const q={t:'ELIC: „'+t+'“',s:Math.max(4,t.length*.075),el:wert?2:1};if(wert>1){BW.q.unshift(q);BW.pause=.2;if(BW.jetztEl&&funkT>0){funkT=.05;sprStopp()}}else BW.q.push(q)}
@@ -61,7 +67,7 @@ function elHaelt(e){if(!DLG||DLG.id!=='elic'||e.m==='heim'||e.m==='raus')return;
 /* ------------------------------------------------------------------------ Bauen */
 function elBau(){const Y=KY,still={zahlen:1,schild:{}};
   const s=pult('knopf','bv_elic','Sprechstelle, ELIC',EL_SP[0],Y+5,KZ-13.4,'s',{...still,sperr:()=>!HABE.kryo?'Die Platte ist kalt. Ohne Strom spricht hier niemand.':!enSecu()?'Dunkel. Die Sprechstelle hängt am Stromkreis Sicherheit.':'',f:()=>rede('elic')});s.at=idx(KX+14,Y+5,KZ-15);
-  const t=pult('knopf','bv_schott','Schott hochstemmen',KX+9,Y+3.4,KZ-14.2,'s',{...still,sperr:()=>enSecu()?'Die Motoren drücken dagegen. Solange der Stromkreis Sicherheit läuft, bewegt sich hier nichts.':'',f:elStemmen});t.at=idx(KX+9,Y-1,KZ-14);t.weg=true;
+  const t=pult('knopf','bv_schott','Schott hochstemmen',KX+9,Y+3.4,KZ-14.2,'s',{...still,sperr:()=>enSecu()&&!tkHyd()?'Die Motoren drücken dagegen. Solange der Stromkreis Sicherheit läuft, bewegt sich hier nichts.':'',f:elStemmen});t.at=idx(KX+9,Y-1,KZ-14);t.weg=true;
   tafel(EL_SP[0],Y+7.45,KZ-13.52,'s',1.9,.62,elWelle,{at:-1,weit:35,e:1.1,px:90,neu:90})}
 function elStand(){Object.assign(EL,{alt:null,uhr:HABE.el_s&&HABE.el_s.wach?20:0,gas:0,gasAn:0,still:0,stoss:0,selbst:0,hub:HABE.el_schott==='zu'?0:1});elSchottSetz();elSchleier(0)}
 function elSchottSetz(){const zu=HABE.el_schott==='zu',q=PZ.find(r=>r.kryo&&r.x0===KWEST-3),t=EL_TUER;if(!!V[idx(t[0]+2,t[1]+2,t[2])]!==zu){box(...t,zu?STEEL:0);markBox(...t)}if(q)pzMark(q,...t,zu?1:0);const p=pu('bv_schott');if(p)p.weg=!zu}
@@ -123,9 +129,9 @@ function elLinse(x,y,z,q,g,c,e){const v=qrot(q,0,0,-.05);for(let r=0;r<4;r++){co
 function elBild(){const t=performance.now()*.001,an=HABE.kryo,c=EL_FARBE[elHaltung()],n0=performance.now(),dt=Math.min(.1,(n0-(EL.bz||n0))/1000);EL.bz=n0;
   if(EL.hub<1&&cz0<KZ+16)bvTeil('schott','schott',[KX+9,KY+9*kaltS(EL.hub),KZ-14.55],RIQ.s);
   if(cz0<KZ+16&&cx0>KX-20){bvTeil('sprech','sprechstelle',EL_SP,RIQ.s);const s=enSecu(),f=s?c:[.25,.28,.3];elLinse(EL_SP[0],KY+6.35,KZ-13.36,qy(Math.PI),.56,f,s?1.6+(elSpricht()?.8*Math.sin(t*19):0):.05);cube(EL_SP[0],KY+4.1,KZ-13.4,1.25,1.5,.04,QT,f,s?.5+EL.stoss*3+.15*Math.sin(t*2):.03)}
-  for(const[i,p]of EL_AUGEN.entries()){const D=Math.hypot(p[0]-cx0,p[2]-cz0);if(D>62)continue;const y=p[1]-1.75,e=EL.dreh[i]||(EL.dreh[i]={y:0,p:-.4,sieh:false}),dx=pl.x-p[0],dy=pl.eye-y,dz=pl.z-p[2],l=Math.hypot(dx,dy,dz)||1;
+  for(const[i,p]of EL_AUGEN.entries()){const D=Math.hypot(p[0]-cx0,p[2]-cz0);if(D>62)continue;if(tkAuge(i)){bvTeil('eh'+i,'elhalter',p,QT);bvTeil('ea'+i,'elaugek',[p[0],p[1]-1.75,p[2]],qmul(qy(i*1.7),qx(-.9)));continue}const y=p[1]-1.75,e=EL.dreh[i]||(EL.dreh[i]={y:0,p:-.4,sieh:false}),dx=pl.x-p[0],dy=pl.eye-y,dz=pl.z-p[2],l=Math.hypot(dx,dy,dz)||1;
     // Ohne Notstrom nur ein müdes Glimmen, die Augen bewegen sich kaum
-    if((tick+i*5)%15===0)e.sieh=l<48&&!ray(p[0]+dx/l*1.2,y+dy/l*1.2,p[2]+dz/l*1.2,dx/l,dy/l,dz/l,l-2.2);
+    if((tick+i*5)%15===0)e.sieh=l<48&&!ray(p[0]+dx/l*1.2,y+dy/l*1.2,p[2]+dz/l*1.2,dx/l,dy/l,dz/l,l-2.2)&&!tkDampf(p[0],p[2],pl.x,pl.z);
     const zy=e.sieh?Math.atan2(-dx,-dz):Math.sin(t*.35+i*2)*1.6,zp=e.sieh?Math.atan2(dy,Math.hypot(dx,dz)):-.45,k=1-Math.exp(-dt*(an?e.sieh?4.5:1.4:.5));e.y+=(((zy-e.y+9.42478+62.8318)%6.28319)-3.14159)*k;e.p+=(zp-e.p)*k;
     const q=qmul(qy(e.y),qx(e.p)),o=qrot(q,0,0,-.74);bvTeil('eh'+i,'elhalter',p,QT);bvTeil('ea'+i,'elauge',[p[0],y,p[2]],q);
     const hell=an?e.sieh?1.7+(elSpricht()?.7*Math.sin(t*17+i):0):1.1:.25+.25*Math.max(0,Math.sin(t*1.4+i));elLinse(p[0]+o[0],y+o[1],p[2]+o[2],q,.54,an?c:[1,.5,.15],hell)}}

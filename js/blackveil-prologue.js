@@ -232,7 +232,7 @@ function bvAfterBauKryo(q){
   pult('knopf','bv_spind','Spind der Wartung',KX+1.5,Y+4.8,KZ-25.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.bv_spind?'Leer. Nur noch ein Paar Handschuhe in Größe Kind.':'',f:bvSpind});
   pult('knopf','bv_kam','Kameras der Anlage',KX+9,Y+8.1,KZ-33.5,'s',{zahlen:1,schild:{},f:()=>kamera(BV_KAMS)});
   for(let i=0;i<6;i++)tafel(KX+9+(i%3-1)*4.1,Y+(i<3?8.25:5.75),KZ-32.66,'s',3.5,2,(g,w,h)=>bvMonitor(g,w,h,i),{at:-1,weit:45,e:1.15,px:80,neu:180+i*17});
-  bwBau(q);enBau();elBau();
+  bwBau(q);enBau();elBau();tkBau();
   // Durchgänge aus der Panzerung nehmen. Gesichert wird erst, wenn auch die Kapselsockel stehen
   for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0)}
   for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
@@ -279,7 +279,7 @@ function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1
   for(const[,x,z]of[[a,-a,0],[b,b,0],[c,0,-c],[d,0,d]].sort((p,q)=>p[0]-q[0]))if(!hitBox(pl.x+x,pl.y+.1,pl.z+z,1.1,6.9)){pl.x+=x;pl.z+=z;return}}
 let bvZielT='';
 function bvStep(dt){
-  bwStep(dt);enStep(dt);elStep(dt);
+  bwStep(dt);enStep(dt);elStep(dt);tkStep(dt);
   const kam=KAM.an&&KAM.l===BV_KAMS;if(kam!==BV.kam){BV.kam=kam;cv.style.filter=kam?'grayscale(.85) contrast(1.15) brightness(1.1)':''}
   BV.hub=HABE.auf_kryogen?Math.min(1,(BV.hub??1)+dt/1.2):0;
   if(mission===0&&tick%30===5){const s=GOAL[0].t+GOAL[0].s;if(s!==bvZielT){bvZielT=s;setGoal()}}
@@ -304,7 +304,7 @@ function bvBild(){
   // Transportkisten im Maschinenraum
   const B=BUNKER.stollen;for(const[i,[x,z]]of[[-15,-31],[-15,-14],[11,-31],[11,-25]].entries())if(V[idx(B.x+x+2,KY,B.z+z+2)])bvTeil('k'+i,'kiste',[B.x+x+2.5,KY,B.z+z+2.5],i&1?RIQ.n:RIQ.s);
   if(cy0>KY+14.5)return;
-  bwBild();enBild();elBild();
+  bwBild();enBild();elBild();tkBild();
   const an=HABE.kryo,t=performance.now()*.001,G=BV_AGG,z=an?Math.sin(t*61)*.018:0;
   bvTeil('terminal','terminal',[KX+BV_TX+.5,KY,KZ-12],RIQ.s);
   bvTeil('spind','spind',[KX,KY,KZ-25.5],RIQ.e);bvTeil('ks','kiste',[KX+15,KY,KZ-20],RIQ.w);

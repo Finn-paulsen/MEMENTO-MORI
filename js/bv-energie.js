@@ -18,7 +18,7 @@ function enBau(){const Y=KY,an=(c,x,y,z)=>{c.at=idx(x,y,z);return c},still={zahl
   spender('bv_spend2','Sicherung der Ostnische, Kapseln 17–24',KX-14.5,KZ+51.6,'n','nische',[KX-15,Y+4,KZ+52]);
   tafel(KX-14.5,Y+6.95,KZ+51.97,'n',4.6,.6,'S-2 KAPSELN 17–24',{at:-1,bg:'#0c1c25',fg:'#9fe4ff',weit:45,e:.8});
   // Lastverteilung an der Nordwand des Generatorraums
-  EN_KREIS.forEach(([id,,l],i)=>{pult('hebel',id,l,KX+1.2+i*1.55,Y+4.9,KZ+17.52,'s',{...still,zahlen:0,c:[[1,.8,.3],[.35,.9,1],[1,.25,.15]][i],sperr:()=>HABE.bv_frei?'Seit Protokoll 07 aufgehoben ist, reicht der Strom für alles.':!HABE[id]&&enLast()>1?'Zu viel Last. Das Aggregat trägt nur zwei Stromkreise. Erst einen anderen abschalten.':'',f:v=>enKreis(id,!!v)}).at=idx(KX+1,Y+4,KZ+16)});
+  EN_KREIS.forEach(([id,,l],i)=>{pult('hebel',id,l,KX+1.2+i*1.55,Y+4.9,KZ+17.52,'s',{...still,zahlen:0,c:[[1,.8,.3],[.35,.9,1],[1,.25,.15]][i],sperr:()=>HABE.bv_frei?'Seit Protokoll 07 aufgehoben ist, reicht der Strom für alles.':id==='bv_licht'&&tkLichtSperre()?tkLichtSperre():!HABE[id]&&enLast()>1?'Zu viel Last. Das Aggregat trägt nur zwei Stromkreise. Erst einen anderen abschalten.':'',f:v=>enKreis(id,!!v)}).at=idx(KX+1,Y+4,KZ+16)});
   tafel(KX+2.75,Y+6.68,KZ+17.5,'s',4.55,.46,(g,w,h)=>{g.fillStyle='#c9d2d2';g.fillRect(0,0,w,h);g.fillStyle='#14181a';g.textAlign='center';g.textBaseline='middle';g.font=`600 ${h*.62}px Bahnschrift,sans-serif`;EN_KREIS.forEach((k,i)=>g.fillText(k[1],w*(.17+i*.33),h*.54))},{at:-1,weit:35,e:.45,px:110});
   tafel(KX+14.5,Y+9.2,KZ+51.97,'n',5,.85,'PUMPENRAUM P-07',{at:-1,bg:'#182226',fg:'#ffda7a',e:.9,weit:60});
   tafel(KX+10.9,Y+5.6,KZ+53.98,'s',1.9,1.5,'NICHT INS\nWASSER',{at:-1,bg:'#d7a11c',fg:'#14181a',weit:30,e:.4});

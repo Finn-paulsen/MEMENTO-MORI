@@ -68,7 +68,7 @@ let stfT=0;function stoffStep(dt){druckStep(dt);for(let i=FUNKEN.length-1;i>=0;i
   for(let i=GAS.length-1;i>=0;i--){const g=GAS[i];g.t+=h;g.a-=h*(raum>.35?.15:1.3);if(g.a<=0){GAS.splice(i,1);continue}const q=gasR(g);if(Math.hypot(g.x-pl.x,g.z-pl.z)<200)for(let j=0;j<2;j++)puff(g.x+(R()-.5)*q*1.6,g.y+R()*5,g.z+(R()-.5)*q*1.6,0,1,0,4,2,1.6,[.62,.68,.32],.13);let f=false;for(const c of FE.values())if(Math.hypot(c.x-g.x,c.y-g.y,c.z-g.z)<q){f=true;break}if(f)gasZuenden(g.x,g.y,g.z,1)}
   if(FE.size){let n=0;for(const c of FE.values()){if(c.t<3||R()>.12)continue;if(++n>24)break;const x=c.x+(R()*6|0)-2,y=c.y+(R()*7|0)-1,z=c.z+(R()*6|0)-2;if(x>2&&z>2&&y>2&&x<W-3&&z<D-3&&y<H-3){const m=V[idx(x,y,z)];if(m===METAL||m===STEEL){gluehen(x,y,z);if(R()<.2)checks.push([x-2,y-2,z-2,x+2,y+2,z+2])}else if(m===EIS){V[idx(x,y,z)]=0;markBox(x,y,z,x,y,z)}}}}
   for(const e of foes){if(e.nass>0)e.nass-=h;if(e.eis>0){e.eis-=h}}}
-function stoffBild(){for(const o of FUNKEN){const l=Math.hypot(o.vx,o.vy,o.vz)||1,s=Math.min(3,l*.035);cube(o.x,o.y,o.z,.13,.13,.3+s,qmul(qy(Math.atan2(o.vx,o.vz)),qx(-Math.asin(clamp(o.vy/l,-1,1)))),o.c,Math.min(3,o.t*5))}
+function stoffBild(){for(const o of FUNKEN){const l=Math.hypot(o.vx,o.vy,o.vz)||1,s=Math.min(3,l*.035);cube(o.x,o.y,o.z,o.d||.13,o.d||.13,o.d?.12+s*.5:.3+s,qmul(qy(Math.atan2(o.vx,o.vz)),qx(-Math.asin(clamp(o.vy/l,-1,1)))),o.c,Math.min(3,o.t*5))}
   for(const e of foes)if(e.eis>0&&e.hp>0)cube(e.x,e.y+3.8,e.z,3.4,7.8,2.6,qy(e.yaw),PAL[EIS],-1)}
 const druckF=new Float32Array(8);function druckU(P){druckF.fill(0);const n=DRUCK.length;for(let i=0;i<2&&i<n;i++){const w=DRUCK[n-1-i];druckF.set([w.x,w.z,w.r,w.k*clamp(1.2-w.r/w.m,0,1)],i*4)}gl.uniform4fv(P.u.uDr,druckF)}
 /* Notizbuch der Kettenreaktionen */
