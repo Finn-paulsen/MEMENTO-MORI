@@ -18,7 +18,7 @@ const FS_HE=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;
 const FS_DN=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;void main(){vec3 s=texture(uA,t).rgb*4.;for(int i=0;i<4;i++)s+=texture(uA,t+(vec2(i&1,i>>1)*2.-1.)*uPx).rgb*2.;o=vec4(s/12.,1.);}`;
 const FS_UP=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;void main(){vec3 s=vec3(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++)s+=texture(uA,t+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)));o=vec4(s/16.,1.);}`;
 const FS_ST=()=>FSH+`in vec2 t;uniform sampler2D uD;uniform vec3 uS;out vec4 o;void main(){vec2 d=(uS.xy-t)/26.;float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),s=0.,w=1.;vec2 p=t+d*g;for(int i=0;i<26;i++){s+=step(.99999,texture(uD,clamp(p,0.,1.)).r)*w;w*=.94;p+=d;}float r=length((uS.xy-t)*vec2(1.7,1.));o=vec4(s/14.*uS.z*exp(-r*1.7));}`;
-const FS_FI=()=>FSH+TIEF+`uniform sampler2D uD;uniform vec3 uFok;uniform mat4 uAlt;uniform vec3 uCa,uF,uRr,uUu;uniform vec4 uNh,uNp[8];uniform vec3 uNc[8];in vec2 t;uniform sampler2D uA,uO,uB,uR;uniform vec4 uM;uniform float uTal;uniform vec3 uG,uBl;uniform vec2 uX;uniform float uX2;out vec4 o;
+const FS_FI=()=>FSH+TIEF+`uniform sampler2D uD;uniform vec3 uFok;uniform mat4 uAlt;uniform vec3 uCa,uF,uRr,uUu;uniform vec4 uNh,uNf,uNp[8];uniform vec3 uNc[8];in vec2 t;uniform sampler2D uA,uO,uB,uR;uniform vec4 uM;uniform float uTal;uniform vec3 uG,uBl;uniform vec2 uX;uniform float uX2;out vec4 o;
 void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05;c=vec3(texture(uA,t+d*k).r,texture(uA,t).g,texture(uA,t-d*k).b);}else c=texture(uA,t).rgb;
  // Unschärfe: erst Bewegung der Kamera, dann Tiefe im Fotomodus. Die Waffe bleibt scharf
  if(uFok.z>.001||uFok.x>.001){float dd=texture(uD,t).r;if(dd>.06){float z=lin(dd);
@@ -56,7 +56,7 @@ void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05
  vec3 hof=vec3(0.);if(uNh.z>.01){float zd=lin(texture(uD,t).r);if(zd>.45){vec2 v=t*2.-1.;vec3 ray=uF+uRr*v.x+uUu*v.y;float rl=length(ray),L=min(zd*rl,420.);ray/=rl;
    for(int i=0;i<8;i++){if(float(i)>=uNh.w)break;vec3 q=uNp[i].xyz-uCa;float b=dot(q,ray),h=sqrt(max(dot(q,q)-b*b,0.)+1.8);
     hof+=uNc[i]*uNp[i].w*(atan((L-b)/h)+atan(b/h))/h*exp(-h*.075);}
-   c=mix(c,vec3(.085,.06,.12),uNh.z*(1.-exp(-.0042*L)));hof*=.13*uNh.z;}}
+   c=mix(c,uNf.rgb,uNh.z*(1.-exp(-uNf.w*L)));hof*=uNh.x*uNh.z;}}
  float a=mix(1.,texture(uO,t).r,uM.x);c=min(c,vec3(1.6));c*=mix(vec3(a),vec3(1.),.12*(1.-a));c+=texture(uB,t).rgb*.55*uM.y+uG*texture(uR,t).r*.34*uM.z;c+=hof*(1.-.6*min(c,1.));
  c=mix(c,c*c*(3.-2.*min(c,1.)),.16);float l=dot(c,vec3(.3,.6,.1));if(uTal>.5){
    // Display-RGB nach tone(): Grün zurücknehmen, helle Wolken weich auslaufen lassen.

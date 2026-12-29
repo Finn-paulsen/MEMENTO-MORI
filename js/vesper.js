@@ -132,30 +132,8 @@ function vsBrief(){
   d.brief=true;vsMeldung('Die stumme Fähre','Blackbox 714 · Drei rote Baken im Glasfeld nordöstlich von Helios. Die Reihenfolge steht im Frachtbrief: Rumpf, Flügel, Cockpit.');
 }
 function vsGlas(){
-  const X=1786,Z=772,y=32;
-  // Den Kraterrand dem Gelände annähern, die Straße im Westen aussparen.
-  for(let a=-37;a<=37;a++)for(let b=-35;b<=35;b++){
-    const r=Math.hypot(a,b),x=X+a,z=Z+b;
-    if(r>35)continue;
-    const j=z*W+x,h=HM[j],v=Math.round(y+(h-y)*clamp((r-24)/11,0,1));
-    box(x,Math.min(v,h)-2,z,x,v-1,z,(a*a+b*b)%13<3?DGLASS:r>24?GRAVEL:ASH);
-    box(x,v,z,x,Math.max(h+15,v+14),z,0);HM[j]=v;
-  }
-  for(let j=0;j<20;j++){
-    const a=j*2.39996,x=X+Math.round(Math.cos(a)*22),z=Z+Math.round(Math.sin(a)*22);
-    if(Math.abs(x-X)<5||Math.abs(z-Z)<5)continue;
-    for(let k=0;k<4;k++)box(x+k,y,z,x+k,y+3+(j*7%16)-k,z+1,k===1?GLASS:DGLASS);
-  }
-  for(let k=-11;k<=10;k++)for(const a of [-1,1]){
-    const x=X+a*6,z=Z+k;
-    if((k+12)%4===0)box(x,y,z,x,y+5,z,ROST);
-    box(x,y,z,x,y+1,z,WHITE);
-  }
-  for(const [j,[x,z]]of [[1786,780],[1772,768],[1798,762]].entries()){
-    vsStation('bake'+j,['Rumpf','Flügel','Cockpit'][j],x,y,z,()=>vsBake(j),2);
-    box(x-3,y+8,z,x-3,y+13,z,ROST);box(x-3,y+14,z,x-3,y+14,z,NEON);
-  }
-  vsSchild(X,y+8.8,Z+11,'TH 207    /    KEIN NOTRUF',18,2);
+  gwBau(); // js/orte-neu.js
+  for(const [j,[x,z]]of [[1786,780],[1772,768],[1798,762]].entries())vsStation('bake'+j,['Rumpf','Flügel','Cockpit'][j],x,32,z,()=>vsBake(j),2);
 }
 function vsBake(i){
   const d=vsD();if(!d.brief)return say('Die Frequenz fehlt. Frachtbrief am Kai 9 lesen.',4);
@@ -165,22 +143,9 @@ function vsBake(i){
   vsMeldung(i===2?'Aufzeichnung 714':null,['Rumpf · Sieben Stimmen. Nur sechs Herzschläge. Weiter zum Westflügel.','Flügel · Eine Stimme kommt über das Stromnetz. Cockpit im Nordosten.','Cockpit · Der siebte Passagier ist ein Sendesignal aus Helios. Suche den Ring am Stahlwerk.'][i]);
 }
 function vsHelios(){
-  const y=NEU.stahlwerk.h;
-  box(1621,y,1084,1654,y+53,1116,0);box(1621,y-2,1084,1654,y-1,1116,STEEL);
-  for(const a of [-1,1]){
-    const x=1637+12*a;
-    box(x-2,y,1094,x+2,y+24,1100,CONC);
-    box(x-1,y+2,1101,x+1,y+20,1101,NEONB);
-  }
-  for(let i=0;i<128;i++){
-    const a=i*Math.PI/64,x=1637+Math.round(15*Math.cos(a)),h=y+21+Math.round(15*Math.sin(a));
-    box(x-1,h-1,1095,x+1,h+1,1099,RUSSB);
-    box(x,h,1100,x,h,1100,i%5?GLUT:NEON);
-  }
-  vsSchild(1637,y+11,1101.1,'HELIOS   /   KASTOR',16,3);
+  const y=NEU.stahlwerk.h;hlBau(y);
   vsStation('start','Kaltstart',1628,y,1106,vsSchutz,3);
   vsStation('kern','Kern lösen',1645,y,1106,vsKern,3);
-  for(const x of [1624,1650])box(x,y,1086,x+2,y+3,1090,CRATE);
 }
 function vsSchutz(){
   const d=vsD();if(!d.band)return say('Blackbox aus dem Glasfeld fehlt.',4);

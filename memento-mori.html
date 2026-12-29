@@ -209,6 +209,27 @@
 <script src="js/vp_lotse-mesh.js"></script>
 <script src="js/vp_lio-mesh.js"></script>
 <script src="js/vp_archivar-mesh.js"></script>
+<script src="js/gw_rumpf-mesh.js"></script>
+<script src="js/gw_cockpit-mesh.js"></script>
+<script src="js/gw_fluegel-mesh.js"></script>
+<script src="js/gw_triebwerk-mesh.js"></script>
+<script src="js/gw_leitwerk-mesh.js"></script>
+<script src="js/gw_sitz-mesh.js"></script>
+<script src="js/gw_koffer-mesh.js"></script>
+<script src="js/gw_kristall1-mesh.js"></script>
+<script src="js/gw_kristall2-mesh.js"></script>
+<script src="js/gw_baum1-mesh.js"></script>
+<script src="js/gw_baum2-mesh.js"></script>
+<script src="js/gw_bake-mesh.js"></script>
+<script src="js/hl_ring-mesh.js"></script>
+<script src="js/hl_ringblau-mesh.js"></script>
+<script src="js/hl_ringaus-mesh.js"></script>
+<script src="js/hl_pfeiler-mesh.js"></script>
+<script src="js/hl_kern-mesh.js"></script>
+<script src="js/hl_kuehlturm-mesh.js"></script>
+<script src="js/hl_rohre-mesh.js"></script>
+<script src="js/hl_bogen-mesh.js"></script>
+<script src="js/hl_trafo-mesh.js"></script>
 <script src="js/riedel.js"></script>
 <script src="js/figur.js"></script>
 <script src="js/natur.js"></script>
@@ -344,6 +365,7 @@
 <script src="js/eden.js"></script>
 <script src="js/vesper.js"></script>
 <script src="js/neonhafen.js"></script>
+<script src="js/orte-neu.js"></script>
 <script src="js/stimmen-rat.js"></script>
 <script src="js/stimmen-elf.js"></script>
 <script>
@@ -961,7 +983,7 @@ function szene(kr){
   // Würfel sammeln: Trümmer, Gegner, Projektile, Missionsziel
   cuN=0;for(const o of deb){const k=Math.sin(o.a/2),s=o.s*Math.min(1,o.life);cube(o.x,o.y,o.z,s*(o.form===1?1.54:1.04),s*(o.form===2?.091:o.form===1?.24:.57),s*(o.form===1?.32:.83),[o.ax*k,o.ay*k,o.az*k,Math.cos(o.a/2)],o.c,o.e)}
   if(bro.ride&&wg.b.rp){const T=wg.T,b=wg.b,w=istTruck()?tLoc(5,3.05,18.5,b.rp,b.rq):tLoc(2*T.mitte-T.sitz.H[0],T.sitz.H[1]-1.5,T.sitz.H[2],b.rp,b.rq);bro.x=w[0];bro.y=w[1];bro.z=w[2];bro.yaw=tYaw(b.rq);bro.walk=0}
-  kuN=0;revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();nhBild();spBild();drawTruck();drawMill();
+  kuN=0;revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();nhBild();orteBild();spBild();drawTruck();drawMill();
   for(const e of[...foes,bro]){if(e.hp<=0||e.art==='drohne'||!e.act&&e.bro||e.bro&&e.ride&&!istTruck())continue;const X=e.x-cx0,Z=e.z-cz0,D=X*X+Z*Z;if(D>620*620||D>900&&planes[16]*e.x+planes[17]*e.y+planes[18]*e.z+planes[19]<-60)continue;figur(e)}
   for(const g of rags){const L=g.parts.map(o=>o.pp!==o.p?{p:mix3(o.pp,o.p),q:mixq(o.pq,o.q)}:o);if(!leiche(g,L))g.parts.forEach((o,i)=>puppe(o,i,L[i].p,L[i].q))}fallBild();
   for(const o of nades){const s=o.art==='bombe'?1.6:o.art==='atom'?1.8:.7;cube(o.x,o.y,o.z,s,s,s*(o.art==='bombe'?2:1),o.art==='bombe'?qx(1.4):qmul(qy(o.life*9),qx(o.life*7)),o.art==='atom'?PAL[GELB]:o.art==='beton'?PAL[CONC]:GUN,o.art==='loch'?3:0)}waffenWelt();eitelBild();nachtBild();hgBild();tatenBild();hundBild();mehrBild();kellerBild();regenBild();

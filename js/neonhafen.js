@@ -1,15 +1,15 @@
 'use strict';
 /* Neonhafen: Ausbau der Gasse, Einrichtung aus Blender (blender/neon.py), Ortslicht, Dunst und Nässe.
    Dazu die Zielanzeige: Es steht immer nur ein Auftrag auf dem Bildschirm, der alte oder der am Ort. */
-const NH={x:1274,z:1507,y:22,teile:[],pulte:[],k:0,licht:new Float32Array(32),farbe:new Float32Array(24),n:0,t:0};
-const nhModelle=()=>({nh_bar:NH_BAR_MESH,nh_klinik:NH_KLINIK_MESH,nh_z404:NH_Z404_MESH,nh_pfand:NH_PFAND_MESH,nh_zero:NH_ZERO_MESH,nh_klima:NH_KLIMA_MESH,nh_fenster1:NH_FENSTER1_MESH,nh_fenster2:NH_FENSTER2_MESH,nh_fenster3:NH_FENSTER3_MESH,
+const NH={x:1274,z:1507,y:22,r0:95,r1:210,mood:'neon',dunst:[.085,.06,.12,.0042],hof:.13,nass:0,teile:[],pulte:[],k:0,licht:new Float32Array(32),farbe:new Float32Array(24),n:0,t:0};
+const nhModelle=()=>({...orteModelle(),nh_bar:NH_BAR_MESH,nh_klinik:NH_KLINIK_MESH,nh_z404:NH_Z404_MESH,nh_pfand:NH_PFAND_MESH,nh_zero:NH_ZERO_MESH,nh_klima:NH_KLIMA_MESH,nh_fenster1:NH_FENSTER1_MESH,nh_fenster2:NH_FENSTER2_MESH,nh_fenster3:NH_FENSTER3_MESH,
   nh_balkon:NH_BALKON_MESH,nh_rohre:NH_ROHRE_MESH,nh_markise:NH_MARKISE_MESH,nh_kabel:NH_KABEL_MESH,nh_automat:NH_AUTOMAT_MESH,nh_stand:NH_STAND_MESH,nh_muell:NH_MUELL_MESH,nh_tresen:NH_TRESEN_MESH,nh_tablet:NH_TABLET_MESH,nh_regal:NH_REGAL_MESH,
   nh_hocker:NH_HOCKER_MESH,nh_nische:NH_NISCHE_MESH,nh_spiegel:NH_SPIEGEL_MESH,nh_bett:NH_BETT_MESH,nh_esstisch:NH_ESSTISCH_MESH,nh_bilder:NH_BILDER_MESH,nh_lampe:NH_LAMPE_MESH,nh_liege:NH_LIEGE_MESH,nh_pult:NH_PULT_MESH,nh_schrank:NH_SCHRANK_MESH,
   nh_theke:NH_THEKE_MESH,nh_glaeser:NH_GLAESER_MESH,nh_konsole:NH_KONSOLE_MESH,
   vp_zero:VP_ZERO_MESH,vp_hirte:VP_HIRTE_MESH,vp_nela:VP_NELA_MESH,vp_lotse:VP_LOTSE_MESH,vp_lio:VP_LIO_MESH,vp_archivar:VP_ARCHIVAR_MESH});
 /* ---- Aufstellen: Modell, Ort, Blickrichtung (n nach Norden, dorthin zeigt die Vorderseite im Modell). at: tragender Voxel, fällt er, fällt das Teil weg */
 const NH_DREH={n:0,s:Math.PI,w:Math.PI/2,e:-Math.PI/2};
-function nhTeil(m,x,y,z,r,at,weit=230){NH.teile.push({m:'nh_'+m,p:[x,y,z],q:qy(typeof r==='number'?r:NH_DREH[r]),at:at?idx(...at):-1,weit})}
+function nhTeil(m,x,y,z,r,at,weit=230){NH.teile.push({m:m.includes('_')?m:'nh_'+m,p:[x,y,z],q:qy(typeof r==='number'?r:NH_DREH[r]),at:at?idx(...at):-1,weit})}
 function nhBau(){
   const y=NH.y,Z=[1487,1508];NH.teile.length=0;NH.pulte.length=0;
   box(1251,y,1486,1296,80,1528,0);box(1251,y-2,1486,1296,y-1,1528,DUNKEL);
@@ -127,9 +127,8 @@ function nhKonsole(x,y,z,name,i){
 /* ---- Zeichnen */
 function nhBild(){
   for(const a of NH.pulte){const d=Math.hypot(a.p[0]-cx0,a.p[2]-cz0);if(d<170&&V[a.at])a.b=riTeil(a.b,'nh_konsole',a.p,a.q,1)}
-  const D=Math.hypot(cx0-NH.x,cz0-NH.z);if(D>430)return;
   for(const a of NH.teile){
-    if(Math.hypot(a.p[0]-cx0,a.p[2]-cz0)>a.weit||a.at>=0&&!V[a.at]||!riSicht(a.p))continue;
+    if(Math.hypot(a.p[0]-cx0,a.p[2]-cz0)>a.weit||a.at>=0&&!V[a.at]||!nhSicht(a.p,a.gross||9))continue;
     a.b=riTeil(a.b,a.m,a.p,a.q,1);a.b.ohne=a.weit<100||a.m==='nh_kabel'||a.m.startsWith('nh_fenster');
   }
 }
@@ -138,26 +137,33 @@ const NH_LICHT=[
  [1270.4,36.3,1511.5,26,[2.3,.32,1.1],1,[1267,36,1511]],[1270,33,1516.5,24,[2.1,.26,1.0],.8,[1267,32,1516]],[1270.4,36.3,1490.5,26,[.22,1.6,2.0],1,[1267,36,1490]],[1277.4,39.5,1521,30,[.3,1.9,1.05],1,[1280,38,1521]],
  [1277.6,37.5,1499.5,24,[2.0,1.4,.35],.8,[1280,36,1499]],[1274,29,1488.8,30,[2.4,1.3,.5],1,[1273,24,1490]],[1274,32.4,1506,24,[1.9,.85,.34],.8,null],[1260,42.5,1528,30,[.25,.75,1.1],.6,null],
  [1259.5,27.6,1513,17,[1.1,.3,.55],0,[1259,25,1514]],[1258.4,27.2,1520,15,[1.2,.72,.36],0,null],[1262.6,27.4,1498.2,19,[1.45,.92,.48],0,[1262,32,1498]],[1288,29,1515.5,20,[.62,1.05,1.0],0,null],[1287.6,28.5,1497,19,[1.15,.75,.5],0,null]];
+// Drei Orte teilen sich Licht, Dunst und Stimmung: Neonhafen, Gläserne Wüste, Helios (js/orte-neu.js). Es wirkt immer nur der nächste
+let NHO=NH;const nhOrte=()=>[NH,GW,HL];
+function nhSicht(p,r){for(let i=0;i<24;i+=4)if(planes[i]*p[0]+planes[i+1]*p[1]+planes[i+2]*p[2]+planes[i+3]<-r*Math.hypot(planes[i],planes[i+1],planes[i+2]))return false;return true}
+const nhAn=l=>l[7]?l[7]():1;
 function nhLampen(q){
-  if(NH.k<.02||q>=8)return q;
-  const L=[];for(const l of NH_LICHT)if(!l[6]||V[idx(...l[6])])L.push([Math.hypot(l[0]-cx0,l[1]-cy0,l[2]-cz0),l]);
+  const o=NHO;if(o.k<.02||q>=8)return q;
+  const L=[];for(const l of o.licht0)if(!l[6]||V[idx(...l[6])])L.push([Math.hypot(l[0]-cx0,l[1]-cy0,l[2]-cz0),l]);
   L.sort((a,b)=>a[0]-b[0]);const frei=8-q,grenze=L[frei]?L[frei][0]:1e9;
-  for(const[d,l]of L.slice(0,frei)){const k=NH.k*clamp((grenze-d)/7,0,1);plA.set([l[0],l[1],l[2],l[3]],q*4);pcA.set(l[4].map(c=>c*k),q*3);q++}
+  for(const[d,l]of L.slice(0,frei)){const k=o.k*nhAn(l)*clamp((grenze-d)/7,0,1);plA.set([l[0],l[1],l[2],l[3]],q*4);pcA.set(l[4].map(c=>c*k),q*3);q++}
   return q}
 function nhDunst(P){
-  const u=P.u;if(!u.uNh)return;let n=0;
-  if(NH.k>.02&&!GF.an)for(const l of NH_LICHT){if(!l[5]||n>7||l[6]&&!V[idx(...l[6])])continue;
+  const u=P.u,o=NHO;if(!u.uNh)return;let n=0;
+  if(o.k>.02&&!GF.an)for(const l of o.licht0){if(!l[5]||n>7||l[6]&&!V[idx(...l[6])])continue;
     const t=performance.now()*.001,f=l[0]===1270.4&&l[2]===1511.5?(Math.sin(t*37)*Math.sin(t*1.7)>.93?.45:1):1;
-    NH.licht.set([l[0],l[1],l[2],l[5]*f],n*4);NH.farbe.set(l[4],n*3);n++}
-  gl.uniform4f(u.uNh,NH.x,NH.z,n?NH.k:0,n);if(n){gl.uniform4fv(u.uNp,NH.licht);gl.uniform3fv(u.uNc,NH.farbe)}
+    NH.licht.set([l[0],l[1],l[2],l[5]*f*nhAn(l)],n*4);NH.farbe.set(l[4],n*3);n++}
+  gl.uniform4f(u.uNh,o.hof,0,n?o.k:0,n);if(u.uNf)gl.uniform4f(u.uNf,...o.dunst);if(n){gl.uniform4fv(u.uNp,NH.licht);gl.uniform3fv(u.uNc,NH.farbe)}
 }
-/* Dämmerung über dem Viertel. Der Übergang hängt am Abstand, die Tageszeit der Welt bleibt unberührt */
+NH.licht0=NH_LICHT;
+/* Stimmung am Ort. Der Übergang hängt am Abstand, die Tageszeit der Welt bleibt unberührt */
 MOODS.neon={h:[.23,.13,.27],z:[.03,.04,.115],s:[.32,.30,.50],a:[.075,.065,.10],b:[.13,.14,.27],g:[.5,.28,.5],f:520,d:[.45,.55,.50]};
 function nhStimmung(m){
-  const d=Math.hypot(pl.x-NH.x,pl.z-NH.z);NH.k=KRYO.in||GF.an||moodTo==='asche'?0:1-sstep(95,210,d);
-  if(NH.k<.004)return m;const o={},n=MOODS.neon;
-  for(const k in m)o[k]=k==='d'?m.d:Array.isArray(m[k])?m[k].map((v,i)=>v+(n[k][i]-v)*NH.k):m[k]+(n[k]-m[k])*NH.k;return o}
+  const aus=KRYO.in||GF.an||moodTo==='asche';NHO=NH;
+  for(const o of nhOrte()){o.k=aus?0:1-sstep(o.r0,o.r1,Math.hypot(pl.x-o.x,pl.z-o.z));if(o.k>NHO.k)NHO=o}
+  const K=NHO.k*(NHO.staerke||1);if(K<.004)return m;const o={},n=MOODS[NHO.mood];
+  for(const k in m)o[k]=k==='d'?m.d:Array.isArray(m[k])?m[k].map((v,i)=>v+(n[k][i]-v)*K):m[k]+(n[k]-m[k])*K;return o}
 function nhStep(dt){
+  orteStep(dt);
   if((NH.t-=dt)>0||NH.k<.5)return;NH.t=.16;
   const [x,z]=[[1271.5,1497],[1276.5,1509],[1272,1522],[1274,1490]][Math.random()*4|0];
   puff(x+Math.random(),z===1490?27:22.2,z,.4,2.6+Math.random()*2,.3,1.3,1.5,2.8,z===1490?[.62,.5,.42]:[.34,.30,.42],.10);
@@ -168,7 +174,7 @@ function nhStep(dt){
 const OZ={folgt:false,m:-1,jetzt:null,el:null,t:0};
 const ozNah=(x,z,r)=>Math.hypot(pl.x-x,pl.z-z)<r;
 // In den neuen Regionen schweigen die alten Funksprüche
-function ozFremd(){if(KRYO.in||GF.an)return false;return edenHier()||vsOrt.some(([x,z],i)=>ozNah(x,z,i===3?70:i===4?60:130))}
+function ozFremd(){if(KRYO.in||GF.an)return false;return edenHier()||vsOrt.some(([x,z],i)=>ozNah(x,z,i===4?60:130))}
 function ozWahl(){
   if(KRYO.in||!HABE.wach&&mission===0||KAM.an)return null;
   const e=HABE.eden||{},d=HABE.vesper||{};
