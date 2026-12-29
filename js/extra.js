@@ -7,8 +7,24 @@ function talStep(dt){if(tick%60===13){const n=Object.keys(BUCH).length;let k=0;w
   if(tal(1)&&roll>0&&tick%4===0&&!drive){const l=Math.hypot(...rollV)||1,h=ray(pl.x,pl.y+3.5,pl.z,rollV[0]/l,0,rollV[1]/l,4);if(h&&h.m>TERR&&h.m!==STEEL){const n=ram(pl.x+rollV[0]/l*3.6,pl.y+4,pl.z+rollV[1]/l*3.6,4.4,24);if(n){bruchTon(h.m,h.x,h.y,h.z,n);ruck=Math.max(ruck,.1)}}}
   if(tal(2)&&pl.hp<100&&!foes.some(e=>e.alert>0&&e.see&&e.hp>0))pl.hp=Math.min(100,pl.hp+dt*5)}
 /* Verkleidung */
-const UNI={an:false};function uniform(){const l=[HABE.uniform&&'thorn',HABE.kw_uniform&&'kueste'].filter(Boolean);if(!l.length)return;const i=UNI.an?l.indexOf(UNI.art)+1:0;UNI.an=i<l.length;UNI.art=UNI.an?l[i]:null;ton('kleid',undefined,0,0,{v:1});say(!UNI.an?'Uniform aus.':UNI.art==='kueste'?'Mantel der Küstenwache. Am Hafen fällst du nicht auf. Nur Kommandant Rahn kennt jedes Gesicht.':'Du trägst Thorns Uniform. Nicht schießen, nicht zu nah heran.',4)}
-const getarnt=(e,l)=>hgRuhig(e)||e.k==='nacht'&&(NACHT.ein||HABE.kragen)||poGetarnt(e,l)||UNI.an&&UNI.art!=='kueste'&&e.k!=='costa'&&!(e.alert>0)&&l>(e.boss?40:e.k==='nacht'&&!HABE.verzerrer?60:9)&&!drive;function enttarnt(){hgLaut();if(NACHT.ein){NACHT.ein=false;NACHT.t=1;for(const e of nachtL())if(Math.hypot(e.x-pl.x,e.z-pl.z)<90)e.alert=8}if(!UNI.an)return;UNI.an=false;funk('„Das ist keiner von uns!“',2.5)}
+const UNI={an:false,stufe:0};
+const uniStufe=()=>UNI.an?(UNI.art==='kueste'?1:UNI.art==='thorn'?2:0):0;
+function uniform(){
+  const l=[HABE.uniform&&'thorn',HABE.kw_uniform&&'kueste'].filter(Boolean);
+  if(!l.length)return;
+  const i=UNI.an?l.indexOf(UNI.art)+1:0;
+  UNI.an=i<l.length;UNI.art=UNI.an?l[i]:null;UNI.stufe=uniStufe();
+  ton('kleid',undefined,0,0,{v:1});
+  say(!UNI.an?'Uniform aus.':UNI.art==='kueste'?'Küstenwache · Sicherheitsstufe 1. Am Hafen fällst du nicht auf.':'Thorns Uniform · Sicherheitsstufe 2. Nur niedrigere Kontrollen sind offen.',4)
+}
+const uniGetarnt=(e,l)=>{
+  if(!UNI.an||e.alert>0||drive)return false;
+  const stufe=uniStufe();
+  if(UNI.art==='kueste')return (e.k==='costa'||e.k==='hafen')&&l>(HABE.posten?.costa?.losung?0:e.vor?34:4);
+  return stufe>=2&&e.k!=='costa'&&e.k!=='hafen'&&e.k!=='nacht'&&l>(e.boss?40:9)
+};
+const getarnt=(e,l)=>hgRuhig(e)||e.k==='nacht'&&(NACHT.ein||HABE.kragen)||poGetarnt(e,l)||uniGetarnt(e,l);
+function enttarnt(){hgLaut();if(NACHT.ein){NACHT.ein=false;NACHT.t=1;for(const e of nachtL())if(Math.hypot(e.x-pl.x,e.z-pl.z)<90)e.alert=8}if(!UNI.an)return;UNI.an=false;UNI.stufe=0;funk('„Das ist keiner von uns!“',2.5)}
 /* Hund */
 const HUND={x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,walk:0,ground:true,side:1,da:false,t:0,bt:20};
 function hundRuf(){for(let i=0;i<20;i++){const a=R()*6.28,q=6+R()*8,x=pl.x+Math.cos(a)*q,z=pl.z+Math.sin(a)*q;if(!hitBox(x,pl.y+.2,z,1,4,bodies)){Object.assign(HUND,{x,y:pl.y+.3,z,vx:0,vy:0,vz:0,da:true,way:null});return}}}

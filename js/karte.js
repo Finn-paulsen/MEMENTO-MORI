@@ -1,8 +1,61 @@
 'use strict';
 /* Die Karte vom Tal. Sie hängt in der Ausweiskontrolle des Westflügels, danach öffnet M sie. Das Spiel hält an, solange sie offen ist.
    HABE.talkarte = {z: 192 Zahlen mit je 32 Feldern zu 32 Voxeln, m: Marke [x,z] oder 0}. HABE.karte ist die Zugangskarte vom Seewerk. */
-const KRT={an:false,reise:null,x:1024,z:1024,s:1,c:[0,0],zieh:null,zeile:-1,bild:null,g:null,daten:null,neb:null,nebN:-1,el:null,cv:null,t:0,frei:0,tasten:{},alt:0};
+const KRT={an:false,reise:null,x:1024,z:1024,s:1,c:[0,0],zieh:null,zeile:-1,bild:null,g:null,daten:null,neb:null,nebN:-1,el:null,cv:null,t:0,frei:0,tasten:{},alt:0,filter:new Set(),importantOnly:false,selected:null,markers:[]};
 const KRT_N=64,KRT_Z=96,KRT_F=32;
+const KRT_KAT=[
+ ['militaer','Militär','Militäranlagen und Verteidigungsstellungen'],
+ ['aussenposten','Außenposten','Kontrollierte oder umkämpfte Außenstellen'],
+ ['bunker','Bunker','Unterirdische Anlagen und Schutzräume'],
+ ['forschung','Forschung','Labor-, Speicher- und Forschungsanlagen'],
+ ['industrie','Industrie','Werke, Häfen und technische Anlagen'],
+ ['siedlung','Städte & Siedlungen','Besiedelte und bewohnte Orte'],
+ ['versorgung','Versorgung','Liefer-, Energie- und Versorgungseinrichtungen'],
+ ['energie','Energie','Kraftwerke, Relais und Stromversorgung'],
+ ['mission','Missionen','Aktuelle Missionsorte'],
+ ['unbekannt','Unbekannt','Noch nicht vollständig erkundet']
+];
+const KRT_WICHTIG=new Set(['Kryoanlage 07','Sägewerk','Stadt','Seewerk','Eden Valley','Nordstellung','Kernkraftwerk','Thorns Villa','Schichtarchiv','Kranich','Insel 09','Neonhafen','Helios']);
+const KRT_TYP={
+ 'Kryoanlage 07':['bunker','Unterirdische Kryo- und Sicherheitsanlage'],
+ 'Sägewerk':['industrie','Holzverarbeitung und Werkschutz'],
+ 'Steinbruch':['industrie','Rohstoffgewinnung und Steintransport'],
+ 'Funkturm':['versorgung','Funk-, Warn- und Relaisanlage'],
+ 'Stadt':['siedlung','Zentraler Siedlungsraum'],
+ 'Seewerk':['industrie','Energie-, Industrie- und Werftbetrieb'],
+ 'Eden Valley':['siedlung','Klinik, Markt und Gemeinde am Ufer'],
+ 'Wäscherei Süd':['industrie','Sortierung, Reinigung und Trocknung'],
+ 'Kühlinsel':['versorgung','Kühl- und Wassertechnik'],
+ 'Passwerk':['industrie','Maschinenhaus und Spannbrücke'],
+ 'Hörgrat':['forschung','Akustische Empfangsanlage'],
+ 'Rückguss':['industrie','Gleishof und Presshalle'],
+ 'Hohlstadt':['unbekannt','Versunkene Stadt mit unerkundeten Bereichen'],
+ 'Nordstellung':['militaer','Raketen- und Verteidigungsanlage'],
+ 'Bergbahn':['versorgung','Schienenverbindung und Bergstation'],
+ 'Kernkraftwerk':['energie','Kernkraftwerk und Kühlanlagen'],
+ 'Thorns Villa':['militaer','Villa, Galerie und Zugang zum Bunker'],
+ 'Wrack':['unbekannt','Rest eines Schiffs am Westkai'],
+ 'Archiv':['bunker','Schicht- und Erinnerungsarchiv'],
+ 'Altgrund':['siedlung','Versunkene Stadt und Glockenturm'],
+ 'Westdamm':['versorgung','Staudamm und Turbinenhalle'],
+ 'Kranich':['militaer','Flugzeugträger und Marineanlage'],
+ 'Insel 09':['militaer','Gefängnisinsel'],
+ 'Werftkai':['industrie','Güterbahn und Werftzugang'],
+ 'Schichtarchiv':['forschung','Archiv der Schicht und Verwaltung'],
+ 'Westwaage':['versorgung','Waage und Verkehrsverbindung'],
+ 'Salzschleuse':['industrie','See- und Schleusenanlage'],
+ 'Spindelgrund':['unbekannt','Abgelegener technischer Außenort'],
+ 'Wolkenbruch':['unbekannt','Küsten- und Berggebiet'],
+ 'Werft':['industrie','Schiffbau und Reparatur'],
+ 'Bahnhof':['versorgung','Güterbahnhof und Stellwerk'],
+ 'Flugfeld':['militaer','Flugfeld und Funkhaus'],
+ 'Flughafen Thorn':['militaer','Flughafen und Passagierbetrieb'],
+ 'Stahlwerk':['industrie','Hochofen, Guss und Umspannwerk'],
+ 'Freizeitpark':['siedlung','Freizeitpark und Anlagen'],
+ 'Neonhafen':['siedlung','Hafenviertel und Unterkünfte'],
+ 'Gläserne Wüste':['unbekannt','Verglaste Ruinen und Forschungsspuren'],
+ 'Helios':['forschung','Ringbeschleuniger und Energieanlage']
+};
 // Name, x, z, Handschrift. Die Notizen stehen von Anfang an auf dem Papier
 const KRT_ORTE=[['Kryoanlage 07',KX,KZ,'hier wachst du auf'],['Sägewerk',540,640],['Steinbruch',770,420],['Funkturm',380,250],['Stadt',800,800],['Seewerk',742,930],['Eden Valley',310,740],
  ['Wäscherei Süd',345,1780],['Kühlinsel',975,1500],['Passwerk',1095,733],['Hörgrat',820,205],['Rückguss',1600,945],['Hohlstadt',1163,1084],['Nordstellung',1515,170],['Bergbahn',1120,535],['Kernkraftwerk',1710,1390],['Thorns Villa',1877,430],['Wrack',650,2360],['Archiv',243,615],['Altgrund',171,1451],['Westdamm',143,1580],['Kranich',915,2840],['Insel 09',240,2770],['Werftkai',1844,2420],['Schichtarchiv',1080,305],['Westwaage',773,1450],['Salzschleuse',900,2170,'zur See'],['Spindelgrund',520,2680],['Wolkenbruch',1210,2780],['Werft',1660,2370],['Bahnhof',1330,830],['Flugfeld',1560,470],['Flughafen Thorn',1500,1590],['Stahlwerk',1720,1180],['Freizeitpark',420,1480],['Neonhafen',1272,1500,'wer wohnt in 404?'],['Gläserne Wüste',1786,772,'sechs Sitze. zähl nach'],['Helios',1637,1100,'nicht anfassen, wenn es summt']];
@@ -27,6 +80,12 @@ const KRT_DETAILS={
 const krtLeer=()=>({z:Array(KRT_N*KRT_Z/32).fill(0),m:0});
 let KRT_VOR=krtLeer(); // merkt sich Wege, bevor die Karte gefunden ist
 const krtD=()=>HABE.talkarte||KRT_VOR;
+const krtKat=n=>KRT_TYP[n]?.[0]||'unbekannt';
+const krtTyp=n=>KRT_KAT.find(k=>k[0]===krtKat(n))?.[1]||'Unbekannt';
+const krtDescription=n=>KRT_TYP[n]?.[1]||KRT_DETAILS[n]?.[0]||'Noch nicht vollständig erkundet.';
+const krtEntdeckt=n=>krtKennt(...KRT_ORTE.find(o=>o[0]===n)?.slice(1,3)||[0,0])?'Erkundet':'Unbekannt';
+const krtWichtig=n=>KRT_WICHTIG.has(n);
+const krtFilter=n=>(!KRT.importantOnly||krtWichtig(n))&&(KRT.filter.size===0||!KRT.filter.has(krtKat(n)));
 const krtBit=(a,b)=>{const i=b*KRT_N+a;return krtD().z[i>>5]>>>(i&31)&1};
 const krtKennt=(x,z)=>!!krtBit(clamp(x/KRT_F|0,0,KRT_N-1),clamp(z/KRT_F|0,0,KRT_Z-1));
 function krtAuf(x,z,r){
@@ -73,6 +132,18 @@ function krtGrenzen(){const B=KRT.cv.width,Hh=KRT.cv.height,min=Math.min(B/W,Hh/
 function karteAuf(reise){
   if(KRT.an||!krtFrei())return;
   if(!KRT.el){const e=KRT.el=document.createElement('div');e.id='talkarte';e.style.cssText='position:fixed;inset:0;z-index:20;background:#1b1712;cursor:none';KRT.cv=document.createElement('canvas');KRT.cv.style.cssText='width:100%;height:100%;display:block';e.append(KRT.cv);document.body.append(e)}
+  if(!KRT.ui){
+    KRT.ui=document.createElement('div');KRT.ui.id='talkarte-ui';KRT.ui.style.cssText='position:absolute;inset:0;pointer-events:none;font:600 14px Bahnschrift,sans-serif;color:#eadcb8';
+    KRT.ui.innerHTML='<div id="krt-filter" style="position:absolute;left:24px;top:24px;width:250px;padding:14px 16px;background:#17130ff2;border:1px solid #66513b;pointer-events:auto"></div><div id="krt-info" style="position:absolute;right:24px;top:24px;width:min(360px,34vw);padding:16px 18px;background:#17130ff2;border-left:3px solid #e6ac55;pointer-events:auto;display:none"></div><div id="krt-actions" style="position:absolute;right:24px;bottom:64px;display:flex;gap:8px;pointer-events:auto"><button type="button" data-krt="reset">Ansicht zurücksetzen</button><button type="button" data-krt="all">Alle</button><button type="button" data-krt="none">Keine</button><button type="button" data-krt="important">Wichtig</button></div>';
+    KRT.el.append(KRT.ui);
+    const filter=KRT.ui.querySelector('#krt-filter');
+    filter.innerHTML='<b style="display:block;margin-bottom:10px;color:#ffd79a">KARTENFILTER</b>';
+    for(const[k,t,d]of KRT_KAT){
+      const b=document.createElement('button');b.type='button';b.dataset.cat=k;b.textContent=t;b.title=d;b.style.cssText='display:block;width:100%;margin:3px 0;text-align:left;padding:6px 8px;background:#2b241b;color:#eadcb8;border:1px solid #574431';b.onclick=e=>{e.stopPropagation();if(KRT.filter.has(k))KRT.filter.delete(k);else KRT.filter.add(k);b.style.background=KRT.filter.has(k)?'#8f2d1c':'#2b241b';karteMal()};filter.append(b)
+    }
+    KRT.ui.querySelectorAll('[data-krt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.krt==='reset'){KRT.x=W/2;KRT.z=D/2;KRT.s=0;krtGrenzen()}else if(b.dataset.krt==='all'){KRT.filter.clear();KRT.importantOnly=false}else if(b.dataset.krt==='none'){KRT.filter=new Set(KRT_KAT.map(k=>k[0]));KRT.importantOnly=false}else{KRT.filter.clear();KRT.importantOnly=true}filter.querySelectorAll('[data-cat]').forEach(x=>x.style.background=KRT.filter.has(x.dataset.cat)?'#8f2d1c':'#2b241b')});
+  }
+  KRT.ui.style.display='block';
   KRT.el.style.display='block';KRT.cv.width=innerWidth*(devicePixelRatio||1);KRT.cv.height=innerHeight*(devicePixelRatio||1);
   if(KRT.zeile<0)KRT.zeile=0;krtZeilen(D/2);
   KRT.an=true;KRT.reise=reise||null;KRT.x=W/2;KRT.z=D/2;KRT.s=0;KRT.c=[KRT.cv.width/2,KRT.cv.height/2];KRT.zieh=null;KRT.tasten={};
@@ -83,9 +154,32 @@ function karteZu(){if(!KRT.an)return;KRT.an=false;KRT.reise=null;KRT.el.style.di
   if(performance.now()-KRT.alt>60000){KRT.alt=performance.now();KRT.zeile=0}}
 const krtWelt=(px,py)=>[KRT.x+(px-KRT.cv.width/2)/KRT.s,KRT.z+(py-KRT.cv.height/2)/KRT.s],krtBildP=(x,z)=>[KRT.cv.width/2+(x-KRT.x)*KRT.s,KRT.cv.height/2+(z-KRT.z)*KRT.s];
 function krtZoom(f){const a=krtWelt(...KRT.c);KRT.s*=f;krtGrenzen();const b=krtWelt(...KRT.c);KRT.x+=a[0]-b[0];KRT.z+=a[1]-b[1];krtGrenzen()}
+function krtInfo(n,x,z){
+  const e=KRT.ui?.querySelector('#krt-info');if(!e)return;
+  KRT.selected={n,x,z};
+  e.innerHTML=`<b style="display:block;font-size:20px;color:#ffd79a">${n}</b><div style="margin:8px 0;color:#cdb98c">${krtTyp(n)} · ${krtEntdeckt(n)}</div><p style="line-height:1.45">${krtDescription(n)}</p><div style="font-size:13px;color:#a99c87">X ${Math.round(x)} · Z ${Math.round(z)} · ${Math.round(Math.hypot(pl.x-x,pl.z-z)/4)} m entfernt</div><button type="button" id="krt-set" style="margin-top:12px">Als Navigationsziel setzen</button>`;
+  e.style.display='block';
+  e.querySelector('#krt-set').onclick=ev=>{ev.stopPropagation();krtMark(x,z,n);e.style.display='none'};
+}
+function krtMark(x,z,n){
+  const d=krtD();d.m=[Math.round(x),Math.round(z)];
+  d.markers=d.markers||[];d.markers=d.markers.filter(a=>a.n!==n);
+  d.markers.push({n,x:Math.round(x),z:Math.round(z)});
+  ton('klick',undefined,0,0,{v:.7});merke();
+}
+function krtOrtTreffer(p){
+  let best=null,bd=24*KRT.cv.width/1700;
+  for(const[n,x,z]of KRT_ORTE){
+    if(!krtFilter(n)||!krtKennt(x,z))continue;
+    const q=krtBildP(x,z),d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(d<bd){bd=d;best=[n,x,z]}
+  }
+  return best
+}
 function krtKlick(){
   const p=krtWelt(...KRT.c),k=KRT.cv.width/1700;
   if(KRT.reise){const s=poStege().find(s=>{const q=krtBildP(s.x,s.z);return Math.hypot(q[0]-KRT.c[0],q[1]-KRT.c[1])<30*k});if(s)poReise(s);return}
+  const hit=krtOrtTreffer(KRT.c);if(hit){krtInfo(...hit);return}
   const m=HABE.talkarte.m;if(m){const q=krtBildP(...m);if(Math.hypot(q[0]-KRT.c[0],q[1]-KRT.c[1])<20*k){HABE.talkarte.m=0;ton('klick',undefined,0,0,{v:.5});return}}
   if(p[0]>2&&p[1]>2&&p[0]<W-2&&p[1]<D-2){HABE.talkarte.m=p.map(Math.round);ton('klick',undefined,0,0,{v:.7})}}
 const krtHalt=e=>{e.stopImmediatePropagation();e.preventDefault()};
@@ -102,7 +196,7 @@ document.addEventListener('mousemove',e=>{if(!KRT.an)return;krtHalt(e);const k=d
   if(KRT.zieh){KRT.zieh+=Math.abs(dx)+Math.abs(dy);KRT.x-=dx/KRT.s;KRT.z-=dy/KRT.s;krtGrenzen();return}
   if(document.pointerLockElement!==cv){KRT.c=[e.clientX*k,e.clientY*k];return}
   const x=KRT.c[0]+dx,y=KRT.c[1]+dy;KRT.c=[clamp(x,0,KRT.cv.width),clamp(y,0,KRT.cv.height)];KRT.x+=(x-KRT.c[0])/KRT.s;KRT.z+=(y-KRT.c[1])/KRT.s;krtGrenzen()},true);
-document.addEventListener('mousedown',e=>{if(!KRT.an)return;krtHalt(e);if(e.button===0)KRT.zieh=1;else if(e.button===2&&HABE.talkarte)HABE.talkarte.m=0},true);
+document.addEventListener('mousedown',e=>{if(!KRT.an)return;if(e.target.closest?.('#talkarte-ui'))return;krtHalt(e);if(e.button===0)KRT.zieh=1;else if(e.button===2&&HABE.talkarte){const d=krtD(),p=krtWelt(...KRT.c),mark=d.markers?.find(a=>Math.hypot(a.x-p[0],a.z-p[1])<18/KRT.s);if(mark){d.markers=d.markers.filter(a=>a!==mark);if(d.m&&Math.hypot(d.m[0]-mark.x,d.m[1]-mark.z)<2)d.m=0;merke()}else d.m=0}},true);
 document.addEventListener('mouseup',e=>{if(!KRT.an||e.button)return;krtHalt(e);const k=KRT.zieh;KRT.zieh=null;if(k&&k<9)krtKlick()},true);
 document.addEventListener('wheel',e=>{if(!KRT.an)return;e.stopImmediatePropagation();krtZoom(e.deltaY<0?1.18:1/1.18)},{capture:true,passive:true});
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!Qs.has('test'))karteZu()},true);
@@ -134,7 +228,7 @@ function karteMal(){
   let tip=null;const nah=(p,r)=>Math.hypot(p[0]-KRT.c[0],p[1]-KRT.c[1])<r*k;
   const kompakt=s<.78*k,dist=(x,z)=>Math.round(Math.hypot(pl.x-x,pl.z-z)/4)+' m';
   const posten=poListe().filter(o=>o.notiz||krtKennt(o.x,o.z));
-  if(!KRT.reise)for(const[n,x,z,notiz]of KRT_ORTE){const p=krtBildP(x,z),da=krtKennt(x,z);
+  if(!KRT.reise)for(const[n,x,z,notiz]of KRT_ORTE){if(!krtFilter(n))continue;const p=krtBildP(x,z),da=krtKennt(x,z);
     if(da&&nah(p,18))tip=[n,dist(x,z)+'   ·   X '+x+'   Z '+z,KRT_DETAILS[n]?.[0]||notiz];
     if(da&&s>1.3*k&&KRT_DETAILS[n])for(const [a,b,t] of KRT_DETAILS[n].slice(1)){
       if(!krtKennt(a,b))continue;
@@ -170,6 +264,7 @@ function karteMal(){
   const z=ozMarke(),q=z===undefined?GOAL[mission].at():z;
   if(q){const p=krtBildP(q.x,q.z),r=(9+3*puls)*k;g.fillStyle='#e08a1e';g.strokeStyle='#4a2508';g.lineWidth=2*k;g.beginPath();g.moveTo(p[0],p[1]-r);g.lineTo(p[0]+r,p[1]);g.lineTo(p[0],p[1]+r);g.lineTo(p[0]-r,p[1]);g.closePath();g.fill();g.stroke();if(nah(p,18))tip=[OZ.jetzt?.t||GOAL[mission].t,OZ.jetzt?.s||GOAL[mission].s]}
   const m=HABE.talkarte?.m;if(m){const p=krtBildP(...m);g.fillStyle='#1f5fa8';g.strokeStyle='#eaf2ff';g.lineWidth=2*k;g.beginPath();g.moveTo(...p);g.bezierCurveTo(p[0]-13*k,p[1]-16*k,p[0]-9*k,p[1]-30*k,p[0],p[1]-30*k);g.bezierCurveTo(p[0]+9*k,p[1]-30*k,p[0]+13*k,p[1]-16*k,...p);g.fill();g.stroke();if(nah([p[0],p[1]-14*k],18))tip=['Deine Marke',Math.round(Math.hypot(m[0]-pl.x,m[1]-pl.z)/4)+' m · Klick entfernt sie']}
+  for(const mark of HABE.talkarte?.markers||[])if(krtFilter(mark.n)){const p=krtBildP(mark.x,mark.z);g.fillStyle='#1f5fa8';g.strokeStyle='#eaf2ff';g.lineWidth=2*k;g.beginPath();g.arc(...p,7*k,0,7);g.fill();g.stroke();if(nah(p,16))tip=[mark.n||'Eigener Wegpunkt',Math.round(Math.hypot(mark.x-pl.x,mark.z-pl.z)/4)+' m · Rechtsklick entfernt']}
   {const p=krtBildP(pl.x,pl.z);g.save();g.translate(...p);g.rotate(-pl.yaw);g.fillStyle='#10212b';g.strokeStyle='#f4ead0';g.lineWidth=2.5*k;g.beginPath();g.moveTo(0,-14*k);g.lineTo(9*k,10*k);g.lineTo(0,5*k);g.lineTo(-9*k,10*k);g.closePath();g.stroke();g.fill();g.restore()}
   // Rand, Legende, Zeiger
   const gr=g.createRadialGradient(B/2,h/2,h*.45,B/2,h/2,B*.68);gr.addColorStop(0,'#0000');gr.addColorStop(1,'#0b0704b8');g.fillStyle=gr;g.fillRect(0,0,B,h);

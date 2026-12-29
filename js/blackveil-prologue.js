@@ -68,6 +68,32 @@ BV.k12=KAPS.find(k=>k.n===12);
 const bvSuche=()=>!BV.state.terminal||!BV.state.capsule12;
 const bvZiel=()=>BV.state.terminal?{x:BV.k12.x+4,y:KY+5,z:BV.k12.z+PN[BV.k12.s][2]*3}:{x:KX+BV_TX,y:KY+5,z:KZ-9};
 
+function bvDeko(){
+  const Y=KY;
+  // Silent Ward: Wartungswagen, lose Werkzeugkiste und Kabelkanäle.
+  box(KX-68,Y,KZ+8,KX-63,Y+2,KZ+11,DUNKEL);
+  box(KX-67,Y+3,KZ+8,KX-64,Y+3,KZ+11,STEEL);
+  box(KX-66,Y+4,KZ+9,KX-65,Y+4,KZ+10,GELB);
+  for(const z of[KZ+8,KZ+11])box(KX-68,Y,z,KX-63,Y,z+1,WOOD);
+  for(const x of[KX-72,KX-70,KX-68])box(x,Y+1,KZ+13,x,Y+7,KZ+13,RUSSB);
+  // Vorraum: Kabelkanäle und ein abgedeckter Sicherungskasten.
+  box(KX-11,Y+1,KZ-12,KX-9,Y+2,KZ-10,STEEL);
+  box(KX-10,Y+3,KZ-12,KX-10,Y+7,KZ-10,RUSSB);
+  box(KX-10,Y+4,KZ-12,KX-10,Y+5,KZ-10,NEONB);
+  for(const z of[KZ-11,KZ-7,KZ-3])box(KX-12,Y+8,z,KX+18,Y+8,z,STEEL);
+  // Generatorraum: offener Teilewagen und Rohre bleiben außerhalb der Laufwege.
+  box(KX+14,Y,KZ+24,KX+17,Y+2,KZ+27,DUNKEL);
+  box(KX+14,Y+3,KZ+24,KX+17,Y+3,KZ+27,STEEL);
+  box(KX+15,Y+4,KZ+25,KX+16,Y+4,KZ+26,GELB);
+  box(KX+14,Y+1,KZ+24,KX+14,Y+8,KZ+24,RUSSB);
+  box(KX+17,Y+1,KZ+24,KX+17,Y+8,KZ+24,RUSSB);
+  // Sicherheitsraum: abgenutzte Sitzfläche, Aktenstapel und Warnlampe.
+  box(KX+10,Y,KZ-30,KX+13,Y+1,KZ-27,WOOD);
+  box(KX+11,Y+2,KZ-29,KX+12,Y+2,KZ-28,PULTG);
+  box(KX+11,Y+3,KZ-29,KX+12,Y+3,KZ-28,NEONB);
+  for(let i=0;i<4;i++)box(KX+14,Y+i*.08,KZ-24-i*.2,KX+16,Y+.06+i*.08,KZ-23-i*.2,i%2?PULTG:CONC);
+}
+
 /* --------------------------------------------------- ASCENSION-Terminal
    Links ein Plan der Anlage mit allen Kapseln an ihrem echten Platz, rechts die Akte. Klick oder Pfeiltasten wählen, E schließt */
 const BV_AKTE={
@@ -231,8 +257,14 @@ function bvAfterBauKryo(q){
   box(KX+4,Y,KZ-32,KX+13,Y+1,KZ-31,DUNKEL);box(KX,Y,KZ-27,KX,Y+7,KZ-25,DUNKEL);
   pult('knopf','bv_spind','Spind der Wartung',KX+1.5,Y+4.8,KZ-25.5,'e',{zahlen:1,schild:{},sperr:()=>HABE.bv_spind?'Leer. Nur noch ein Paar Handschuhe in Größe Kind.':'',f:bvSpind});
   pult('knopf','bv_kam','Kameras der Anlage',KX+9,Y+8.1,KZ-33.5,'s',{zahlen:1,schild:{},f:()=>kamera(BV_KAMS)});
+  pult('knopf','bv_kamera_aus','Bewegungsmelder / Kamera',KX+13,Y+5.2,KZ-33.5,'e',{zahlen:1,schild:{},c:[.35,.8,.95],
+    sperr:()=>enSecu()?'':'Kein Strom. Bewegungsmelder und Kamera sind offline.',
+    f:()=>{
+      HABE.bv_kameraAus=!HABE.bv_kameraAus;merke();setGoal();
+      say(HABE.bv_kameraAus?'Bewegungsmelder und Kameras sind offline.':'Bewegungsmelder und Kameras sind wieder online.',3)
+    }});
   for(let i=0;i<6;i++)tafel(KX+9+(i%3-1)*4.1,Y+(i<3?8.25:5.75),KZ-32.66,'s',3.5,2,(g,w,h)=>bvMonitor(g,w,h,i),{at:-1,weit:45,e:1.15,px:80,neu:180+i*17});
-  bwBau(q);enBau();elBau();tkBau();
+  bwBau(q);enBau();elBau();tkBau();evtBau();missBau();bvDeko();
   // Durchgänge aus der Panzerung nehmen. Gesichert wird erst, wenn auch die Kapselsockel stehen
   for(const[p,A,I]of R0){pzMark(p,...A);pzMark(p,...I,0)}
   for(const[a,b,c,d]of BV_TUER)pzMark(q,KX+a,Y,KZ+b,KX+c,Y+8,KZ+d,0);
@@ -279,7 +311,7 @@ function bvWeg(x0,z0,x1,z1){const r=1.3,a=pl.x-x0+r,b=x1+r-pl.x,c=pl.z-z0+r,d=z1
   for(const[,x,z]of[[a,-a,0],[b,b,0],[c,0,-c],[d,0,d]].sort((p,q)=>p[0]-q[0]))if(!hitBox(pl.x+x,pl.y+.1,pl.z+z,1.1,6.9)){pl.x+=x;pl.z+=z;return}}
 let bvZielT='';
 function bvStep(dt){
-  bwStep(dt);enStep(dt);elStep(dt);tkStep(dt);
+  bwStep(dt);enStep(dt);elStep(dt);tkStep(dt);evtStep(dt);
   const kam=KAM.an&&KAM.l===BV_KAMS;if(kam!==BV.kam){BV.kam=kam;cv.style.filter=kam?'grayscale(.85) contrast(1.15) brightness(1.1)':''}
   BV.hub=HABE.auf_kryogen?Math.min(1,(BV.hub??1)+dt/1.2):0;
   if(mission===0&&tick%30===5){const s=GOAL[0].t+GOAL[0].s;if(s!==bvZielT){bvZielT=s;setGoal()}}

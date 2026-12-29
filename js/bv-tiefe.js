@@ -23,7 +23,7 @@ const TIEF_RAUM=[
 ];
 const WEST07={zeit:0,zu:false,ort:-1,licht:null,alarm:0,spur:null};
 const tiefZ=i=>TIEF_Z+(i-1)*48;
-const tiefDaten=()=>HABE.tief??={wege:[0,0,0,0],wort:0};
+const tiefDaten=()=>HABE.tief||(HABE.tief={wege:[0,0,0,0],wort:0});
 function tiefSprich(i){
   const d=tiefDaten();
   if(d.ende==='aus'||d.wort&(1<<i))return;
@@ -108,6 +108,7 @@ function tiefBau(q){
     }
   }
   mag07Bau();
+  erkBau();
   // Drei durchgehende Treppen, außen je ein unüberwachter Weg
   for(let i=1;i<4;i++){
     const Z=tiefZ(i)-24,y=TIEF_Y[i],d=TIEF_Y[i-1]-y;
@@ -209,12 +210,14 @@ function tiefTor(zu){
   ton('west_schott',TIEF_X,11,z,{ref:32,v:.8});
 }
 function tiefReset(){
+  erkStart();
   mag07Tor(!!HABE.tief?.tor);
   WEST07.zu=!!V[idx(TIEF_X,11,tiefZ(2)+19)];
   tiefTor(false);Object.assign(WEST07,{ort:-1,zeit:0,alarm:0,spur:null,echo:null,himmel:0});
 }
 function tiefStep(dt){
   if(!WEST07.licht)return;
+  erkStep(dt);
   const x=pl.x-TIEF_X,i=pl.z>=tiefZ(0)-50&&pl.z<tiefZ(0)-24&&x>=-46&&x<=5?0:Math.floor((pl.z-TIEF_Z+72)/48);
   if(i<0||i>3||Math.abs(x)>62||pl.y>TIEF_Y[i]+7||KRYO.in){
     WEST07.licht[3]=0;WEST07.ort=-1;WEST07.spur=null;WEST07.alarm=0;tiefTor(false);return;

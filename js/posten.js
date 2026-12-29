@@ -2,7 +2,7 @@
 /* Außenposten. Einnehmen heißt: selbst an die Funkzentrale. Wer sie wegsprengt, bekommt eine Ruine ohne Nutzen.
    HABE.posten.costa = {stand:'feind'|'dein'|'ruine', aus:Bitmaske der ausgeschalteten Wachen, losung, fort, granaten} */
 const PO={wache:[],leute:[],t:0,rede:null,schuss:null,fahne:null,steg:[],bl:null,da:false,gesagt:false};
-const poD=()=>(HABE.posten??={}).costa??={stand:'feind',aus:0};
+const poD=()=>{HABE.posten||(HABE.posten={});return HABE.posten.costa||(HABE.posten.costa={stand:'feind',aus:0})};
 const poStand=()=>HABE.posten?.costa?.stand||'feind';
 const PO_Y=22,PO_HAUS=[1186,1576];
 // x, z, Bewegungsradius. Die ersten zwei stehen am Aufgang und reden

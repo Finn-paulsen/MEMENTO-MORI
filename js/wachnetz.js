@@ -11,6 +11,47 @@ const WACHNETZ=[
 const wachAktiv=e=>e&&e.hp>0&&!e.auf&&!e.ko&&!e.frei&&!e.freund&&!e.ziv&&!e.eis&&!(e.flieht>0||e.taumel>0||e.burn>0);
 const wachBereit=a=>!(a.gebiet&&revD(a.gebiet)?.frei)&&!HABE.alarmAus?.[a.id]&&V[a.pult.at]===RED&&!a.pult.weg;
 const wachNormal=e=>!e.art&&!e.boss&&!e.freund&&!e.ziv&&!e.frei&&!e.ko&&!e.streife&&!e.hg&&!e.eden&&!e.kap&&(!!e.wache||['saw','tower','quarry','bahn','stahl','hafen','flug'].includes(e.k));
+const SICHER_ZUSTAND=['normal','verdacht','suche','alarm','kampf'];
+function sicherZustand(e){return SICHER_ZUSTAND[e.sicherZustand||0]}
+function sicherSicht(e,l){
+  if(!wachNormal(e))return l<240;
+  const breite=e.sicherZustand>=3?.82:.61;
+  const dx=-Math.sin(e.yaw)*(pl.x-e.x)-Math.cos(e.yaw)*(pl.z-e.z);
+  return dx/(l||1)>breite;
+}
+function sicherAkustik(e,r,stark){
+  if(!wachNormal(e)||e.auf||e.ko||e.frei)return;
+  const d=Math.hypot(e.x-pl.x,e.z-pl.z);
+  if(d>r||Math.abs(e.y-pl.y)>(r>100?17:12))return;
+  e.lk=[pl.x,pl.y,pl.z];e.tx=pl.x;e.tz=pl.z;e.wait=stark?7:4;e.sus=Math.max(e.sus||0,stark?32:18);
+  e.sicherZustand=stark?3:1;
+  if(stark)e.alert=Math.max(e.alert||0,8);
+}
+function sicherStep(e,dt,dist){
+  if(!wachNormal(e))return;
+  if(e.see){
+    e.sicherZustand=e.alert>0&&dist<55?4:3;
+    e.sicherVerschwunden=0;
+    return;
+  }
+  if(e.lk&&e.sicherZustand>=3){
+    e.sicherVerschwunden=(e.sicherVerschwunden||0)+dt;
+    if(e.sicherVerschwunden>10){e.sicherZustand=2;e.lk=null;e.sicherVerschwunden=0;e.sus=Math.max(e.sus||0,12)}
+  }else if(e.sicherZustand===2&&(e.sus||0)<8){
+    e.sicherZustand=1;e.sus=8;
+  }else if(e.sicherZustand===1&&(e.sus||0)<2){
+    e.sicherZustand=0;e.sus=0;e.alert=0;e.tx=e.x;e.tz=e.z
+  }
+}
+function sicherSensor(){
+  if(!enSecu()||HABE.bv_kameraAus||KRYO.in||pl.y>KY+9||kryoFern(pl.x,pl.z)>45)return;
+  if(Math.hypot(pl.vx,pl.vz)<5)return;
+  if(!BW.d||BW.d.m==='zu')return;
+  const p=[pl.x,pl.eye-1,pl.z],d=[BW.d.x-pl.x,BW.d.y+3.8-pl.eye+1,BW.d.z-pl.z],l=Math.hypot(...d);
+  if(l<55&&!ray(BW.d.x,BW.d.y+3.8,BW.d.z,d[0]/l,d[1]/l,d[2]/l,l-1)){
+    BW.d.lk=p;BW.d.sus=22;BW.d.alert=6;BW.d.sicherZustand=3;bwModus(BW.d,'sucht')
+  }
+}
 function wachBau(){
  for(const a of WACHNETZ){
    const {x,y,z}=a;
@@ -75,6 +116,7 @@ function wachRuf(a,e){
  say(a.name+' · Alarm! '+(n?n+' Wachen rücken nach.':'Keine Reserve mehr.'),4)
 }
 function wachNetzStep(dt){
+ sicherSensor();
  for(const a of WACHNETZ){
    if(!wachBereit(a)){if(a.lauf||a.sirene>0)wachStumm(a);continue}
    if(a.sirene>0){

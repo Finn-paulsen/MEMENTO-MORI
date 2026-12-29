@@ -144,7 +144,27 @@ const nahe=()=>{const nm=naheMehr();if(nm)return nm;let b=null,d=9;for(const id 
 const aufg=()=>foes.find(e=>e.auf&&e.hp>0&&!e.frei&&Math.hypot(e.x-pl.x,e.z-pl.z)<8&&Math.abs(e.y-pl.y)<5);
 const tuerK=()=>!DLG&&Math.hypot(pl.x-702,pl.z-918.5)<8&&Math.abs(pl.y-WK.g)<4&&V[idx(704,WK.g+3,918)]===STEEL;
 function useTip(){if(KRYO.in)return KRYO.t>1.4?'E: gegen das Eis schlagen':'';if(DLG||KAM.an||FLIEG.an||MASCH.an)return'';if(pz)return ptip(pz)+(bro.act&&!bro.cell&&!bro.stay&&mission>4?'   ·   B Bruder':'');if(!drive){if(tuerK())return HABE.karte?'E: Westtür mit Karte öffnen':'Westtür. Braucht eine Karte. Oder Gewalt.';const a=aufg();if(a)return(a.weiss&&!HABE['pin_'+a.weiss]?'E: nach dem Code fragen':'E: laufen lassen')+'   ·   V: nicht';const n=nahe();if(n)return'E: '+(n==='bruder'?'mit deinem Bruder reden':n==='wand'?'die Wand ansehen':nameVon(n)+' ansprechen');const g=revNah();if(g)return 'E · '+revAktion(g,false)}const mt=maschTip();if(mt)return mt;return useTip0()}
-function use(){if(KRYO.in){kryoSchlag();return}if(DLG){waehle(0);return}if(KAM.an){kamera(KAM.l);return}if((FLIEG.an||MASCH.an)&&maschUse())return;if(!drive){if(!pz)pz=pzSuche();if(pz){bedien(pz,1);return}if(tuerK()&&HABE.karte){box(704,WK.g,916,704,WK.g+8,921,0);markBox(704,WK.g,916,704,WK.g+8,921);ton('tuer',704,WK.g+4,918);return}const a=aufg();if(a){if(verhoer(a))return;a.frei=true;a.auf=false;a.flieht=12;a.k='frei';RUF.ehre+=2;broUrteil(3,'„Gut. Das war richtig.“');funk('„Danke. Danke! Ich war nie hier.“');return}const n=nahe();if(n){rede(n);return}const g=revNah();if(g){revAktion(g,true);return}}if(maschUse())return;use0()}
+function use(){if(KRYO.in){kryoSchlag();return}if(DLG){waehle(0);return}if(KAM.an){kamera(KAM.l);return}if((FLIEG.an||MASCH.an)&&maschUse())return;if(!drive){if(!pz)pz=pzSuche();if(pz){bedien(pz,1);return}if(tuerK()&&HABE.karte){box(704,WK.g,916,704,WK.g+8,921,0);markBox(704,WK.g,916,704,WK.g+8,921);ton('tuer',704,WK.g+4,918);return}const a=aufg();if(a){
+  if(verhoer(a))return;
+  if(!a.gefangen){
+    a.gefangen=true;a.alert=0;a.sus=0;a.flieht=0;a.lk=null;a.way=null;
+    HABE.gefangene=(HABE.gefangene||0)+1;merke();
+    say('Gefangen genommen. E: freilassen. Umschalt + E: austauschen.',5);
+    return
+  }
+  if(keys.ShiftLeft){
+    a.gefangen=false;a.frei=true;a.auf=false;a.flieht=12;a.k='frei';
+    HABE.gefangeneAustausch=(HABE.gefangeneAustausch||0)+1;
+    GELD.n+=25;RUF.ehre+=1;merke();
+    broUrteil(2,'„Ein Gefangener weniger. Dafür gibt es keinen Preis.“');
+    funk('„Wer gibt eine Wache her, bekommt fünfundzwanzig Mark.“',4);
+  }else{
+    a.gefangen=false;a.frei=true;a.auf=false;a.flieht=12;a.k='frei';
+    RUF.ehre+=2;merke();broUrteil(3,'„Gut. Das war richtig.“');
+    funk('„Danke. Danke! Ich war nie hier.“',4)
+  }
+  return
+}const n=nahe();if(n){rede(n);return}const g=revNah();if(g){revAktion(g,true);return}}if(maschUse())return;use0()}
 /* Bruder: B kommt oder wartet, N gibt Deckung, B auf einen Schalter lässt ihn bedienen */
 bro.order='komm';function befehl(n){if(!bro.act||bro.cell||bro.stay){if(mission>=4&&!bro.cell&&bro.act)say('Dein Bruder ist am Hof. Sprich dort mit ihm.',2.5);return}if(n){bro.order=bro.order==='deckung'?'komm':'deckung';say(bro.order==='deckung'?'„Ich geb dir Deckung!“':'„Ich bleib dicht bei dir.“',2);return}if(pz&&pz.typ!=='zeiger'){bro.tu={c:pz,t:0};say('„Mach ich.“',1.8);return}bro.tu=null;bro.order=bro.order==='warte'?'komm':'warte';say(bro.order==='warte'?'„Ich warte hier.“':'„Bin unterwegs.“',2)}
 function broZiel(){const b=bro;if(b.tu){const c=b.tu.c,N=PN[c.n],a=N[1]?[0,-4.5]:[N[0]*4.5,N[2]*4.5];return{x:c.x+a[0],y:c.y-6,z:c.z+a[1],tu:true}}return pl}

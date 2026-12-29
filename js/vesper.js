@@ -25,7 +25,7 @@ const VS_REDE={
 };
 
 const VS07={punkte:[],zeit:0,fenster:null,karte:false,bot:null};
-const vsD=()=>HABE.vesper??={};
+const vsD=()=>HABE.vesper||(HABE.vesper={});
 const vsFarb=['#62eced','#ffbd6d','#f3e7ae','#ffa567','#97efac','#e9a1fd'];
 const vsTitel=['Neonhafen','Costa Ferrum','Gläserne Wüste','Helios','Unterstadt','Obelisk'];
 const vsOrt=[[1272,1508],[1100,1554],[1786,773],[1635,1100],[1266,786],[243,634]];

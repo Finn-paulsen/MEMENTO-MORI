@@ -20,7 +20,7 @@ const EDEN_TEXT={
 };
 
 const ED={heat:0,t:0,ruhe:0,zeit:0,gerufen:0,helfer:[],relais:[],ort:null};
-const edenD=()=>HABE.eden??={};
+const edenD=()=>HABE.eden||(HABE.eden={});
 const edenHier=()=>!KRYO.in&&(HABE.wach||mission>0)&&pl.y>20&&Math.hypot(pl.x-305,pl.z-746)<138;
 const edenNetz=()=>ED.relais.every(i=>V[i]===NEONB)&&!HABE.eden?.still;
 function edenBau(){

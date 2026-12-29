@@ -1,7 +1,7 @@
 'use strict';
 // Die Rückseite der Schichtkarte. Eigene Szene, die Welt und ihre Physik ruhen.
 const ECHO47={an:null,orte:[],titel:['Der leere Haken','Unter der Sohle','Die Durchschrift'],ort:['Jules Hof','Steinbruch','Archivhof']};
-const echo47Stand=()=>HABE.schichtspur||{n:0};
+const echo47Stand=()=>HABE.schichtspur||(HABE.schichtspur={n:0});
 function echo47Bau(){
  for(const [i,[x,z,h]] of [[331,804,0],[748,468,0],[1092,352,82]].entries()){
    let p;

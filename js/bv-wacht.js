@@ -55,8 +55,18 @@ function bwFrei(){HABE.bv_frei=true;enAlle();merke();kryoLampen(true);setGoal();
    m: raus (aus der Luke), streife, sucht (etwas gehört oder verloren), jagt, heim (zur Wartung gerufen), zu */
 const BW_WEG=[[-5,0],[-30,0],[-70,0],[-45,0],[-5,0],[4,6.5],[10,0],[4,-6.5]];
 function bwLos(){if(BW.d||HABE.bv_los||!HABE.kryo||!bwHier())return;BW.luke=Math.max(BW.luke,.001);ton('bunkertuer',BW_LX,KY+10,BW_LZ,{v:1.3,r:.72,ref:60,str:0});
-  const e=neuerFoe('nacht',BW_LX,BW_LZ,0,{art:'drohne',typ:'wache07',hp:115,mut:1e9,modell:null,a:0,m:'raus',mt:0,wp:0,sus:0});Object.assign(e,{x:BW_LX,z:BW_LZ,y:KY+8.6,home:{x:BW_LX,z:BW_LZ,r:1},yaw:Math.PI/2,lk:[BW_LX,0,BW_LZ]});BW.d=e;
+  const e=neuerFoe('nacht',BW_LX,BW_LZ,0,{art:'drohne',typ:'wache07',hp:115,mut:1e9,modell:null,a:0,m:'raus',mt:0,wp:0,sus:0});Object.assign(e,{x:BW_LX,z:BW_LZ,y:KY+8.6,home:{x:BW_LX,z:BW_LZ,r:1},yaw:Math.PI/2,lk:[BW_LX,0,BW_LZ],teile:{sensor:0,antrieb:0,waffe:0}});BW.d=e;
   spaeter(2.2,()=>{if(BW.d===e){setGoal();if(!BW.gesagt.drohne){BW.gesagt.drohne=1;say('Da draußen fliegt etwas. In die Nebenräume passt es nicht.',5)}}})}
+function bwDrohnenTreffer(e,d){
+  if(e.typ!=='wache07'||!e.teile)return;
+  const t=e.teile;
+  if(t.sensor<1)t.sensor=Math.min(1,t.sensor+d/115*.42);
+  else if(t.waffe<1)t.waffe=Math.min(1,t.waffe+d/115*.48);
+  else t.antrieb=Math.min(1,t.antrieb+d/115*.55);
+  if(t.sensor>=1&&!e.sensorGemeldet){e.sensorGemeldet=true;say('Der Sensor der Drohne flackert. Ihre Sicht wird schlechter.',3)}
+  if(t.waffe>=1&&!e.waffeGemeldet){e.waffeGemeldet=true;say('Die Waffenhalterung der Drohne ist beschädigt.',3)}
+  if(t.antrieb>=1&&!e.antriebGemeldet){e.antriebGemeldet=true;say('Die Drohne verliert Höhe. Der Antrieb ist beschädigt.',3)}
+}
 const bwSaal=x=>x<BW_WAND;
 // Fliegt zum Punkt. Zwischen Saal und Vorraum führt der Weg durch die Mitte des Durchgangs
 function bwFlug(e,x,z,v,dt){x=clamp(x,KWEST+12,KX+13);const s=bwSaal(x);z=clamp(z,KZ+.5-(s?2.4:9),KZ+.5+(s?2.4:9));
@@ -71,7 +81,8 @@ function bwModus(e,m){if(e.m===m)return;const alt=e.m;e.m=m;e.mt=0;BW.alarm=m===
 const bwWeite=()=>(LAMPE.u[3]>0?64:HABE.bv_licht?42:26)*elBlick();
 function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=pl.eye-1-(e.y+3.8),unten=pl.y<KY+9;e.mt+=dt;e.a+=dt;e.cool-=dt;
   if((tick+3)%6===0){const L=Math.hypot(l,hoch)||1,c=(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz)/(l||1);
-    e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1)&&!tkDampf(e.x,e.z,pl.x,pl.z);
+    const sensor=e.teile?.sensor>=1?.55:1;
+    e.see=unten&&!KRYO.in&&L<(e.m==='jagt'?75:bwWeite())*sensor&&(c>(e.m==='jagt'?.1:.77)||L<6)&&!ray(e.x,e.y+3.8,e.z,dx/L,hoch/L,dz/L,L-1)&&!tkDampf(e.x,e.z,pl.x,pl.z);
     // Rennen und Schüsse hört sie auch von hinten
     if(e.m==='streife'&&unten&&(l<30&&Math.hypot(pl.vx,pl.vz)>24||e.alert>0)){e.alert=0;e.lk=[pl.x,0,pl.z];bwModus(e,'sucht');ton('geraet',e.x,e.y,e.z,{v:.8,r:1.2,ref:40})}}
   if(e.see){e.lk=[pl.x,0,pl.z];e.weg=0;e.sus+=dt*clamp(2.1-l/bwWeite()*1.5,.5,2);if((e.piep=(e.piep||0)-dt)<=0&&e.m!=='jagt'){e.piep=.42-Math.min(.3,e.sus*.3);ton('geraet',e.x,e.y+4,e.z,{v:.7,r:1.5+e.sus*.6,ref:40,min:.05})}}else{e.sus=Math.max(0,e.sus-dt*.4);e.weg=(e.weg||0)+dt}
@@ -85,10 +96,12 @@ function bwDrohne(e,dt){const dx=pl.x-e.x,dz=pl.z-e.z,l=Math.hypot(dx,dz),hoch=p
   case'streife':{const p=BW_WEG[e.wp%BW_WEG.length];if(e.halt>0){e.halt-=dt;flug(e.x,e.z,1);bwDreh(e,e.hy+Math.sin((2.4-e.halt)*2.6)*1.25,2.4,dt)}else{if(flug(KX+p[0],KZ+.5+p[1],10)<2){e.wp++;e.halt=2.4;e.hy=e.yaw}bwDreh(e,nach(),2.2,dt)}break}
   case'sucht':{s=flug(e.lk[0],e.lk[2],13);if(s<9||Math.hypot(e.vx,e.vz)<1.5)bwDreh(e,Math.atan2(-(e.lk[0]-e.x),-(e.lk[2]-e.z))+Math.sin(e.mt*1.9)*1.1,2.4,dt);else bwDreh(e,nach(),3,dt);if(e.mt>8)bwModus(e,'streife');break}
   case'jagt':{const q=e.lk,D=Math.hypot(q[0]-e.x,q[2]-e.z),z=e.see&&D<15;if(z)flug(e.x+Math.cos(e.a*1.4)*5,e.z+Math.sin(e.a*1.4)*5,9);else flug(q[0],q[2],17);bwDreh(e,Math.atan2(-(q[0]-e.x),-(q[2]-e.z)),3.4,dt);
-    if(e.see&&e.cool<=0&&l<60){e.salve=(e.salve||0)+1;e.cool=e.salve%3?.17:1.7;const y=e.y+3.4,o=[e.x-Math.sin(e.yaw)*1.8,y,e.z-Math.cos(e.yaw)*1.8],hit=R()<clamp(.62-l/110-Math.hypot(pl.vx,pl.vz)*.008,.1,.55),b=[pl.x+(hit?0:(R()-.5)*7),pl.eye-1.2+(hit?0:R()*2-1),pl.z+(hit?0:(R()-.5)*7)];
+    if(e.see&&e.teile?.waffe>=1)e.cool=Math.max(e.cool,.8);
+    if(e.see&&e.teile?.waffe<1&&e.cool<=0&&l<60){e.salve=(e.salve||0)+1;e.cool=e.salve%3?.17:1.7;const y=e.y+3.4,o=[e.x-Math.sin(e.yaw)*1.8,y,e.z-Math.cos(e.yaw)*1.8],hit=R()<clamp(.62-l/110-Math.hypot(pl.vx,pl.vz)*.008,.1,.55),b=[pl.x+(hit?0:(R()-.5)*7),pl.eye-1.2+(hit?0:R()*2-1),pl.z+(hit?0:(R()-.5)*7)];
       BLITZ.push({p:[o,b],t:.09,c:[1,.22,.1]});flash(...o,[2.6,.7,.4],26,.06);ton('energie',e.x,y,e.z,{v:.45,r:2.3,ref:40,min:.05});if(hit)hurt(8);else funken(...b,3,14)}
     if((e.weg||0)>2.6)bwModus(e,'sucht');break}
   case'heim':{s=flug(BW_LX,BW_LZ,12);bwDreh(e,nach(),2.4,dt);if(s<1.2){e.auf=(e.auf||0)+dt;hz=KY+9.4;if(e.auf>2.6){e.m='zu';e.hp=0;BW.alarm=false;BW.zu=true;ton('bunkertuer',BW_LX,KY+10,BW_LZ,{v:1.1,r:.8,ref:50,str:0});setGoal()}}break}}
+  if(e.teile?.antrieb>=1){hz-=2.8+Math.sin(e.a*3.1)*.7;e.vx*=Math.exp(-.7*dt);e.vz*=Math.exp(-.7*dt)}
   e.y+=(hz+Math.sin(e.a*2.3)*.14-e.y)*(1-Math.exp(-1.7*dt));
   if(e.hp<60&&R()<dt*9)puff(e.x,e.y+4.4,e.z,(R()-.5)*2,3,(R()-.5)*2,.7,2.4,1.6,[.12,.12,.13],.4);
   if(l<110)klang('drohne07','l_wind',e.x,e.y+4,e.z,e.m==='jagt'?.8:.6,e.m==='jagt'?2.9:2.3,{ref:20});
@@ -146,6 +159,9 @@ function bwBild(){const Y=KY,t=performance.now()*.001,S1=kaltS;
   // Drohne und Wrack. Der Suchkegel zeigt, wohin sie gerade sieht
   const e=BW.d,an=(o,x,y,z,q,dreh)=>{const s=.56,m=qrot(q,-6*s,-2.4*s,-6*s);o.dr=riTeil(o.dr,'drohne',[x+m[0],y+m[1],z+m[2]],q,s);for(const a of[-3.7,3.7])for(const c of[-3.7,3.7]){const w=qrot(q,a*s,.95*s,c*s);cube(x+w[0],y+w[1],z+w[2],3.5*s,.05,.24*s,qmul(q,qy(dreh?t*33+a+c:a*c)),[.05,.05,.06],0)}};
   if(bwLebt()){const q=qmul(qy(e.yaw),qx(clamp(-Math.hypot(e.vx,e.vz)*.014,-.24,0)));an(e,e.x,e.y+3.8,e.z,q,true);
-    const j=e.m==='jagt',c=j||e.sus>.5?[1,.08,.04]:e.m==='sucht'?[1,.55,.1]:[1,.25,.12],p=qrot(q,0,-.42,-1.72);kugel(e.x+p[0],e.y+3.8+p[1],e.z+p[2],.42,.42,.3,q,c,j?3.2:2.2);
+    const j=e.m==='jagt',besch=e.teile?.waffe>=1,c=j||e.sus>.5?[1,.08,.04]:e.m==='sucht'?[1,.55,.1]:[1,.25,.12],p=qrot(q,0,-.42,-1.72);
+    kugel(e.x+p[0],e.y+3.8+p[1],e.z+p[2],.42,.42,.3,q,besch?[.12,.12,.13]:c,besch?.25:j?3.2:2.2);
+    if(e.teile?.sensor>=1){const p=qrot(q,.55,-.05,-1.3);kugel(e.x+p[0],e.y+3.8+p[1],e.z+p[2],.18,.18,.18,q,[.7,.12,.06],.7)}
+    if(e.teile?.antrieb>=1){for(const s of[-1,1]){const p=qrot(q,s*1.8,-.7,-.3);kugel(e.x+p[0],e.y+3.8+p[1],e.z+p[2],.26,.26,.26,q,[.16,.16,.17],.35)}}
     if(e.m!=='raus'&&e.m!=='heim')for(let i=-3;i<=3;i++){const a=e.yaw+i*.19+Math.sin(t*2.2)*.05,dx=-Math.sin(a),dz=-Math.cos(a),h=ray(e.x,e.y+3.4,e.z,dx*.97,-.24,dz*.97,46),l=h?h.t:46,x=e.x+dx*.97*(1.8+l)/2,z=e.z+dz*.97*(1.8+l)/2;cube(x,e.y+3.4-.24*(1.8+l)/2,z,.035,.035,Math.max(.1,l-1.8),qmul(qy(a),qx(-.2424)),c,j?1.5:.8);if(h)cube(h.x+h.nx*.03,h.y+.03,h.z+h.nz*.03,.34,.05,.34,QT,c,1.6)}}
   const k=BW.wrack;if(k){an(k,k.x,k.y+1.35,k.z,qmul(qy(k.yaw),qmul(qz(.34*Math.min(1,(KY+6-k.y)/6)),qx(.12))),false);if(R()<.05&&k.t>=1)funken(k.x,KY+1.6,k.z,2,8)}}

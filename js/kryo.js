@@ -79,7 +79,7 @@ function kryoLos(){if(kryoTest()){HABE.wach=HABE.heim=true;setGoal();return}
   const k=KAPS[0];Object.assign(KRYO,{in:true,n:0,t:0});Object.assign(pl,{x:k.x+.6,y:KY+1.02,z:k.z+.5,yaw:-Math.PI/2,pitch:0,vx:0,vy:0,vz:0,hp:100});pl.eye=pl.y+6.3;
   // Zwei der vier Wachen sind schon unten und sehen nach
   const L=foes.filter(e=>e.bunker==='stollen'&&!e.weiss&&e.hp>0);L.slice(0,2).forEach((e,i)=>{e.x=e.tx=BUNKER.stollen.x+(i?9:-5);e.z=e.tz=BUNKER.stollen.z-(i?25:18);e.y=KY+.05;e.home={x:BUNKER.stollen.x,z:BUNKER.stollen.z-21,r:9};e.alert=e.sus=0;e.way=null});
-  setGoal();blend=1.6;blendC=[.75,.9,1];kryoFrost();spaeter(1.2,()=>{if(KRYO.in){ton('energie_aus',undefined,0,0,{v:1});funk('„Die Eins lebt noch.“',2.2)}});spaeter(3.35,()=>{if(KRYO.in)funk('„Dann sag das Thorn.“',2.4)});spaeter(6.5,()=>{if(KRYO.in)say('E oder Klick: gegen das Eis schlagen.',5)})}
+  setGoal();blend=1.6;blendC=[.75,.9,1];kryoFrost();klang('kryoherz','l_herz',k.x,KY+3,k.z,.38,1.2,{ref:20});spaeter(.9,()=>{if(KRYO.in)klang('kryoherz2','l_herz',k.x,KY+3,k.z,.28,1.2,{ref:20})});spaeter(1.2,()=>{if(KRYO.in){ton('energie_aus',undefined,0,0,{v:1});funk('„Die Eins lebt noch.“',2.2)}});spaeter(3.35,()=>{if(KRYO.in)funk('„Dann sag das Thorn.“',2.4)});spaeter(6.5,()=>{if(KRYO.in)say('E oder Klick: gegen das Eis schlagen.',5)})}
 function kryoFrost(){let e=document.getElementById('frost');if(!e){e=document.createElement('div');e.id='frost';e.style.cssText='position:absolute;inset:0;pointer-events:none;transition:opacity 1.4s';document.body.insertBefore(e,document.getElementById('hud'))}
   // Eisrand und Sprünge, je Schlag kommen neue dazu
   let s='';const rn=(i=>()=>(i=(i*16807)%2147483647)/2147483647)(77);for(let h=0;h<KRYO.n;h++){const x=36+rn()*28,y=34+rn()*28;for(let a=0;a<9;a++){let w=a*.7+rn()*.5,X=x,Y=y,d='M'+x+' '+y;for(let j=0;j<5;j++){const l=2+rn()*7;w+=(rn()-.5)*.7;X+=Math.cos(w)*l;Y+=Math.sin(w)*l;d+='L'+X.toFixed(1)+' '+Y.toFixed(1)}s+='<path d="'+d+'" fill="none" stroke="#eefaff" stroke-opacity=".8" stroke-width="'+(.12+rn()*.16).toFixed(2)+'"/>'}}
@@ -130,7 +130,7 @@ function kapWeg(){const V0=k=>k.n===1?4.6:4.85,S=4.25;for(const k of KAPS){const
   if(s<V0(k)-a&&!hitBox(x,pl.y+.1,z,1.1,6.9)&&!KAPS.some(o=>{if(o===k)return false;const[b,m]=kapIn(o,x,z);return b<V0(o)&&b>-5&&Math.abs(m)<S})){pl.x=x;pl.z=z}else{pl.x+=N[0]*(V0(k)-a);pl.z+=N[2]*(V0(k)-a)}}}
 let kryoT=0;
 function kryoStep(dt){kaltStep(dt);bvStep(dt);tiefStep(dt);const k0=KAPS[0];KRYO.bl=0;
-  if(KRYO.in){KRYO.t+=dt;pl.x=k0.x+.6;pl.y=KY+1.02;pl.z=k0.z+.5;pl.vx=pl.vy=pl.vz=0;pl.eye=pl.y+6.3;pl.cool=.4;if(mouse){mouse=false;kryoSchlag()}klang('kryo','l_bunker',undefined,0,0,.5,1.3);if(KRYO.t%3.4<dt)puff(pl.x+1.4,pl.eye-.5,pl.z,1.5,.4,0,.5,1.4,1.3,[.9,.96,1],.35)}
+  if(KRYO.in){KRYO.t+=dt;pl.x=k0.x+.6;pl.y=KY+1.02;pl.z=k0.z+.5;pl.vx=pl.vy=pl.vz=0;const erwachen=clamp(KRYO.t/2.4,0,1);pl.eye=pl.y+6.3+Math.sin(KRYO.t*13)*.035*(1-erwachen);pl.pitch=clamp(pl.pitch+.028*(1-erwachen)*Math.sin(KRYO.t*5.7)*dt,-.45,.45);pl.cool=.4;ruck=Math.max(ruck,(1-erwachen)*.085);if(mouse){mouse=false;kryoSchlag()}klang('kryo','l_bunker',undefined,0,0,.5,1.3);if(KRYO.t%3.4<dt)puff(pl.x+1.4,pl.eye-.5,pl.z,1.5,.4,0,.5,1.4,1.3,[.9,.96,1],.35)}
   const nah=kryoFern(pl.x,pl.z)<41&&pl.y<BUNKER.stollen.h;if(nah){const t=performance.now()*.001,l=KRYO.licht;l[0]=clamp(pl.x,KWEST+14,KX);l[2]=clamp(pl.z,KZ-25,KZ+40);bwSaallicht(l,t);if(BW.alarm)klang('kryoalarm','l_alarm',KX,KY+9,KZ,.5,1,{ref:40});
     // Kapseln sind nur Bild, deshalb hier von Hand undurchlässig
     if(!KRYO.in&&pl.y<KY+9)kapWeg();

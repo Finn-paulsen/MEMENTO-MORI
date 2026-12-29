@@ -83,8 +83,8 @@ function revBestand(g){
  g.lokal=true;revGruppe(g,true,d.hilfe);revGruppe(g,false,d.sturm)
 }
 function revSach(g){
- const l=HABE.gebiete??={};
- return l[g.k]??={aus:0,hilfe:0,sturm:0,frei:false,angriff:-1}
+ const l=HABE.gebiete||(HABE.gebiete={});
+ return l[g.k]||(l[g.k]={aus:0,hilfe:0,sturm:0,frei:false,angriff:-1})
 }
 function revVerlust(e){
  if(!e.bezirk||e.abgemeldet)return;
