@@ -65,10 +65,11 @@ async function sprPlausch(P){let i;do i=R()*SPR_WACHEN.length|0;while(SPR.letzte
 function sprStep(dt){if(!running||BENCH)return;
   // Gespräch bricht ab, sobald jemand etwas merkt
   if(SPR.plausch&&!SPR.plausch.P.every(sprRuhig)){SPR.plausch=null;sprStopp();funkT=Math.min(funkT,.1)}
-  SPR.pt-=dt;SPR.st-=dt;SPR.rt-=dt;const s=stufeAngst();if(SPR.stufe<0||s<SPR.stufe)SPR.stufe=s;else if(s>SPR.stufe){SPR.stufe=s;ton('glocke',undefined,0,0,{v:.8,str:0});say('Im Tal nennen sie dich jetzt: '+SPR_STUFE[s]+'.',4)}
+  SPR.pt-=dt;SPR.st-=dt;SPR.rt-=dt;const s=stufeAngst();if(SPR.stufe<0||s<SPR.stufe)SPR.stufe=s;else if(s>SPR.stufe){SPR.stufe=s;if(!ozFremd()){ton('glocke',undefined,0,0,{v:.8,str:0});say('Im Tal nennen sie dich jetzt: '+SPR_STUFE[s]+'.',4)}}
   for(const id in BUNKER){const B=BUNKER[id];if(pl.y<B.h-5&&Math.abs(pl.x-B.x)<36&&Math.abs(pl.z-B.z+12)<32)klang('bunker','l_bunker',undefined,0,0,.5,1,{bus:TA})}
   if(tick%30===9){sprMusik();const frei=!SPR.jetzt&&!SPR.plausch&&funkT<=0&&sayT<=0&&!lines.length&&!DLG&&!KAM.an&&!drive;
     if(mission===0&&HABE.wach&&!HABE.ruf1&&frei&&SPR.ton['|Er kommt. Macht die Lichter an.']&&(SPR.r1=(SPR.r1||0)+.5)>2){HABE.ruf1=true;funk('„Er kommt. Macht die Lichter an.“',4)}
+    else if(frei&&ozFremd()){}
     else if(frei&&SPR.pt<0){const P=sprPaar();if(P){SPR.pt=38+R()*30;sprPlausch(P)}else SPR.pt=2}
     else if(frei&&SPR.st<0){SPR.st=95+R()*60;const c=SITE.city;if(!cityDown&&Math.hypot(pl.x-c.x,pl.z-c.z)<190){const t=SPR_STADT[R()*SPR_STADT.length|0];ton('gong',c.x,c.h+30,c.z,{v:.7,ref:120});spaeter(1.1,()=>{if(!SPR.jetzt)sprich([sprKey('',t)],{ort:()=>[c.x,c.h+30,c.z],ref:110,v:.9})})}}
     else if(frei&&SPR.rt<0&&s>1&&moodTo==='nacht'){SPR.rt=230;const a=R()*6.28,x=pl.x+Math.cos(a)*34,z=pl.z+Math.sin(a)*34,y=pl.y+5;sprich([sprKey('',SPR_REIM[R()*SPR_REIM.length|0])],{ort:()=>[x,y,z],ref:22,v:.75})}}}

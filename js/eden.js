@@ -131,8 +131,8 @@ function edenEnde(w){
 }
 function edenInit(){
   const d=edenD,geh=['Gehen',null],fertig=()=>!!d().ende;
-  mensch('hirte','Silvan · der Hirte',333,27.05,741,[.15,.18,.17],[.66,.53,.27],{fest:true});
-  mensch('nela','Nela · Klinik',273,27.05,740,[.23,.42,.4],[.88,.8,.63],{fest:true});
+  mensch('hirte','Silvan · der Hirte',333,27.05,741,[.15,.18,.17],[.66,.53,.27],{fest:true,modell:'vp_hirte'});
+  mensch('nela','Nela · Klinik',273,27.05,740,[.23,.42,.4],[.88,.8,.63],{fest:true,modell:'vp_nela'});
   const h=EDEN_TEXT.hirte,n=EDEN_TEXT.nela;
   D_.hirte={s:()=>fertig()?d().ende==='hirte'?'fertig':'weg':ED.heat>=6?'alarm':'a',n:{
     a:{t:h.a,o:[['Was zahlt die Direktion?','preis'],['Ich habe die Liste.','deal',null,()=>d().liste],geh]},
@@ -244,7 +244,7 @@ function edenStep(dt){
   const [name,x,z]=edenZiel(d),dx=x-pl.x,dz=z-pl.z;
   const richtung=['N','NO','O','SO','S','SW','W','NW'][(Math.round(Math.atan2(dx,-dz)*4/Math.PI)+8)%8];
   const stufe=ED.heat?'   /   '+ED.heat+' · '+ED_STUFE[ED.heat]:'';
-  ED.ort.hidden=!!(DLG||KAM.an||KRYO.in||d.ende&&!ED.heat);
+  ED.ort.hidden=true; // Das Ziel steht jetzt oben links, siehe ozWahl
   ED.ort.textContent='EDEN VALLEY   /   '+(netz?'207':'FUNK AUS')+stufe+'\n'+(d.ende?'Fahndung · Sichtkontakt lösen':name+'   '+richtung+' · '+Math.round(Math.hypot(dx,dz))+' Voxel');
 }
 function edenBild(){

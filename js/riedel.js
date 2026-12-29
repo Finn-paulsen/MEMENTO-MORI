@@ -91,7 +91,7 @@ function riInit(){
     o=vec4(shade(c,n,vP,.97,typ>13.5&&typ<16.5?-.34:typ==17.?-.2:typ==2.?-.82:typ==1.?-.34:typ==5.?-.18:-.018),1.);
   }`;
   RI.p=prog(vs,fs);RI.z=prog(vs,FS_Z);
-  RI.m={riedel:RIEDEL_MESH,bruder:BRUDER_MESH,jule:JULE_MESH,arbeiter:ARBEITER_MESH,meister:MEISTER_MESH,wirtin:WIRTIN_MESH,
+  RI.m={...nhModelle(),riedel:RIEDEL_MESH,bruder:BRUDER_MESH,jule:JULE_MESH,arbeiter:ARBEITER_MESH,meister:MEISTER_MESH,wirtin:WIRTIN_MESH,
     steinbruch:STEINBRUCH_MESH,
     turm:TURM_MESH,
     stadt:STADT_MESH,
@@ -250,7 +250,7 @@ function riDraw(z){
   gl.useProgram(p.p);if(z)gl.uniformMatrix4fv(p.u.uVP,false,LVP);else common(p);
 
   for(const a of RI.poses){
-    if(!z&&!riSicht(a.p))continue;
+    if(z?a.ohne:!riSicht(a.p))continue;
     gl.bindVertexArray(a.mesh.vao);gl.uniform4fv(p.u.uMimik,a.face);gl.uniform2fv(p.u.uLaune,a.laune);gl.uniform1f(p.u.uBreit,a.breit);gl.uniform1f(p.u.uRuest,a.ruest);
     if(!z)gl.uniform3fv(p.u.uJacket,a.jacket);
     gl.uniform4fv(p.u.uJoint,a.p);gl.uniform4fv(p.u.uQuat,a.q);gl.uniform1f(p.u.uScale,a.g);if(!z)gl.uniform1f(p.u.uDye,a.dye);

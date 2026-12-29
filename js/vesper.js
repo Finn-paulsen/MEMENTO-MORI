@@ -41,59 +41,17 @@ function vsPult(id,name,x,y,z,f,i=0){
   VS07.punkte.push(c);return c;
 }
 function vsStation(id,name,x,y,z,f,i){
-  box(x-3,y,z-1,x+3,y+6,z,DUNKEL);
-  box(x-3,y+7,z,x+3,y+7,z,i%2?NEON:NEONB);
-  vsSchild(x+.5,y+5.9,z+1.06,name,6.6,i);
-  return vsPult(id,name,x,y,z,f,i);
+  nhKonsole(x,y,z,name,i);
+  const c=vsPult(id,name,x,y-1.05,z,f,i);c.z=z+1.62;return c;
 }
 function vsBau(){
-  VS07.punkte.length=0;
+  VS07.punkte.length=0;NH.pulte.length=0;
   vsNeon();vsCosta();vsGlas();vsHelios();vsUnten();vsTurm();
 }
 function vsNeon(){
-  const y=NEU.hafen.h;
-  box(1251,y,1486,1296,80,1528,0);
-  box(1251,y-2,1486,1296,y-1,1528,DUNKEL);
-  // Zwei Reihen begehbarer Ladenlokale unter gestapelten Wohncontainern.
-  for(const a of [-1,1])for(let j=0;j<2;j++){
-    const x=a<0?1252:1280,z=1487+j*21;
-    for(let n=0;n<3+j+(a>0?1:0);n++){
-      const h=y+11*n,m=[RUSSB,BLUE2,ROST,STEEL][(n+j+(a>0?1:0))%4];
-      box(x,h,z,x+15,h+10,z+16,m);
-      box(x+1,h,z+1,x+14,h+9,z+15,0);
-      if(n)box(x+1,h,z+1,x+14,h,z+15,STEEL);
-      const w=a<0?x+15:x;
-      if(!n)box(w,h,z+5,w,h+8,z+11,0);
-      else for(let r=0;r<3;r++)box(w,h+3,z+2+r*5,w,h+6,z+4+r*5,r===n%3?NEONB:GLASS);
-      box(x+2,h+4,z+16,x+13,h+6,z+16,DGLASS);
-      box(x,h+9,z+16,x+15,h+9,z+16,(j+n)%2?NEON:NEONB);
-      for(const k of [1,14])box(x+k,h,z+16,x+k,h+10,z+16,STEEL);
-    }
-    const label=a<0?(j?'ZERO  /  NACHTBAR':'404  /  MIETARCHIV'):(j?'KLINIK  /  NEURAL':'PFAND  /  ERBEN');
-    vsSchild(a<0?1268.05:1279.95,y+10,z+8,label,15,0,a<0?'e':'w');
-  }
-  for(const z of [1492,1515]){
-    box(1268,y+13,z,1279,y+13,z+4,STEEL);
-    for(const k of [z,z+4])box(1268,y+14,k,1279,y+16,k,DGLASS);
-  }
-  vsSchild(1274,y+14.9,1520.05,'NEONHAFEN',11.8);
-  for(const x of [1269,1278])for(let z=1488;z<1527;z+=4)box(x,y-1,z,x,y-1,z+1,NEONB);
-  box(1255,y,1510,1264,y+3,1511,STEEL);
-  for(let i=0;i<8;i++)box(1255+i,y+4,1510,1255+i,y+4+i%3,1510,i%3?DGLASS:NEON);
-  vsSchild(1260,y+8.1,1509.05,'ZERO   /   00:00',12);
-  vsStation('vertrag','Auftrag 207',1261,y,1518,vsStart,0);
-  // Rückwand zum Besucher nach Süden, exakt drei nummerierte Spiegel.
-  for(let i=0;i<3;i++){
-    const x=1255+i*5;
-    box(x-1,y+1,1488,x+1,y+8,1488,DGLASS);
-    tafel(x+.5,y+4.4,1489.035,'s',2.93,6.1,(g,w,h)=>vsGlasbild(i,g,w,h),{px:64,neu:350,e:.57,weit:26});
-    vsPult('spiegel'+i,'Spiegel '+(i+1),x,y,1488,()=>vsSpiegel(i));
-    vsSchild(x+.5,y+7.6,1489.07,['VORHER','NACHHER','PREIS'][i],4);
-  }
-  vsStation('konto','Konto 404',1287,y,1510,vsKonto,0);
-  vsStation('pfand','Pfandbüro',1287,y,1489,vsPfand,0);
-  for(const x of [1283,1292])box(x,y,1517,x+1,y+2,1521,WHITE);
-  tafel(1260,y+20,1525.07,'s',14,8,(g,w,h)=>{
+  // Bau und Einrichtung stehen in js/neonhafen.js
+  const y=NEU.hafen.h;nhBau();
+  tafel(1260,y+18.6,1525.07,'s',14,8,(g,w,h)=>{
     g.scale(w/560,h/320);g.fillStyle='#061521';g.fillRect(0,0,560,320);
     g.strokeStyle='#e65aa5';g.lineWidth=7;
     for(let i=0;i<9;i++){g.beginPath();g.ellipse(431,143,45+i*9,120-i*7,.45,0,6.29);g.stroke()}
@@ -334,11 +292,11 @@ function vsEnde(i){
 function vsInit(){
   const weg=['Gehen',null],d=vsD;
   function person(id,name,x,y,z,farbe,knoten){
-    mensch(id,name,x,y+.05,z,[.17,.18,.22],farbe,{fest:true});
+    mensch(id,name,x,y+.05,z,[.17,.18,.22],farbe,{fest:true,modell:'vp_'+id});
     const n={};knoten.forEach((o,j)=>n['s'+j]={t:VS_REDE[id][j],o:[...o,weg]});
     D_[id]={s:()=> 's0',n};
   }
-  person('zero','Madame Zero',1257,22,1514,[.62,.08,.32],[
+  person('zero','Madame Zero',1258,22,1511.7,[.62,.08,.32],[
     [['Wessen Wohnung ist 404?','s1',vsStart],['Was willst du dafür?','s2'],['Wo ist die Fähre?','s3',null,()=>d().kai]],
     [['Und der Preis?','s2']],[['Ich suche die Nummer.',null,vsStart]],[]
   ]);
@@ -356,7 +314,7 @@ function vsInit(){
   $('#hud').append(el);VS07.fenster=el;
 }
 function vsZiel(d){
-  if(!d.start)return ['Madame Zero · Nachtbar',1261,1518,0];
+  if(!d.start)return ['Madame Zero · Nachtbar',1261,1516,0];
   if(!d.code)return ['Wohnung 404 · Vorher, Preis, Nachher',1260,1492,0];
   if(!d.kai)return ['Klinik · Konto 714',1287,1513,0];
   if(!d.brief)return d.kurs||d.pfand?['Frachtbrief am Kai',1106,1553,1]:['Lotse · Peilsender oder Falschmeldung',1082,1548,1];
@@ -386,7 +344,7 @@ function vsStep(dt){
   if(dist(1261,1516)<70)klang('vsClub','l_brumm',1258,26,1511,.32,1.3,{bus:TA,ref:24});
   if(dist(243,634)<38&&d.ende!=='aus')klang('vsKern','west_server',243,29,629,.5,.75,{bus:TA,ref:18});
   const [name,x,z,i]=vsZiel(d);
-  el.hidden=!v.karte&&(d.ende||!d.start&&!HABE.eden?.ende&&dist(1270,1510)>130);
+  el.hidden=!v.karte;
   if(el.hidden)return;
   const dir=['N','NO','O','SO','S','SW','W','NW'][(Math.round(Math.atan2(x-pl.x,pl.z-z)*4/Math.PI)+8)%8];
   el.style.borderColor=vsFarb[i];
@@ -400,14 +358,9 @@ function vsBild(){
   const d=HABE.vesper||{},t=performance.now()*.001;
   const nah=(x,z,r)=>Math.hypot(cx0-x,cz0-z)<r;
   if(nah(1271,1506,125)){
-    for(let i=0;i<5;i++){
-      const c=i%2?[.07,.75,.9]:[.97,.09,.43];
-      cube(1274,34,1496+i*4,11.8,.12,.15,QT,c,.52+.43*Math.sin(t*2+i));
-      kugel(1270+i*2,36.7,1518,.8,1,.8,QT,c,1);
-    }
     for(let i=0;i<3;i++){
       const ok=d.code||[0,2,1].indexOf(i)<(d.spiegel||0);
-      cube(1255.5+i*5,23,1489.09,2.7,.16,.12,QT,ok?[.23,.99,.67]:[.96,.28,.48],.8);
+      cube(1255.5+i*5,23.1,1489.62,1.1,.14,.1,QT,ok?[.23,.99,.67]:[.96,.28,.48],.8);
     }
   }
   if(nah(1100,1550,145)){

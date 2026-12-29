@@ -62,7 +62,7 @@ const ruhig=()=>FE.size?checks.length<4:!job&&!checks.length;
 let smT=0;
 function stepMission(dt){
   revStep(dt);elfStep();edenStep(dt);vsStep(dt);
-  if(enterLater&&--enterLater===0)enterTruck();geschMehr(dt);stepMood(dt);broStep(dt);
+  if(enterLater&&--enterLater===0)enterTruck();geschMehr(dt);stepMood(dt);nhStep(dt);ozStep(dt);broStep(dt);
   if(homeB&&(homeB.t-=dt)<0){homeB.t=.11;homeLayer();if(homeB&&homeB.y%4===0){ton('schlag_holz',300,30,770,{v:.9,ref:50});for(let i=0;i<4;i++)puff(homeB.x0+R()*homeB.w,homeB.y,homeB.z0+R()*homeB.d,0,3,0,3,5,.8,DUST,.3)}}
   if((mission===0||mission===2)&&(smT-=dt)<0){smT=.22;const g=GOAL[mission].at();if(mission||V[idx(591,73,612)]){puff((mission?g.x:594)+(R()-.5)*3,mission?SITE.quarry.h+21:75,(mission?g.z:615)+(R()-.5)*3,2,0,1,4,3,6,[.23,.19,.19],.34);parts[parts.length-1].up=13}}
   if(!DLG&&(sayT-=dt)<0){if(lines.length){const l=lines.shift();say(l[0],l[1])}else if(sayT>-1)$('#msg').style.opacity=0}

@@ -18,7 +18,7 @@ const FS_HE=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;
 const FS_DN=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;void main(){vec3 s=texture(uA,t).rgb*4.;for(int i=0;i<4;i++)s+=texture(uA,t+(vec2(i&1,i>>1)*2.-1.)*uPx).rgb*2.;o=vec4(s/12.,1.);}`;
 const FS_UP=()=>FSH+`in vec2 t;uniform sampler2D uA;uniform vec2 uPx;out vec4 o;void main(){vec3 s=vec3(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++)s+=texture(uA,t+vec2(x,y)*uPx).rgb*float((2-abs(x))*(2-abs(y)));o=vec4(s/16.,1.);}`;
 const FS_ST=()=>FSH+`in vec2 t;uniform sampler2D uD;uniform vec3 uS;out vec4 o;void main(){vec2 d=(uS.xy-t)/26.;float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),s=0.,w=1.;vec2 p=t+d*g;for(int i=0;i<26;i++){s+=step(.99999,texture(uD,clamp(p,0.,1.)).r)*w;w*=.94;p+=d;}float r=length((uS.xy-t)*vec2(1.7,1.));o=vec4(s/14.*uS.z*exp(-r*1.7));}`;
-const FS_FI=()=>FSH+TIEF+`uniform sampler2D uD;uniform vec3 uFok;uniform mat4 uAlt;uniform vec3 uCa,uF,uRr,uUu;in vec2 t;uniform sampler2D uA,uO,uB,uR;uniform vec4 uM;uniform float uTal;uniform vec3 uG,uBl;uniform vec2 uX;uniform float uX2;out vec4 o;
+const FS_FI=()=>FSH+TIEF+`uniform sampler2D uD;uniform vec3 uFok;uniform mat4 uAlt;uniform vec3 uCa,uF,uRr,uUu;uniform vec4 uNh,uNp[8];uniform vec3 uNc[8];in vec2 t;uniform sampler2D uA,uO,uB,uR;uniform vec4 uM;uniform float uTal;uniform vec3 uG,uBl;uniform vec2 uX;uniform float uX2;out vec4 o;
 void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05;c=vec3(texture(uA,t+d*k).r,texture(uA,t).g,texture(uA,t-d*k).b);}else c=texture(uA,t).rgb;
  // Unschärfe: erst Bewegung der Kamera, dann Tiefe im Fotomodus. Die Waffe bleibt scharf
  if(uFok.z>.001||uFok.x>.001){float dd=texture(uD,t).r;if(dd>.06){float z=lin(dd);
@@ -52,7 +52,12 @@ void main(){vec2 d=t-.5;float r=dot(d,d);vec3 c;if(uX.x>.001){float k=uX.x*r*.05
      c+=cold*.09*haze*smoothstep(3.,10.,p.y);
    }
  }
- float a=mix(1.,texture(uO,t).r,uM.x);c=min(c,vec3(1.6));c*=mix(vec3(a),vec3(1.),.12*(1.-a));c+=texture(uB,t).rgb*.55*uM.y+uG*texture(uR,t).r*.34*uM.z;
+ // Neonhafen: Dunst, in dem jede Leuchtschrift einen eigenen Lichthof hat. Streulicht entlang des Sehstrahls bis zur nächsten Fläche
+ vec3 hof=vec3(0.);if(uNh.z>.01){float zd=lin(texture(uD,t).r);if(zd>.45){vec2 v=t*2.-1.;vec3 ray=uF+uRr*v.x+uUu*v.y;float rl=length(ray),L=min(zd*rl,420.);ray/=rl;
+   for(int i=0;i<8;i++){if(float(i)>=uNh.w)break;vec3 q=uNp[i].xyz-uCa;float b=dot(q,ray),h=sqrt(max(dot(q,q)-b*b,0.)+1.8);
+    hof+=uNc[i]*uNp[i].w*(atan((L-b)/h)+atan(b/h))/h*exp(-h*.075);}
+   c=mix(c,vec3(.085,.06,.12),uNh.z*(1.-exp(-.0042*L)));hof*=.13*uNh.z;}}
+ float a=mix(1.,texture(uO,t).r,uM.x);c=min(c,vec3(1.6));c*=mix(vec3(a),vec3(1.),.12*(1.-a));c+=texture(uB,t).rgb*.55*uM.y+uG*texture(uR,t).r*.34*uM.z;c+=hof*(1.-.6*min(c,1.));
  c=mix(c,c*c*(3.-2.*min(c,1.)),.16);float l=dot(c,vec3(.3,.6,.1));if(uTal>.5){
    // Display-RGB nach tone(): Grün zurücknehmen, helle Wolken weich auslaufen lassen.
    float gruen=smoothstep(.0,.18,c.g-c.b)*smoothstep(-.09,.06,c.g-c.r);
@@ -81,7 +86,7 @@ function gfxEnde(ta,asp,f,r,u){if(!PP)return;const vor=BEW.ok?BEW.vp.slice():nul
   if(GFX.ao){tri(p.ao,p.fa1,a,b);tx(p.ao.u.uD,0,p.dep);gl.uniform2f(p.ao.u.uTan,ta*asp,ta);gl.uniform2f(p.ao.u.uPx,1/p.w,1/p.h);los();tri(p.bl,p.fa2,a,b);tx(p.bl.u.uD,0,p.dep);tx(p.bl.u.uA,1,p.a1);gl.uniform2f(p.bl.u.uPx,1/a,1/b);los()}
   if(GFX.leucht){let s=p.col,sw=p.w,sh=p.h;p.m.forEach((m,i)=>{const P=i?p.dn:p.he;tri(P,m.f,m.w,m.h);tx(P.u.uA,0,s);gl.uniform2f(P.u.uPx,1/sw,1/sh);los();s=m.t;sw=m.w;sh=m.h});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=p.m.length-1;i>0;i--){const m=p.m[i],z=p.m[i-1];tri(p.up,z.f,z.w,z.h);tx(p.up.u.uA,0,m.t);gl.uniform2f(p.up.u.uPx,1/m.w,1/m.h);los()}gl.disable(gl.BLEND)}
   let st=0;{const d=sun[0]*f[0]+sun[1]*f[1]+sun[2]*f[2];if(GFX.strahl&&d>.05){const x=(sun[0]*r[0]+sun[1]*r[1]+sun[2]*r[2])/d/(ta*asp),y=(sun[0]*u[0]+sun[1]*u[1]+sun[2]*u[2])/d/ta;st=sstep(.05,.45,d);tri(p.st,p.fs,p.sw,p.sh);tx(p.st.u.uD,0,p.dep);gl.uniform3f(p.st.u.uS,x*.5+.5,y*.5+.5,st);los()}}
-  tri(p.fi,null,p.w,p.h);tx(p.fi.u.uA,0,p.col);tx(p.fi.u.uO,1,p.a2);tx(p.fi.u.uB,2,p.m[0].t);tx(p.fi.u.uR,3,p.s);gl.uniform4f(p.fi.u.uM,GFX.ao,GFX.leucht,st>0?1:0,clamp(blend,0,1));gl.uniform3fv(p.fi.u.uG,mood.g);gl.uniform3fv(p.fi.u.uBl,blendC);gl.uniform1f(p.fi.u.uTal,GFX.tal);gl.uniform2f(p.fi.u.uX,ruck,DUMPF.v);gl.uniform1f(p.fi.u.uX2,GFX.korn?13:1);tx(p.fi.u.uD,4,p.dep);gl.uniform3f(p.fi.u.uFok,FOTO.an?FOTO.schaerf:0,FOTO.z,GFX.bewegung&&vor&&!GF.an&&!FOTO.an&&bdt<60?Math.min(1.2,9/bdt):0);if(vor)gl.uniformMatrix4fv(p.fi.u.uAlt,false,vor);gl.uniform3f(p.fi.u.uCa,cx0,cy0,cz0);gl.uniform3fv(p.fi.u.uF,f);gl.uniform3f(p.fi.u.uRr,r[0]*ta*asp,r[1]*ta*asp,r[2]*ta*asp);gl.uniform3f(p.fi.u.uUu,u[0]*ta,u[1]*ta,u[2]*ta);los();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shT)}
+  tri(p.fi,null,p.w,p.h);tx(p.fi.u.uA,0,p.col);tx(p.fi.u.uO,1,p.a2);tx(p.fi.u.uB,2,p.m[0].t);tx(p.fi.u.uR,3,p.s);gl.uniform4f(p.fi.u.uM,GFX.ao,GFX.leucht,st>0?1:0,clamp(blend,0,1));gl.uniform3fv(p.fi.u.uG,mood.g);gl.uniform3fv(p.fi.u.uBl,blendC);gl.uniform1f(p.fi.u.uTal,GFX.tal);gl.uniform2f(p.fi.u.uX,ruck,DUMPF.v);gl.uniform1f(p.fi.u.uX2,GFX.korn?13:1);tx(p.fi.u.uD,4,p.dep);gl.uniform3f(p.fi.u.uFok,FOTO.an?FOTO.schaerf:0,FOTO.z,GFX.bewegung&&vor&&!GF.an&&!FOTO.an&&bdt<60?Math.min(1.2,9/bdt):0);if(vor)gl.uniformMatrix4fv(p.fi.u.uAlt,false,vor);nhDunst(p.fi);gl.uniform3f(p.fi.u.uCa,cx0,cy0,cz0);gl.uniform3fv(p.fi.u.uF,f);gl.uniform3f(p.fi.u.uRr,r[0]*ta*asp,r[1]*ta*asp,r[2]*ta*asp);gl.uniform3f(p.fi.u.uUu,u[0]*ta,u[1]*ta,u[2]*ta);los();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shT)}
 /* Dumpf: Ohren und Augen nach einem nahen Knall */
 const DUMPF={v:0};
 function gfxStep(dt){ruck*=Math.exp(-3.4*dt);if(ruck<.002)ruck=0;blend=Math.max(0,blend-dt*1.7);DUMPF.v=Math.max(0,DUMPF.v-dt*.32)}

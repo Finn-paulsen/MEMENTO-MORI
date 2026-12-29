@@ -171,6 +171,44 @@
 <script src="js/rakete-mesh.js"></script>
 <script src="js/tafel-mesh.js"></script>
 <script src="js/ramme-mesh.js"></script>
+<script src="js/nh_bar-mesh.js"></script>
+<script src="js/nh_klinik-mesh.js"></script>
+<script src="js/nh_z404-mesh.js"></script>
+<script src="js/nh_pfand-mesh.js"></script>
+<script src="js/nh_zero-mesh.js"></script>
+<script src="js/nh_klima-mesh.js"></script>
+<script src="js/nh_fenster1-mesh.js"></script>
+<script src="js/nh_fenster2-mesh.js"></script>
+<script src="js/nh_fenster3-mesh.js"></script>
+<script src="js/nh_balkon-mesh.js"></script>
+<script src="js/nh_rohre-mesh.js"></script>
+<script src="js/nh_markise-mesh.js"></script>
+<script src="js/nh_kabel-mesh.js"></script>
+<script src="js/nh_automat-mesh.js"></script>
+<script src="js/nh_stand-mesh.js"></script>
+<script src="js/nh_muell-mesh.js"></script>
+<script src="js/nh_tresen-mesh.js"></script>
+<script src="js/nh_tablet-mesh.js"></script>
+<script src="js/nh_regal-mesh.js"></script>
+<script src="js/nh_hocker-mesh.js"></script>
+<script src="js/nh_nische-mesh.js"></script>
+<script src="js/nh_spiegel-mesh.js"></script>
+<script src="js/nh_bett-mesh.js"></script>
+<script src="js/nh_esstisch-mesh.js"></script>
+<script src="js/nh_bilder-mesh.js"></script>
+<script src="js/nh_lampe-mesh.js"></script>
+<script src="js/nh_liege-mesh.js"></script>
+<script src="js/nh_pult-mesh.js"></script>
+<script src="js/nh_schrank-mesh.js"></script>
+<script src="js/nh_theke-mesh.js"></script>
+<script src="js/nh_glaeser-mesh.js"></script>
+<script src="js/nh_konsole-mesh.js"></script>
+<script src="js/vp_zero-mesh.js"></script>
+<script src="js/vp_hirte-mesh.js"></script>
+<script src="js/vp_nela-mesh.js"></script>
+<script src="js/vp_lotse-mesh.js"></script>
+<script src="js/vp_lio-mesh.js"></script>
+<script src="js/vp_archivar-mesh.js"></script>
 <script src="js/riedel.js"></script>
 <script src="js/figur.js"></script>
 <script src="js/natur.js"></script>
@@ -305,6 +343,7 @@
 <script src="js/revier.js"></script>
 <script src="js/eden.js"></script>
 <script src="js/vesper.js"></script>
+<script src="js/neonhafen.js"></script>
 <script src="js/stimmen-rat.js"></script>
 <script src="js/stimmen-elf.js"></script>
 <script>
@@ -916,13 +955,13 @@ function szene(kr){
   // Schattenkamera, auf Texel eingerastet
   const SR=300,SZ=420,fx=cx0+f[0]*170,fy=30,fz=cz0+f[2]*170,tex=2*SR/SM;let a=Math.round((lx[0]*fx+lx[1]*fy+lx[2]*fz)/tex)*tex,b=Math.round((ly[0]*fx+ly[1]*fy+ly[2]*fz)/tex)*tex,g=sun[0]*fx+sun[1]*fy+sun[2]*fz;
   for(let i=0;i<3;i++){LVP[i*4]=lx[i]/SR;LVP[i*4+1]=ly[i]/SR;LVP[i*4+2]=-sun[i]/SZ}LVP[12]=-a/SR;LVP[13]=-b/SR;LVP[14]=g/SZ;LVP[15]=1;
-  plA.fill(0);pcA.fill(0);if(drive&&mood.z[1]<.12&&lights.length<4){const w=tLoc(wg.T.mitte,5,-26);plA.set([w[0],w[1]+2,w[2],62],12);pcA.set([2.2,1.9,1.4],9)}{let q=lights.length;const mx=drive&&mood.z[1]<.12?3:4;for(const l of werkLicht())if(q<mx){plA.set(l.slice(0,4),q*4);pcA.set(l.slice(4),q*3);q++}for(const l of feuLi)if(q<mx){const f=(1.1+Math.sin(performance.now()*.013+l.x)*.22)*Math.min(1.4,.6+l.n*.02);plA.set([l.x,l.y,l.z,58],q*4);pcA.set([1.5*f,.68*f,.2*f],q*3);q++}nassLampen(Math.max(q,mx),kr)}lights.forEach((l,i)=>{plA[i*4]=l.x;plA[i*4+1]=l.y;plA[i*4+2]=l.z;plA[i*4+3]=l.r;const k=l.life/l.max;for(let q=0;q<3;q++)pcA[i*3+q]=l.c[q]*k});
+  plA.fill(0);pcA.fill(0);if(drive&&mood.z[1]<.12&&lights.length<4){const w=tLoc(wg.T.mitte,5,-26);plA.set([w[0],w[1]+2,w[2],62],12);pcA.set([2.2,1.9,1.4],9)}{let q=lights.length;const mx=drive&&mood.z[1]<.12?3:4;for(const l of werkLicht())if(q<mx){plA.set(l.slice(0,4),q*4);pcA.set(l.slice(4),q*3);q++}for(const l of feuLi)if(q<mx){const f=(1.1+Math.sin(performance.now()*.013+l.x)*.22)*Math.min(1.4,.6+l.n*.02);plA.set([l.x,l.y,l.z,58],q*4);pcA.set([1.5*f,.68*f,.2*f],q*3);q++}nassLampen(kr?8:nhLampen(Math.max(q,mx)),kr)}lights.forEach((l,i)=>{plA[i*4]=l.x;plA[i*4+1]=l.y;plA[i*4+2]=l.z;plA[i*4+3]=l.r;const k=l.life/l.max;for(let q=0;q<3;q++)pcA[i*3+q]=l.c[q]*k});
   const al=clamp((pacc+acc)/HZ,0,1),mix3=(a,b)=>[a[0]+(b[0]-a[0])*al,a[1]+(b[1]-a[1])*al,a[2]+(b[2]-a[2])*al],mixq=(a,b)=>{const s=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]<0?-1:1,q=[0,1,2,3].map(i=>a[i]+(b[i]*s-a[i])*al),l=1/Math.hypot(...q);return q.map(v=>v*l)};
   const zeig=REP.an?repListe():bodies;if(!REP.an)for(const b of bodies){if(b.pp===b.p){b.rp=b.p;b.rq=b.q}else{b.rp=mix3(b.pp,b.p);b.rq=mixq(b.pq,b.q)}b.vis=true;for(let i=0;i<6;i++)if(planes[i*4]*b.p[0]+planes[i*4+1]*b.p[1]+planes[i*4+2]*b.p[2]+planes[i*4+3]<-b.rad*1.05*Math.hypot(planes[i*4],planes[i*4+1],planes[i*4+2])){b.vis=false;break}b.near2=Math.hypot(b.p[0]-(kr?cx0:pl.x),b.p[2]-(kr?cz0:pl.z))<420}
   // Würfel sammeln: Trümmer, Gegner, Projektile, Missionsziel
   cuN=0;for(const o of deb){const k=Math.sin(o.a/2),s=o.s*Math.min(1,o.life);cube(o.x,o.y,o.z,s*(o.form===1?1.54:1.04),s*(o.form===2?.091:o.form===1?.24:.57),s*(o.form===1?.32:.83),[o.ax*k,o.ay*k,o.az*k,Math.cos(o.a/2)],o.c,o.e)}
   if(bro.ride&&wg.b.rp){const T=wg.T,b=wg.b,w=istTruck()?tLoc(5,3.05,18.5,b.rp,b.rq):tLoc(2*T.mitte-T.sitz.H[0],T.sitz.H[1]-1.5,T.sitz.H[2],b.rp,b.rq);bro.x=w[0];bro.y=w[1];bro.z=w[2];bro.yaw=tYaw(b.rq);bro.walk=0}
-  kuN=0;revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();spBild();drawTruck();drawMill();
+  kuN=0;revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();nhBild();spBild();drawTruck();drawMill();
   for(const e of[...foes,bro]){if(e.hp<=0||e.art==='drohne'||!e.act&&e.bro||e.bro&&e.ride&&!istTruck())continue;const X=e.x-cx0,Z=e.z-cz0,D=X*X+Z*Z;if(D>620*620||D>900&&planes[16]*e.x+planes[17]*e.y+planes[18]*e.z+planes[19]<-60)continue;figur(e)}
   for(const g of rags){const L=g.parts.map(o=>o.pp!==o.p?{p:mix3(o.pp,o.p),q:mixq(o.pq,o.q)}:o);if(!leiche(g,L))g.parts.forEach((o,i)=>puppe(o,i,L[i].p,L[i].q))}fallBild();
   for(const o of nades){const s=o.art==='bombe'?1.6:o.art==='atom'?1.8:.7;cube(o.x,o.y,o.z,s,s,s*(o.art==='bombe'?2:1),o.art==='bombe'?qx(1.4):qmul(qy(o.life*9),qx(o.life*7)),o.art==='atom'?PAL[GELB]:o.art==='beton'?PAL[CONC]:GUN,o.art==='loch'?3:0)}waffenWelt();eitelBild();nachtBild();hgBild();tatenBild();hundBild();mehrBild();kellerBild();regenBild();
@@ -979,7 +1018,7 @@ function update(dt){
   pl.hurtT+=dt;if(pl.hurtT>4&&pl.hp<100)pl.hp=Math.min(100,pl.hp+14*dt);hurtA+=(clamp(.6-pl.hp/110,0,1)-hurtA)*(1-Math.exp(-4*dt));hitT-=dt;
   for(let i=nades.length-1;i>=0;i--){const o=nades[i];o.vy-=60*dt;o.life-=dt;const L=Math.hypot(o.vx,o.vy,o.vz),h=ray(o.x,o.y,o.z,o.vx/L,o.vy/L,o.vz/L,L*dt),fo=rayFoe([o.x,o.y,o.z],[o.vx/L,o.vy/L,o.vz/L],L*dt)||dynRay([o.x,o.y,o.z],[o.vx/L,o.vy/L,o.vz/L],L*dt);if((h||fo)&&!fo&&modN[2]&&!o.art&&o.life>1.2){o.x+=o.vx/L*Math.max(0,h.t-.4);o.y+=o.vy/L*Math.max(0,h.t-.4);o.z+=o.vz/L*Math.max(0,h.t-.4);if(h.nx)o.vx*=-.4;if(h.ny){o.vy*=-.35;o.vx*=.75;o.vz*=.75}if(h.nz)o.vz*=-.4;o.life=Math.min(o.life,3);ton('schlag_metall',o.x,o.y,o.z,{v:.3,r:1.6})}else if(h||fo||o.life<0){const t=fo?fo.t:h?h.t:0;if(gschossTreffer(o,o.x+o.vx/L*Math.max(0,t-.5),o.y+o.vy/L*Math.max(0,t-.5),o.z+o.vz/L*Math.max(0,t-.5))){}else explode(o.x+o.vx/L*t,o.y+o.vy/L*t,o.z+o.vz/L*t,11);nades.splice(i,1)}else{o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;puff(o.x,o.y,o.z,0,1,0,.8,3,.5,SMOKE,.35)}}
   if(tick%360===7)freiStellen(true);stepFoes(dt);verkehrStep(dt);kampfStep(dt);ichStep(dt/FO.ts);feuerStep(dt);stoffStep(dt);pultStep(dt);schaltStep(dt);werkStep(dt);leuteStep(dt);waffenStep(dt);werkzeugStep(dt);speicherStep(dt);extraStep(dt);mehrStep(dt);kellerStep(dt);schlossStep(dt);kryoStep(dt);spStep(dt);eitelStep(dt);geistStep(dt);nachtStep(dt);hgStep(dt);sprStep(dt);flughafenStep(dt);gfStep(dt);flugSchadenStep(dt);gfLeer(dt);gfErsatz(dt);padStep(dt);tonStep(dt);stepPhys(dt);gfxStep(dt);stepFx(dt);fxStep(dt);stepNav();if(tick%6===0){const h=drive||FLIEG.an||MASCH.an?null:grab||(a=>a&&a.b.keep?null:a)(aim());$('#cross').className=grab?'hold':h?'can':'';const t=grab?'Linke Taste wirft, rechte lässt los':useTip()||(h?'Rechte Taste greift':'');if(t!==hudT)$('#tip').textContent=hudT=t;const v=drive?truckHud():maschHud();if(v!==hudV){hudV=v;const[a,b]=v.split('|');$('#speed').innerHTML=b?`${a}<small>${b}</small>`:'';$('#weap').style.opacity=drive||FLIEG.an||MASCH.an?0:1}}stepMission(dt);stepSupport()}
-function hudFrame(){const VP=krVP||window_VP(),W0=GF.an&&GF.drin?gfWelt([pl.x,pl.y,pl.z]):[pl.x,pl.y,pl.z],g=GOAL[mission].at(),m=$('#mark');$('#hp i').style.width=pl.hp+'%';if(!g){m.style.display='none';return}
+function hudFrame(){const VP=krVP||window_VP(),W0=GF.an&&GF.drin?gfWelt([pl.x,pl.y,pl.z]):[pl.x,pl.y,pl.z],oz=ozMarke(),g=oz===undefined?GOAL[mission].at():oz,m=$('#mark');$('#hp i').style.width=pl.hp+'%';if(!g){m.style.display='none';return}
   const w=VP[3]*g.x+VP[7]*(g.y+8)+VP[11]*g.z+VP[15],x=VP[0]*g.x+VP[4]*(g.y+8)+VP[8]*g.z+VP[12],y=VP[1]*g.x+VP[5]*(g.y+8)+VP[9]*g.z+VP[13];if(w<=0){m.style.display='none';return}
   m.style.display='block';m.style.left=clamp((x/w*.5+.5)*100,4,96)+'%';m.style.top=clamp((.5-y/w*.5)*100,8,88)+'%';m.firstElementChild.textContent=Math.round(Math.hypot(W0[0]-g.x,W0[2]-g.z)/4)+' m'}
 const window_VP=()=>VP;
@@ -1019,7 +1058,7 @@ async function boot(){const pause=()=>new Promise(r=>setTimeout(r,0)),t0=perform
   for(let i=0;i<240&&(i<4||bodies.some(wake));i++)physStep(); // Kisten kommen in der Ladezeit zur Ruhe
   if(NM)for(const s of[SITE.saw,SITE.quarry,SITE.tower,SITE.city,SITE.werk]){for(let z=(s.z-s.r-8)>>5;z<=(s.z+s.r+8)>>5;z++)for(let x=(s.x-s.r-8)>>5;x<=(s.x+s.r+8)>>5;x++)navTile(z*CW+x);await pause()}
   bodies.forEach(b=>{b.slp=b.rb.isSleeping();b.slpAt=b.p});nav.load=nav.ms|0;
-  spawnFoes();tw0=BASIS.turm;initStory();wagenInit();initLeute();initSchalt();initItems();initLaut();ichInit();initBild();fahrMenue();verkehrMenue();initOrte();initTaten();initMehr();initKeller();initSchloss();elfEinbau();initGeist();initNacht();ratEinbau();flughafenInit();flugSchadenInit();hgInit();gfInit();freiStellen();saegeInit();revInit();edenInit();vsInit();pultSchilder();for(let i=0;i<150;i++)physStep();
+  spawnFoes();tw0=BASIS.turm;initStory();wagenInit();initLeute();initSchalt();initItems();initLaut();ichInit();initBild();fahrMenue();verkehrMenue();initOrte();initTaten();initMehr();initKeller();initSchloss();elfEinbau();initGeist();initNacht();ratEinbau();flughafenInit();flugSchadenInit();hgInit();gfInit();freiStellen();saegeInit();revInit();edenInit();vsInit();ozInit();pultSchilder();for(let i=0;i<150;i++)physStep();
   helfer();for(const c of dirty){const d=Math.hypot(c.x+16-pl.x,c.z+16-pl.z);if(leer(c)&&!(c.x<ALT&&c.z<ALT)){c.leer=true;dirty.delete(c)}else if(d>420){dirty.delete(c);FERN.push(c)}}
   {let n=0,tm=performance.now();for(const g of GR){if(leer(g)&&!(g.x<ALT&&g.z<ALT)){g.da=true;continue}if(!HELF.length)gmesh(g);else while(!schick(g,-1-g.k))await pause();n++;if(performance.now()-tm>40){titelLaden(.55+Math.min(1,n/1200)*.1,'23 Herzschläge gezählt');await pause();tm=performance.now()}}}
   const all=dirty.size;let n=0,tm=performance.now();for(const c of dirty){dirty.delete(c);mesh(c);n++;if(performance.now()-tm>40){titelLaden(.65+n/all*.3,'Kapsel 01 taut auf');await pause();tm=performance.now()}}
