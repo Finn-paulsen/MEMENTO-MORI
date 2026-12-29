@@ -1,13 +1,15 @@
 'use strict';
 // Tragbarer Stand v1. Die Welt bleibt nach der bestehenden 32³-RLE kodiert.
-async function mmExport(){
- if(!spDB||running||wiese||GF.an||GF.fertig)throw Error('Nur im pausierten Hauptspiel verfügbar.');
+async function mmExport(live=false){
+ if(!spDB||(running&&!live)||wiese||GF.an||GF.fertig||neuesSpiel.an)throw Error('Nur im pausierten Hauptspiel verfügbar.');
+ if(live&&running)merke();
  if(spLauf){for(const _ of spLauf){}spLauf=null}
  if(start.did)speicherJetzt();
+ const progress=Object.fromEntries(STANDK.map(k=>[k,JSON.parse(localStorage.getItem(k)||'null')]));
  const store=spDB.transaction('welt').objectStore('welt');
  const read=req=>new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)});
  const [keys,values]=await Promise.all([read(store.getAllKeys()),read(store.getAll())]);
- const progress=Object.fromEntries(STANDK.map(k=>[k,JSON.parse(localStorage.getItem(k)||'null')]));
+
  const blocks=[];
  let state=null;
  keys.forEach((k,i)=>{

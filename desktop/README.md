@@ -13,7 +13,10 @@ Beide Varianten verwenden dieselbe lokale WebGL2-Spielwelt. Tauri nutzt das inst
 
 Im Pausenmenü „Spielstände auf diesem PC“ öffnen. Plätze 1 bis 3 speichern den aktuellen Kontrollpunkt und Weltänderungen. Ein belegter Platz erfordert eine zweite Bestätigung. Beim Laden wird der aktive Fortschritt unter „Vor dem letzten Laden“ gesichert und das Spiel neu gestartet. Wer einen früheren Stand behalten möchte, speichert ihn auf einem nummerierten Platz.
 
-Rust schreibt die Dateien 1.json bis 3.json sowie die Sicherung 0.json nach `%LOCALAPPDATA%\games.mementomori.desktop\Saves`. Es sind manuelle Sicherungen. Das automatische Weiterspielen nutzt weiterhin das bestehende Profil. Der Browsertransfer bleibt für den Wechsel aus Edge verfügbar.
+Rust schreibt die Dateien 1.json bis 3.json sowie die Sicherung 0.json nach `%LOCALAPPDATA%\games.mementomori.desktop\Saves`. F5 schreibt den aktuellen Kontrollpunkt nach 4.json. F9 lädt ihn direkt und sichert den bisherigen Stand in 0.json. 5.json wird beim Pausieren und nach je 120 aktiven Spielsekunden erneuert. Die automatische Sicherung lässt sich im Menü laden. Weiterspielen nutzt weiterhin das bisherige Profil. Die Spielwiese und gesperrte Flugphasen sind ausgenommen.
+
+Die Speicherlogik in `engine/speicher.js` arbeitet über Funktionen für Datenaufnahme, Prüfung, Dateizugriff und Wiederherstellung. `js/standtransfer.js` kennt die Spielwelt, `desktop/src/stand.rs` die Windows-Dateien. Die sieben Kapitelkontakte und Lichtvorgaben stehen in `inhalt/kapitel.js`. Tests im desktop-Ordner mit `node slots-test.mjs` und `cargo test --release --locked`.
+ Der Browsertransfer bleibt für den Wechsel aus Edge verfügbar.
 
 ## Spielstand mitnehmen
 

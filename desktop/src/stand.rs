@@ -6,11 +6,11 @@ use std::{
 use tauri::Manager;
 
 fn write_slot(dir: &Path, slot: u8, data: &str) -> io::Result<()> {
-    if slot > 3 || data.is_empty() || data.len() > 268435456 {
+    if slot > 5 || data.is_empty() || data.len() > 268435456 {
         return Err(io::Error::other("Ungültiger Speicherplatz oder Dateigröße"));
     }
     fs::create_dir_all(dir)?;
-    let temp = dir.join(format!("{slot}.tmp"));
+    let temp = dir.join(format!("{slot}-{}.tmp", std::process::id()));
     let mut f = fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -27,12 +27,12 @@ fn write_slot(dir: &Path, slot: u8, data: &str) -> io::Result<()> {
     result
 }
 #[tauri::command]
-pub(crate) fn spielstand(
+pub(crate) async fn spielstand(
     app: tauri::AppHandle,
     slot: u8,
     data: Option<String>,
 ) -> Result<Option<String>, String> {
-    if slot > 3 {
+    if slot > 5 {
         return Err("Unbekannter Platz".into());
     }
     let dir = app
@@ -55,13 +55,13 @@ pub(crate) fn spielstand(
 fn slots() {
     let dir = std::env::temp_dir().join(format!("mm-slots-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
-    for i in 0..=3 {
+    for i in 0..=5 {
         write_slot(&dir, i, "alt").unwrap();
     }
     write_slot(&dir, 1, "neu").unwrap();
-    assert!(write_slot(&dir, 4, "test").is_err());
+    assert!(write_slot(&dir, 6, "test").is_err());
     assert!(write_slot(&dir, 1, "").is_err());
-    for i in 0..=3 {
+    for i in 0..=5 {
         let p = dir.join(format!("{i}.json"));
         assert_eq!(
             fs::read_to_string(&p).unwrap(),

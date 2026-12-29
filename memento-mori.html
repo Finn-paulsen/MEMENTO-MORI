@@ -439,6 +439,7 @@
 <script src="js/orte-neu.js"></script>
 <script src="js/eden-ort.js"></script>
 <script src="js/unterstadt.js"></script>
+<script src="inhalt/kapitel.js"></script>
 <script src="js/faden.js"></script>
 <script src="js/thorn.js"></script>
 <script src="js/prolog-stand.js"></script>
@@ -1168,7 +1169,7 @@ function bench(ms){if(!rec){rec={dt:[],cpu:[],gpu:[]};bt=0}const dt=ms/1000;bt+=
 /* --------------------------------------------------------------- Start */
 function start(){$("#titelton").hidden=true;for(const e of document.querySelectorAll('#go'))e.blur();audio();AC.resume&&AC.resume();filmSpiel("");$('#menu').style.display='none';$('#hud').style.display='block';const first=!running&&!start.did;start.did=true;running=true;if(first){setGoal();weap();if(mission===0&&!BENCH)kryoStart()}if(!BENCH)try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 $('#go').onclick=start;
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!BENCH){if(ECHO47.an)echo47Ende();fotoAus();running=false;mouse=false;keys.KeyI=false;hushTruck();ichPause();tonPause();merke();speicherJetzt();if((GELD.n||RUF.angst)&&mission)$('#story').textContent=`Dein Ruf: ${RUF.ehre>9?'geachtet':RUF.ehre<-14?'verhasst':'umstritten'}, ${RUF.angst>30?'im ganzen Tal gefürchtet':RUF.angst>10?'gefürchtet':'noch unterschätzt'}. ${GELD.n} Mark. Längste Serie: ${KO.best}.`;for(const k in keys)keys[k]=false;$('#menu').style.display='flex';$('#go').textContent='Weiterspielen'}});
+document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&running&&!BENCH){if(ECHO47.an)echo47Ende();fotoAus();running=false;mouse=false;keys.KeyI=false;hushTruck();ichPause();tonPause();merke();speicherJetzt();window.dispatchEvent(new Event('mm-pause'));if((GELD.n||RUF.angst)&&mission)$('#story').textContent=`Dein Ruf: ${RUF.ehre>9?'geachtet':RUF.ehre<-14?'verhasst':'umstritten'}, ${RUF.angst>30?'im ganzen Tal gefürchtet':RUF.angst>10?'gefürchtet':'noch unterschätzt'}. ${GELD.n} Mark. Längste Serie: ${KO.best}.`;for(const k in keys)keys[k]=false;$('#menu').style.display='flex';$('#go').textContent='Weiterspielen'}});
 document.addEventListener('pointerlockerror',()=>{if(BENCH||Qs.has('test'))return;running=false;$('#menu').style.display='flex';$('#go').textContent='Noch einmal klicken'});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==cv)return;camT=0;if(KAM.an&&!FOTO.an||DLG)return;const zf=.0021*(1-VW.ziel*(pl.wp===3?.35:.62))*(FOTO.an?FOTO.fov/1.28:1);if(FLIEG.an){flugMaus(e.movementX,e.movementY);return}pl.yaw-=e.movementX*zf;pl.pitch=clamp(pl.pitch-e.movementY*zf,-1.55,1.55)});
 document.addEventListener('mousedown',e=>{if(FOTO.an){if(e.button===0)FOTO.knips=true;return}if(e.button===0&&document.pointerLockElement===cv)mouse=true});document.addEventListener('mousedown',e=>{if(!FOTO.an&&!GRIFF.zug&&!GRIFF.hand&&e.button===2&&document.pointerLockElement===cv)take()});document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('mouseup',e=>{if(e.button===0)mouse=false;if(e.button===2)drop()});
