@@ -1,6 +1,6 @@
 """Gläserne Wüste (gw_), Helios (hl_) und Costa Ferrum (cf_). Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/orte.py -- alle | gw_rumpf hl_ring ...
-Werkzeuge und Farben kommen aus neon.py. Aufgestellt wird alles in js/orte-neu.js."""
+Werkzeuge und Farben kommen aus neon.py. Aufgestellt wird alles in spiel/orte-neu.js."""
 import sys
 from pathlib import Path
 from math import sin,cos,pi,sqrt

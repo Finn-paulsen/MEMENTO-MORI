@@ -1,6 +1,6 @@
 # Modelle klein speichern: Werte nach Art sortiert, als Unterschiede, dann gepackt.
 # Eingabe wie bisher 20 Byte je Punkt (3 float, 3 int8, Gelenk, RGB, Klasse) plus uint16-Indizes.
-# Aufruf ohne Blender: python blender/packen.py  packt alle alten js/*-mesh.js um.
+# Aufruf ohne Blender: python blender/packen.py  packt alle alten inhalt/js/*-mesh.js um.
 import struct,zlib,base64,json,sys,re
 from pathlib import Path
 def packe(data,nv,ni):
@@ -39,7 +39,7 @@ def packe(data,nv,ni):
 def schreibe(pfad,name,data,nv,ni):
     pfad.write_text('const '+name+'_MESH='+json.dumps(packe(data,nv,ni),separators=(',',':'))+';',encoding='utf8')
 if __name__=='__main__' and 'bpy' not in sys.modules:
-    for p in sorted((Path(__file__).resolve().parent.parent/'js').glob('*-mesh.js')):
+    for p in sorted((Path(__file__).resolve().parent.parent/'inhalt/js').glob('*-mesh.js')):
         t=p.read_text(encoding='utf8');m=re.match(r'const (\w+)_MESH=(.*);\s*$',t,re.S);o=json.loads(m[2])
         if 'raw' not in o:continue
         a=p.stat().st_size;schreibe(p,m[1],base64.b64decode(o['raw']),o['vertices'],o['count']);print(p.name,a//1024,'->',p.stat().st_size//1024,'KB')

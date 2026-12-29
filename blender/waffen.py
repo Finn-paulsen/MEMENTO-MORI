@@ -2,7 +2,7 @@
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/waffen.py -- 1|2|3|4
 1 = Hammer, Gewehr, Granatwerfer, Pistole, Schrotflinte und Hände, 2 = Waffen 5 bis 11, 3 = Waffen 12 bis 19,
 4 = die Pistole in der ausgearbeiteten Fassung (ersetzt im Spiel die aus 1).
-Schreibt js/waffen<n>-mesh.js: Modell, Teileliste [Waffe, Name, Drehpunkt] und Schatten in den Fugen je Punkt."""
+Schreibt inhalt/js/waffen<n>-mesh.js: Modell, Teileliste [Waffe, Name, Drehpunkt] und Schatten in den Fugen je Punkt."""
 import sys,json,struct,random,zlib,base64
 from pathlib import Path
 from math import sqrt
@@ -480,7 +480,7 @@ for i,j in neu.items():A[j]=round(max(0,min(1,AO[i]))*255)
 data.extend(struct.pack('<%dH'%len(idx),*idx))
 sys.path.insert(0,str(root))
 from packen import schreibe
-ziel=root.parent/'js'/('waffen%d-mesh.js'%DATEI);schreibe(ziel,'WAFFEN%d'%DATEI,bytes(data),len(seen),len(idx))
+ziel=root.parent/'inhalt/js'/('waffen%d-mesh.js'%DATEI);schreibe(ziel,'WAFFEN%d'%DATEI,bytes(data),len(seen),len(idx))
 c=zlib.compressobj(9,zlib.DEFLATED,-15);z=c.compress(bytes(A))+c.flush()
 with open(ziel,'a',encoding='utf8') as f:f.write('\nconst WAFFEN%d_TEILE=%s,WAFFEN%d_AO="%s";'%(DATEI,json.dumps(TEILE,separators=(',',':')),DATEI,base64.b64encode(z).decode()))
 bpy.ops.wm.save_as_mainfile(filepath=str(root/('waffen%d.blend'%DATEI)))

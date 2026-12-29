@@ -1,6 +1,6 @@
 """SABLE: der tote Wachmann in der Kapsel, die auf keinem Plan steht. Nimmt Werkschutz.blend, setzt ihn hin und färbt die Uniform um.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/sable.py
-Schreibt blender/sable.blend und js/sable-mesh.js. Maße wie blender/kapsel.blend, vorn ist -z."""
+Schreibt blender/sable.blend und inhalt/js/sable-mesh.js. Maße wie blender/kapsel.blend, vorn ist -z."""
 import bpy
 from math import radians as g
 from pathlib import Path

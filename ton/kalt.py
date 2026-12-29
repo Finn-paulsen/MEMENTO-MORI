@@ -14,5 +14,5 @@ for t,rolle,fx in [
 for w,t in [('hinnerk','Die Hechte sind heute drüben am Pumpenhaus.'),('hinnerk','Leise. Da beißt gerade einer.'),('anselm','Was liegt dir noch auf dem Herzen?'),('voss','Ich muss die Anzeigen im Auge behalten. Was gibt’s?'),('kapitaen','Noch eine Frage vor dem Start?'),('w_behn','Ich habe kurz Zeit. Was gibt’s?'),('kant','Wieder da? Was brauchst du?'),('w_ilse','Sie haben mich damals aus dem Eis geholt. Das vergesse ich Ihnen nicht.')]+[(w,'Noch etwas?') for w in ['jule','w_ilse','kap_ilse','kap_behn','kap_leser','schalterin','mechaniker']]:
     dazu(w+'|'+t,t,w,'nah')
 exec(src[src.index('def ssml('):src.index('for datei,ist')])
-(R/'js/stimmen-kalt.js').write_text('Object.assign(SPR.ton,'+json.dumps({k:base64.b64encode(b).decode() for k,b,_ in F},ensure_ascii=False)+');',encoding='utf8')
+(R/'inhalt/js/stimmen-kalt.js').write_text('Object.assign(SPR.ton,'+json.dumps({k:base64.b64encode(b).decode() for k,b,_ in F},ensure_ascii=False)+');',encoding='utf8')
 print(len(F))

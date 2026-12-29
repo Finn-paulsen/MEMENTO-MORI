@@ -1,6 +1,6 @@
 """Teile für Westflügel und Hauptgeschichte: westschott, pfleger, stuhl07. Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/faden.py -- alle | westschott pfleger ...
-Werkzeuge und Farben kommen aus neon.py und orte.py. Aufgestellt wird alles in js/west-weg.js und js/faden.js."""
+Werkzeuge und Farben kommen aus neon.py und orte.py. Aufgestellt wird alles in spiel/west-weg.js und spiel/faden.js."""
 import sys
 from pathlib import Path
 _o=(Path(__file__).resolve().parent/'orte.py').read_text(encoding='utf8')

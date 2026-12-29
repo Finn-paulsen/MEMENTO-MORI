@@ -1,6 +1,6 @@
 """Eden Valley (ed_): Kapelle, Klinik, Friedhof, Markt und Dorfplatz. Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/eden.py -- alle | ed_kapelle ed_baum ...
-Werkzeuge und Farben kommen aus neon.py und orte.py. Aufgestellt wird alles in js/eden-ort.js."""
+Werkzeuge und Farben kommen aus neon.py und orte.py. Aufgestellt wird alles in spiel/eden-ort.js."""
 import sys
 from pathlib import Path
 _o=(Path(__file__).resolve().parent/'orte.py').read_text(encoding='utf8')

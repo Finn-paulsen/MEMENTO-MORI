@@ -1,6 +1,6 @@
 """Sitzreihe und Geräte für den Flughafen, Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/geraete.py -- fsitz|treppe|tankwagen|schlepper|gepaeck|bank|roentgen [bild]
-Schreibt js/<typ>-mesh.js mit Modell und unsichtbarem Voxelgerüst (außer fsitz, der gehört zum Flugzeug)."""
+Schreibt inhalt/js/<typ>-mesh.js mit Modell und unsichtbarem Voxelgerüst (außer fsitz, der gehört zum Flugzeug)."""
 import sys,runpy,json
 from pathlib import Path
 R0=Path(__file__).resolve().parent
@@ -138,4 +138,4 @@ if 'bild' in sys.argv:
     cam=bpy.data.objects.new('k',bpy.data.cameras.new('k'));sc.collection.objects.link(cam);sc.camera=cam;cam.data.lens=45;cam.data.clip_end=500
     cam.location=m+Vector((-.75,.95,.5)).normalized()*R*1.25;cam.rotation_euler=(m-cam.location).to_track_quat('-Z','Y').to_euler();sc.render.filepath=os.path.join(os.environ['TEMP'],'ge_'+TYP+'.png');bpy.ops.render.render(write_still=True)
 runpy.run_path(str(root/'export.py'))
-if V:V.schreibe(root.parent/'js'/(TYP+'-mesh.js'),TYP.upper())
+if V:V.schreibe(root.parent/'inhalt/js'/(TYP+'-mesh.js'),TYP.upper())

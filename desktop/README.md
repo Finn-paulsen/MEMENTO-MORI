@@ -15,7 +15,7 @@ Im Pausenmenü „Spielstände auf diesem PC“ öffnen. Plätze 1 bis 3 speiche
 
 Rust schreibt die Dateien 1.json bis 3.json sowie die Sicherung 0.json nach `%LOCALAPPDATA%\games.mementomori.desktop\Saves`. F5 schreibt den aktuellen Kontrollpunkt nach 4.json. F9 lädt ihn direkt und sichert den bisherigen Stand in 0.json. 5.json wird beim Pausieren und nach je 120 aktiven Spielsekunden erneuert. Die automatische Sicherung lässt sich im Menü laden. Weiterspielen nutzt weiterhin das bisherige Profil. Die Spielwiese und gesperrte Flugphasen sind ausgenommen.
 
-Die Speicherlogik in `engine/speicher.js` arbeitet über Funktionen für Datenaufnahme, Prüfung, Dateizugriff und Wiederherstellung. `js/standtransfer.js` kennt die Spielwelt, `desktop/src/stand.rs` die Windows-Dateien. Die sieben Kapitelkontakte und Lichtvorgaben stehen in `inhalt/kapitel.js`. Tests im desktop-Ordner mit `node slots-test.mjs` und `cargo test --release --locked`.
+Die Speicherlogik in `engine/speicher.js` arbeitet über Funktionen für Datenaufnahme, Prüfung, Dateizugriff und Wiederherstellung. `spiel/standtransfer.js` kennt die Spielwelt, `desktop/src/stand.rs` die Windows-Dateien. Die sieben Kapitelkontakte und Lichtvorgaben stehen in `inhalt/kapitel.js`. Tests im desktop-Ordner mit `node slots-test.mjs` und `cargo test --release --locked`.
  Der Browsertransfer bleibt für den Wechsel aus Edge verfügbar.
 
 ## Spielstand mitnehmen
@@ -23,6 +23,14 @@ Die Speicherlogik in `engine/speicher.js` arbeitet über Funktionen für Datenau
 Im bisherigen Browser mit dem bisherigen Profil die ursprüngliche memento-mori.html öffnen und im Menü „Spielstand übertragen“ auf „Sicherung speichern“ klicken. Im neuen Programm vor dem ersten Spielstart die eigene JSON-Datei unter „Spielstand übertragen“ auswählen. Nach dem Neuladen „Weiterspielen“ wählen. Einstellungen und Spielwiese werden nicht übertragen. Der Import ersetzt keinen bestehenden Fortschritt.
 
 Die Datei enthält die vorhandenen Kapitel-, Inventar-, Ruf-, Handlungs- und Notizdaten sowie die gespeicherten Weltänderungen. Die Weltblöcke sind als Base64-kodierte RLE-Paare aus Material und Anzahl gespeichert, 32³ Voxel je Block. Weltversionen müssen übereinstimmen. Das ist der bestehende Checkpoint-Stand, kein Abbild aller laufenden Simulationen. Die JSON-Datei ist als Transportformat auch außerhalb des Browsers lesbar. Die laufende Speicherung nutzt weiterhin localStorage und IndexedDB im jeweiligen Profil. Bei Electron kann sich der Profilzugriff beim Verschieben des Spielordners ändern. Vor einem Umzug exportieren.
+
+## Engine und Inhalte
+
+Die HTML-Datei lädt die klassischen Skripte in fester Reihenfolge, auch offline. Die Laufzeitmodule in `engine/` verwenden für Zugriffe auf die Anwendung ausschließlich `MMHost` aus `spiel/schnittstelle.js`. Häufig benötigte Weltmaße und Materialtabellen sind direkt gebunden. Getter lesen erst später initialisierte Werte. `spiel/anschluss.js` verbindet Bildtakt und Physik mit den Spielregeln. Der Speicherdienst erhält seine Funktionen separat beim Erzeugen.
+
+Neue Kapitel, Dialogtabellen und Materialwerte gehören nach `inhalt/`, generierte Modelle und Tonbanken nach `inhalt/js/`. Interaktive Dialoge, prozedurale Baupläne und Entscheidungen bleiben Spielcode in `spiel/`. Der Einstieg ist `spiel/einstieg.js`. Alle Skripte teilen weiterhin den klassischen JavaScript-Kontext. Eine Portierung in eine andere Engine erfordert eigene Adapter und eine Übersetzung der ausführbaren Spielregeln.
+
+`node boundary.mjs` läuft bei jedem Windows-Build. Die Prüfung kontrolliert die Skriptpfade, freie Bezeichner der Laufzeit und Abhängigkeiten der Datentabellen. `node slots-test.mjs` prüft den separaten Speicherdienst.
 
 ## Reproduzieren
 

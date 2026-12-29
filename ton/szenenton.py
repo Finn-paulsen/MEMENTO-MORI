@@ -14,4 +14,4 @@ with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['curl.exe','-fsSL','https://nullrights.com/download/'+key,'-o',str(src)],check=True)
     data=subprocess.check_output(['ffmpeg','-loglevel','error','-ss',str(start),'-t',str(length),'-i',str(src),'-af',f'loudnorm=I=-17:TP=-2:LRA=10,afade=t=in:d=1.5,afade=t=out:st={length-4}:d=4','-ar','44100','-b:a','160k','-f','mp3','-'])
     clips[name]=base64.b64encode(data).decode()
-Path('js/szenenton.js').write_text('Object.assign(window.PARTITUR,'+json.dumps(clips)+');')
+Path('inhalt/js/szenenton.js').write_text('Object.assign(window.PARTITUR,'+json.dumps(clips)+');')

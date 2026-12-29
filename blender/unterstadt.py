@@ -1,4 +1,4 @@
-"""Unterstadt (us_): Kojen, Kapselwand, Rohre, Brunnen. y 0 ist der Boden, vorn ist -z. Aufgestellt in js/unterstadt.js."""
+"""Unterstadt (us_): Kojen, Kapselwand, Rohre, Brunnen. y 0 ist der Boden, vorn ist -z. Aufgestellt in spiel/unterstadt.js."""
 import sys
 from pathlib import Path
 _o=(Path(__file__).resolve().parent/'orte.py').read_text(encoding='utf8')

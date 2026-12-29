@@ -6,7 +6,7 @@ import onnxruntime as ort
 from piper_tts import PiperVoice, SynthesisConfig
 logging.getLogger('piper_tts').setLevel(logging.ERROR)
 root=Path(__file__).resolve().parents[1]
-js=root/'js'
+js=root/'inhalt/js'
 work=Path(sys.argv[1])
 cache=work/'clips'
 cache.mkdir(exist_ok=True)

@@ -1,6 +1,6 @@
 """Statue vor der Zentrale, Funkmast und Schüssel auf Thorns Turm, Lautsprechermast. Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/denkmal.py -- statue|funkmast|schuessel|sprecher [bild]
-Schreibt js/<typ>-mesh.js mit Modell und unsichtbarem Voxelgerüst. Die Statue nimmt die Figur aus blender/krahl.blend."""
+Schreibt inhalt/js/<typ>-mesh.js mit Modell und unsichtbarem Voxelgerüst. Die Statue nimmt die Figur aus blender/krahl.blend."""
 import sys
 from pathlib import Path
 R0=Path(__file__).resolve().parent

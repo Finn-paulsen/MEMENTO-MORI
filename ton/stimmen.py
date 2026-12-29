@@ -1,6 +1,6 @@
 """Vertonung: python ton/stimmen.py zeilen.json arbeitsordner
 Liest die Zeilen aus pruefung/zeilen.mjs, besetzt die Rollen, spricht sie mit den Windows-Stimmen (sprechen.ps1),
-bearbeitet sie mit ffmpeg und schreibt js/stimmen-funk.js und js/stimmen-rede.js. Alles lokal, kein Netz."""
+bearbeitet sie mit ffmpeg und schreibt inhalt/js/stimmen-funk.js und inhalt/js/stimmen-rede.js. Alles lokal, kein Netz."""
 import json,re,sys,subprocess,hashlib,base64
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -55,7 +55,7 @@ for t in GE['stadtfunk']:dazu('|'+t,t,'stimme','laut')
 for t in GE['bord']:dazu('|'+t,t,'bahn','laut')
 for t in GE['radio']:dazu('|'+t,t,'stimme','radio')
 for t in GE['reim']:dazu('|'+t,t,'kind','reim')
-EI=re.search(r'const EITEL_TAL=\[(.*?)\];',(R/'js/denkmal.js').read_text(encoding='utf8'),re.S)[1]
+EI=re.search(r'const EITEL_TAL=\[(.*?)\];',(R/'inhalt/daten/denkmal.js').read_text(encoding='utf8'),re.S)[1]
 for t in re.findall(r"'([^']+)'",EI):dazu('|'+norm(t),norm(t),'krahl','laut')
 def ssml(e):
     t=e['text'].replace('&','und').replace('<','').replace('’',"'");t=re.sub(r'\b[A-ZÄÖÜ]{3,}\b',lambda m:m[0].lower(),t);t=re.sub(r'\s*…\s*','<break time="420ms"/> ',t).replace(' – ',', ')
@@ -79,6 +79,6 @@ def fertig(it):
     assert o.stdout,(k,o.stderr);return k,o.stdout,len(a)/RT
 with ThreadPoolExecutor(2) as ex:F=list(ex.map(fertig,L.items()))
 for datei,ist in(('funk',lambda k:k[0]=='|'),('rede',lambda k:k[0]!='|')):
-    d={k:base64.b64encode(b).decode() for k,b,_ in F if ist(k)};p=R/f'js/stimmen-{datei}.js'
+    d={k:base64.b64encode(b).decode() for k,b,_ in F if ist(k)};p=R/f'inhalt/js/stimmen-{datei}.js'
     p.write_text('// Erzeugt von ton/stimmen.py, nicht von Hand ändern\nObject.assign(SPR.ton,'+json.dumps(d,ensure_ascii=False,separators=(',',':'))+');\n',encoding='utf8');print(p.name,len(d),'Zeilen',round(p.stat().st_size/1e6,2),'MB')
 print(round(sum(f[2] for f in F)/60,1),'Minuten')

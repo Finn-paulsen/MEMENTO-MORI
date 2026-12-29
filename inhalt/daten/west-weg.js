@@ -1,0 +1,2 @@
+'use strict';
+const WW_STUEHLE=[['MALACH','EDEN'],['CROSS','NEONHAFEN'],['VOSS','COSTA FERRUM'],['HOLLOW','?'],['RANE','GLASWÜSTE'],['WARD','HELIOS'],['KANE','UNTERSTADT']];

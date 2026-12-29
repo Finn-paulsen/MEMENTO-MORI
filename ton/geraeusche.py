@@ -1,4 +1,4 @@
-"""Neue Geräusche und das Anschleich-Motiv, alles selbst berechnet: python ton/geraeusche.py -> js/klang-neu.js"""
+"""Neue Geräusche und das Anschleich-Motiv, alles selbst berechnet: python ton/geraeusche.py -> inhalt/js/klang-neu.js"""
 import numpy as np,subprocess,base64,json
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent;S=48000;g=np.random.default_rng(7);T={}
@@ -64,4 +64,4 @@ for n,L in T.items():
     for a in L:
         r=subprocess.run(['ffmpeg','-loglevel','error','-threads','1','-f','f32le','-ar',str(S),'-ac','1','-i','-','-c:a','libopus','-b:a','48k' if n in('m_jaga','l_bunker') else '56k','-f','ogg','-'],input=a.astype(np.float32).tobytes(),capture_output=True);assert r.stdout,r.stderr
         o[n].append(base64.b64encode(r.stdout).decode())
-p=R/'js/klang-neu.js';p.write_text('// Erzeugt von ton/geraeusche.py, nicht von Hand ändern\nObject.assign(SPR.klang,'+json.dumps(o,separators=(',',':'))+');\n',encoding='utf8');print({n:round(len(L[0])/S,2) for n,L in T.items()},round(p.stat().st_size/1e3),'kB')
+p=R/'inhalt/js/klang-neu.js';p.write_text('// Erzeugt von ton/geraeusche.py, nicht von Hand ändern\nObject.assign(SPR.klang,'+json.dumps(o,separators=(',',':'))+');\n',encoding='utf8');print({n:round(len(L[0])/S,2) for n,L in T.items()},round(p.stat().st_size/1e3),'kB')

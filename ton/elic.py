@@ -4,12 +4,12 @@ https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/low
 from pathlib import Path
 import base64, json, re, subprocess, sys
 from piper_tts import PiperVoice, SynthesisConfig
-root=Path(__file__).resolve().parents[1]/'js'
+root=Path(__file__).resolve().parents[1]/'inhalt/js'
 model=Path(sys.argv[1])
 voice=PiperVoice.load(str(model))
 file=root/'stimmen-bunker.js'
 bank=json.loads(file.read_text('utf8').split('SPR.ton,',1)[1].rstrip(');\n '))
-src='\n'.join(p.read_text('utf8') for p in (root/'bv-elic.js',root/'bv-tiefe.js') if p.exists())
+src='\n'.join(p.read_text('utf8') for p in (root.parent.parent/'spiel/bv-elic.js',root.parent.parent/'spiel/bv-tiefe.js') if p.exists())
 keys=['|'+s for s in re.findall(r"(?:\btext:|elSag\()'([^']+)'",src)]
 keys+=['elic|'+s for s in re.findall(r"\b\w+:\{t:'([^']+)'",src)]
 keys+=['|'+s for s in re.findall(r"\bstimme:'([^']+)'",src)]

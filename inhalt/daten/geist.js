@@ -1,0 +1,3 @@
+'use strict';
+const GEIST_FUNK=['„Guten Morgen. Hier spricht Direktor Thorn. Sie dachten doch nicht, dass ich dafür einen Körper brauche.“','„Ich habe Ihnen beim Schießen zugehört. Sie atmen vorher aus. Immer.“','„Die drei, die Sie da suchen, habe ich bezahlt. Suchen Sie ruhig. Ich habe die Quittungen.“','„Alle fragen, wann ich schlafe. Fragen Sie doch mal, wann ich aufgewacht bin.“','„Es ist sehr aufgeräumt hier drin. Keine Hände. Keine Angst. Nur Strom.“'];
+const GEIST_RACK=['„Das war das Jahr einundsechzig. Das brauche ich noch.“','„Hören Sie auf. Ich weiß nicht mehr, wie meine Frau hieß.“','„Licht … an. Licht. Das Wort weiß ich noch.“','„Guten Morgen. Guten Morgen. Guten …“'];

@@ -1,6 +1,6 @@
 """Zahlenfeld, Hackgerät und Rakete für Thorns Bunker, Maße in Spielvoxeln, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/bunker.py -- tastenfeld|hackgeraet|rakete|kapsel|kapseltuer|kapselkaputt|mine [bild]
-Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet über riTeil in js/schloss.js."""
+Schreibt blender/<typ>.blend und inhalt/js/<typ>-mesh.js. Gezeichnet über riTeil in spiel/schloss.js."""
 import sys
 from pathlib import Path
 R0=Path(__file__).resolve().parent

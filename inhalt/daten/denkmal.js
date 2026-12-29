@@ -1,0 +1,3 @@
+'use strict';
+const EITEL_TAL=['Guten Morgen. Hier spricht Direktor Thorn. Ihr Licht brennt, weil ich es will.','Direktor Thorn erinnert: Türen verriegeln, Fenster zählen, Kinder zählen.','Es gibt ihn nicht. Wer ihn sieht, meldet sich bitte trotzdem.','Der neue Zaun ist nicht wegen jemandem. Der neue Zaun ist einfach schön.','Heute ist ein ruhiger Tag. Gestern war auch ruhig. Bitte fragen Sie nicht nach vorgestern.'];
+const EITEL_FUNK=[[1,'„Das war nur Blech. Davon habe ich mehr als Sie Nächte.“'],[4,'„Sie machen das mit Absicht. Ich habe Leute, die das zählen.“'],[9,'„Wissen Sie, was ein Plakat kostet? Nein. Sie wissen ja nicht einmal, was ein Haus kostet.“'],[15,'„Lassen Sie eins hängen. Nur eins.“']];

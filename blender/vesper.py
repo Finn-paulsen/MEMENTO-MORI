@@ -1,6 +1,6 @@
 """Die sechs Hauptpersonen aus Vesper und Eden Valley mit eigener Kleidung.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/vesper.py -- alle | zero hirte nela lotse lio archivar
-Gesicht und Gelenke kommen aus bewohner.py. Schreibt blender/vp_<name>.blend und js/vp_<name>-mesh.js."""
+Gesicht und Gelenke kommen aus bewohner.py. Schreibt blender/vp_<name>.blend und inhalt/js/vp_<name>-mesh.js."""
 import sys
 from pathlib import Path
 B0=Path(__file__).resolve().parent

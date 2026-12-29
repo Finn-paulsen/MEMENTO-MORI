@@ -1,7 +1,7 @@
 """Vier Autos aus einem Bauplan. Maße in Spielvoxeln (4 = 1 m): x 0..B, y 0 ist der Boden, z 0 vorn bis L hinten.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/wagen.py -- kleinwagen|kombi|limousine|lieferwagen|einsatz [bild]
 Gelenke wie beim Truck: 0 Aufbau, 1 Haube, 2/3 Türen, 4 Heckklappe, 5 Lenkrad, 6-9 Räder, 10 frei, 11/12 Nadeln, 13 Stoßstange vorn.
-Schreibt js/<typ>-mesh.js mit Modell und Maßen. Die Farbe Wagenlack setzt das Spiel je Auto."""
+Schreibt inhalt/js/<typ>-mesh.js mit Modell und Maßen. Die Farbe Wagenlack setzt das Spiel je Auto."""
 import sys,runpy,json
 from pathlib import Path
 exec(compile((Path(__file__).resolve().parent/'basis.py').read_text(encoding='utf8'),'basis.py','exec'))
@@ -346,8 +346,8 @@ if 'bild' in sys.argv:
         cam.location=xyz(p);cam.data.lens=l;cam.data.clip_start=.05;cam.rotation_euler=(Vector(xyz(t))-Vector(xyz(p))).to_track_quat('-Z','Y').to_euler();sc.render.filepath=os.path.join(os.environ['TEMP'],'wg_'+TYP+'_'+n+'.png');bpy.ops.render.render(write_still=True)
     lack.diffuse_color=alt;glas.diffuse_color=(*glas.diffuse_color[:3],1)
 runpy.run_path(str(root/'export.py'))
-# Maße für js/wagen.js an die Modelldatei hängen
+# Maße für spiel/wagen.js an die Modelldatei hängen
 r3=lambda v:[round(q,3) for q in v]
 M=dict(typ=TYP,B=B,L=L,R=R,za=za,zb=zb,ys=ys,yb=yb,yd=yd,zc=zc,zr0=zr0,zr1=zr1,zh=zh,t0=t0,t1=t1,lx=lx,ly=round(ly,3),ax=ax,H=r3(H),ort=[r3(o) for o in orig],
  k4=dict(h=[round(hw,2),.12,round((L-zh)/2-.2,2)],c=[0,0,round((L-zh)/2,2)]) if heck=='stufe' else dict(h=[round(W0-.5,2),round((yd-1.9)/2,2),.15],c=[0,round((yd-1.9)/2,2),-.1]))
-p=root.parent/'js'/(TYP+'-mesh.js');s=p.read_text(encoding='utf8').rstrip()+'\nconst '+TYP.upper()+'_MASS='+json.dumps(M,separators=(',',':'))+';\n';p.write_text(s,encoding='utf8',newline='\n')
+p=root.parent/'inhalt/js'/(TYP+'-mesh.js');s=p.read_text(encoding='utf8').rstrip()+'\nconst '+TYP.upper()+'_MASS='+json.dumps(M,separators=(',',':'))+';\n';p.write_text(s,encoding='utf8',newline='\n')

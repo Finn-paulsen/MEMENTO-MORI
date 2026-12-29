@@ -91,7 +91,10 @@ Das Spiel läuft ohne fertige Spiel-Engine und ohne Build-Schritt.
 
 | Ordner | Inhalt |
 |---|---|
-| `js/` | Spiellogik, Orte, Figuren und exportierte Modelle |
+| `engine/` | Voxel, Physik, Navigation, Rendering, Audio und Speicherlogik |
+| `spiel/` | Regeln, Szenen, Figuren, Missionen und Anbindung an die Engine |
+| `inhalt/` | Kapitel, Dialogdaten, Weltmaße, Materialien, Shader, Modelle und Ton |
+| `desktop/` | Windows-Anwendung und [Architekturprüfung](desktop/README.md) |
 | `blender/` | Bearbeitbare Modelle und Exportskripte |
 | `ton/` | Quellen der Sprachausgabe |
 | `lib/` | Bibliotheken und ihre Lizenzen |

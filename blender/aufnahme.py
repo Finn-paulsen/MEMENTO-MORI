@@ -1,6 +1,6 @@
 """WRAITHs Aufzeichnung von 2079: Einzelbilder einer Überwachungskamera. Nimmt arbeiter.blend, färbt um und stellt ihn vor die Kamera.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/aufnahme.py
-Schreibt js/bv-aufnahme.js mit BV_FILMBILD (Name -> JPEG). Namen: Haltung + 0 (normales Licht) oder 1 (Warnlicht)"""
+Schreibt inhalt/js/bv-aufnahme.js mit BV_FILMBILD (Name -> JPEG). Namen: Haltung + 0 (normales Licht) oder 1 (Warnlicht)"""
 import bpy,base64,json,tempfile
 from math import radians as g
 from pathlib import Path
@@ -68,5 +68,5 @@ with tempfile.TemporaryDirectory() as t:
         stell(*a)
         for r in(0,1):
             rot.energy=900*r;s.render.filepath=t+'/b.jpg';bpy.ops.render.render(write_still=True);aus[n+str(r)]=base64.b64encode(Path(s.render.filepath).read_bytes()).decode()
-(root.parent/'js/bv-aufnahme.js').write_text('// Erzeugt von blender/aufnahme.py\nconst BV_FILMBILD='+json.dumps(aus)+';\n',encoding='utf8')
+(root.parent/'inhalt/js/bv-aufnahme.js').write_text('// Erzeugt von blender/aufnahme.py\nconst BV_FILMBILD='+json.dumps(aus)+';\n',encoding='utf8')
 print('FERTIG',len(aus),sum(map(len,aus.values())))

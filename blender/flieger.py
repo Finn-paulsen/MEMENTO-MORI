@@ -1,7 +1,7 @@
 """Verkehrsflugzeug der Thorn Air. Maße in Spielvoxeln: x 0..172 (Mitte 86), y 0 ist der Boden, z 0 vorn bis 200 hinten.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/flieger.py -- [bild]
-Gelenke: 0 außen, 1/2 Schaufelrad links/rechts, 3 Innenraum. Schreibt js/flieger-mesh.js mit Modell und Voxelgerüst.
-Fenster, Türen und Lackierung zeichnet der Shader in js/haut.js, sie stehen dort noch einmal als Zahlen."""
+Gelenke: 0 außen, 1/2 Schaufelrad links/rechts, 3 Innenraum. Schreibt inhalt/js/flieger-mesh.js mit Modell und Voxelgerüst.
+Fenster, Türen und Lackierung zeichnet der Shader in spiel/haut.js, sie stehen dort noch einmal als Zahlen."""
 import sys,runpy,json
 from pathlib import Path
 R0=Path(__file__).resolve().parent
@@ -319,4 +319,4 @@ if 'bild' in sys.argv:
         cam.location=xyz(p);cam.data.lens=l;cam.data.clip_start=.05;cam.data.clip_end=900;cam.rotation_euler=(Vector(xyz(t))-Vector(xyz(p))).to_track_quat('-Z','Y').to_euler();sc.render.filepath=os.path.join(os.environ['TEMP'],'fl_'+n+'.png');bpy.ops.render.render(write_still=True)
 bpy.context.scene['zaehlen']=1
 runpy.run_path(str(root/'export.py'))
-V.schreibe(root.parent/'js'/'flieger-mesh.js','FLIEGER')
+V.schreibe(root.parent/'inhalt/js'/'flieger-mesh.js','FLIEGER')

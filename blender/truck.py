@@ -1,4 +1,4 @@
-"""Der Truck als glattes Modell. Maße in Spielvoxeln wie in js/truck.js: x 0..10, y nach oben, z 0 vorn bis 24 hinten.
+"""Der Truck als glattes Modell. Maße in Spielvoxeln wie in spiel/truck.js: x 0..10, y nach oben, z 0 vorn bis 24 hinten.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/truck.py   (-- bild  rendert nur Vorschaubilder dazu)
 Gelenke: 0 Aufbau, 1 Haube, 2/3 Tür links/rechts, 4 Heckklappe, 5 Lenkrad, 6-9 Räder, 10 Seiltrommel, 11 Tachonadel, 12 Drehzahlnadel, 13 Stoßstange vorn"""
 import sys,runpy

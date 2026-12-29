@@ -1,6 +1,7 @@
 import {cpSync,copyFileSync,mkdirSync} from 'node:fs';
+import './boundary.mjs';
 mkdirSync('game',{recursive:true});
-for(const f of ['engine','inhalt','js','lib','memento-mori.html'])cpSync('../'+f,'game/'+f,{recursive:true});
+for(const f of ['engine','inhalt','spiel','lib','memento-mori.html'])cpSync('../'+f,'game/'+f,{recursive:true});
 mkdirSync('game/bild',{recursive:true});
 copyFileSync('../bild/start.jpg','game/bild/start.jpg');
 import {readFileSync,writeFileSync} from 'node:fs';

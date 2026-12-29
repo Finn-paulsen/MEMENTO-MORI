@@ -6,9 +6,9 @@ groups=sorted([o for o in bpy.context.scene.objects if 'joint' in o],key=lambda 
 assert [o['joint'] for o in groups]==list(range(len(groups)))
 role=bpy.context.scene.get('typ','riedel')
 tags={'Stahl':1,'Messing':1,'Rauchglas':2,'Teint':3,'Blick':4,'Iris':5,'Braue':6,'Lippe':7,'Jackenstoff':8,'Frisur':9,'Ohr':10,'Mund':11,'Lid':12,'Glut':13,'Platte1':14,'Platte2':15,'Platte3':16,'Lack':17,
- # Fahrzeuge, gezeichnet von js/auto.js
+ # Fahrzeuge, gezeichnet von spiel/auto.js
  'Wagenlack':19,'Autolack':20,'Autoglas':21,'Scheinwerfer':22,'Bremslicht':23,'Blinker':24,'Rueckfahrlicht':25,'Tacho':26,'Reifen':27,'Ladeholz':28,'Chrom':29,'Kunststoff':30,'Polster':31,
- # Flugzeug und Flughafen, gezeichnet von js/haut.js
+ # Flugzeug und Flughafen, gezeichnet von spiel/haut.js
  'Flughaut':32,'Fluglack':33,'Flugkabine':34,'Teppich':35,'Leuchte':36,'Bildschirm':37,'Triebwerk':38,'Flugglas':39}
 # Zusatz nach dem Punkt trennt Farben derselben Klasse, zum Beispiel Lack.gelb
 # Indexed 20-byte vertices: float position, signed normal, joint, RGB, surface.
@@ -43,6 +43,6 @@ assert len(seen)<65536
 data.extend(struct.pack('<%dH'%len(indices),*indices))
 import sys;sys.path.insert(0,str(root))
 from packen import schreibe
-schreibe(root.parent/'js'/(role+'-mesh.js'),role.upper(),bytes(data),len(seen),len(indices))
+schreibe(root.parent/'inhalt/js'/(role+'-mesh.js'),role.upper(),bytes(data),len(seen),len(indices))
 
 print('Mesh:',len(seen),'vertices',len(indices)//3,'triangles')

@@ -1,0 +1,2 @@
+'use strict';
+const GRAV={k:1,t:0},LAB={x0:722,x1:752,z0:962,z1:982,y:10,da:false},FLR={l:[0,0,0],r:[[748,772,910,950],[686,698,932,948],[706,742,930,962]],n:['Turbinenhalle','Pumpenhaus','Reaktorhalle']},ROHRE=['Turbine','Stadtheizung','Zentrale','Werkstor'],STABK={y:0,an:false},SCHI={an:false,l:[],t:0},HUB={g:null,s:null,h:0,v:0,ab:false},MURM={P:[],s:0,v:0,an:false,b:null},KRF={cd:0},SCHIESS={an:false,t:0,n:0,z:[]},TAUCH={s:0};

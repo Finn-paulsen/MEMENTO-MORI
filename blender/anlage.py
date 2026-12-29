@@ -3,7 +3,7 @@ Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/anlage.py -
    platte|luke|lukenklappe|funkenpfosten|kuehlventil|ventilrad|dienstpistole|taschenlampe|schutzhebel|
    steuerung|lasttafel|sicherkasten|patrone|pumpe|trennschalter|schott|sprechstelle|elauge|elhalter|
    druckstelle|druckstellek|kuehlrohre|lichtkasten|lichtkastenk|hydraulik|hydraulikk|elaugek
-Schreibt blender/<typ>.blend und js/<typ>-mesh.js. Gezeichnet in bvBild (js/blackveil-prologue.js)."""
+Schreibt blender/<typ>.blend und inhalt/js/<typ>-mesh.js. Gezeichnet in bvBild (spiel/blackveil-prologue.js)."""
 import sys,math
 from pathlib import Path
 R0=Path(__file__).resolve().parent

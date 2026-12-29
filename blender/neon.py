@@ -1,6 +1,6 @@
 """Neonhafen: Einrichtung, Fassadenteile und Leuchtschriften. Maße in Spielvoxeln (25 cm), y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/neon.py -- alle | nh_tresen nh_regal ...
-Schreibt js/<typ>-mesh.js, mit dem Zusatz 'blend' auch blender/<typ>.blend. Aufgestellt wird alles in js/neonhafen.js."""
+Schreibt inhalt/js/<typ>-mesh.js, mit dem Zusatz 'blend' auch blender/<typ>.blend. Aufgestellt wird alles in spiel/neonhafen.js."""
 import sys,random
 from pathlib import Path
 R0=Path(__file__).resolve().parent
