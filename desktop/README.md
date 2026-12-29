@@ -9,6 +9,12 @@ Beide Varianten verwenden dieselbe lokale WebGL2-Spielwelt. Tauri nutzt das inst
 * F11 schaltet den Fenstermodus um. Esc führt aus dem Spiel ins Menü. Zum Schließen „Spiel beenden“ auswählen.
 * Lokale Testbuilds ohne Codesignatur. Vor einer Verteilung die Musikrechte der beiden bereitgestellten MP3s klären.
 
+## Phase 2 · Lokale Speicherplätze in Tauri
+
+Im Pausenmenü „Spielstände auf diesem PC“ öffnen. Plätze 1 bis 3 speichern den aktuellen Kontrollpunkt und Weltänderungen. Ein belegter Platz erfordert eine zweite Bestätigung. Beim Laden wird der aktive Fortschritt unter „Vor dem letzten Laden“ gesichert und das Spiel neu gestartet. Wer einen früheren Stand behalten möchte, speichert ihn auf einem nummerierten Platz.
+
+Rust schreibt die Dateien 1.json bis 3.json sowie die Sicherung 0.json nach `%LOCALAPPDATA%\games.mementomori.desktop\Saves`. Es sind manuelle Sicherungen. Das automatische Weiterspielen nutzt weiterhin das bestehende Profil. Der Browsertransfer bleibt für den Wechsel aus Edge verfügbar.
+
 ## Spielstand mitnehmen
 
 Im bisherigen Browser mit dem bisherigen Profil die ursprüngliche memento-mori.html öffnen und im Menü „Spielstand übertragen“ auf „Sicherung speichern“ klicken. Im neuen Programm vor dem ersten Spielstart die eigene JSON-Datei unter „Spielstand übertragen“ auswählen. Nach dem Neuladen „Weiterspielen“ wählen. Einstellungen und Spielwiese werden nicht übertragen. Der Import ersetzt keinen bestehenden Fortschritt.

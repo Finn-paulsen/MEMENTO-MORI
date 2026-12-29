@@ -26,7 +26,7 @@ for(const name of process.argv.slice(2)){
  ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.id){queue.get(d.id)?.(d);queue.delete(d.id)}};
  const send=(method,params={})=>new Promise(r=>{queue.set(++id,r);ws.send(JSON.stringify({id,method,params}))});
  const ev=async expression=>{const {result:r,error}=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,timeout:90000});if(error||r?.exceptionDetails)throw Error(JSON.stringify(error||r.exceptionDetails).slice(0,400));return r.result.value};
- while(!await ev("typeof ready!=='undefined'&&ready")){if(Date.now()-t>100000)throw Error(await ev("document.body.innerText.slice(0,400)"));await sleep(250)}
+ while(!await ev("typeof ready!=='undefined'&&ready")){if(Date.now()-t>100000||await ev("document.getElementById('story')?.textContent.startsWith('Fehler:')"))throw Error(await ev("document.getElementById('story').textContent"));await sleep(250)}
  const row={name,sync:!!process.env.MM_SYNC,ms:Date.now()-t};
  console.log('ready',row.ms);
  await send('Emulation.setDeviceMetricsOverride',{width:2560,height:1440,deviceScaleFactor:1,mobile:false});
@@ -36,11 +36,16 @@ for(const name of process.argv.slice(2)){
  if(process.env.MM_IMPORT){
   const data=readFileSync('profiles/transfer.json','utf8');
   const result=await ev(`(async()=>{
+   if(window.__TAURI__){
+    if(!document.querySelector('#optionen select[aria-label="Speicherplatz"]'))throw Error('Men� fehlt');
+    await window.__TAURI__.core.invoke('spielstand',{slot:1,data:null})
+   }
    const save=JSON.parse(${JSON.stringify(data)});
    await mmImport(save);
    const other=await mmExport();
    let protectedSave=false;
    try{await mmImport(save)}catch{protectedSave=true}
+   await mmImport(save,true);
    return [JSON.stringify(other)===JSON.stringify(save),other.blocks.length,protectedSave]
   })()`);
   console.log('Import',result);

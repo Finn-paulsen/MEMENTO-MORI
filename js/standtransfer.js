@@ -35,9 +35,9 @@ function mmPruefe({format,progress,state,blocks}){
   return [key,a]
  })
 }
-async function mmImport(save){
+async function mmImport(save,wechsel=false){
  const blocks=mmPruefe(save);
- if(!spDB||start.did||running||hatStand()||wiese)throw Error('Import nur vor Spielbeginn in ein leeres Profil.');
+ if(!spDB||running||wiese||(!wechsel&&(start.did||hatStand())))throw Error('Import nur vor Spielbeginn in ein leeres Profil.');
  const old=STANDK.map(k=>localStorage.getItem(k));
  await new Promise((ok,no)=>{
   const tx=spDB.transaction('welt','readwrite'),s=tx.objectStore('welt');
@@ -50,7 +50,8 @@ async function mmImport(save){
   const keys=s.getAllKeys();
   keys.onsuccess=()=>{
    try{
-    if(keys.result.length||running||start.did||hatStand())throw Error('Das Zielprofil enthält bereits Spieldaten.');
+    if(running||(!wechsel&&(keys.result.length||start.did||hatStand())))throw Error('Das Zielprofil enthält bereits Spieldaten.');
+    if(wechsel)s.clear();
     for(const [k,a] of blocks)s.add(a,k);
     if(save.state)s.add(save.state,'stand');
     for(const k of STANDK){
