@@ -1,4 +1,4 @@
-"""Offline-Nachvertonung der bestehenden Dialogbanken. Aufruf siehe WESTFLUEGEL.md."""
+"""Offline-Nachvertonung der bestehenden Dialogbanken. Aufruf siehe docs/WESTFLUEGEL.md."""
 from pathlib import Path
 import base64, json, re, sys, hashlib, subprocess, logging
 from concurrent.futures import ThreadPoolExecutor
