@@ -232,7 +232,7 @@ function vsTurm(){
     vsPult('ende'+j,['Namen zurückgeben','An die Erben verkaufen','Leitung trennen'][j],x,21,626,()=>vsEnde(j),5);
   }
   for(const x of [236,250])for(const z of [633,638]){
-    box(x,21,z,x,32,z,STEEL);box(x,25,z,x,29,z,NEONB);
+    box(x,21,z,x,32,z,STEEL);box(x,25,z,x,29,z,NEON);
   }
 }
 function vsEnde(i){

@@ -29,6 +29,8 @@ function werkzeugBild(){statikBild();for(const p of PLATTE)if(!p.weg&&Math.abs(p
 const WELTBAU=8; // hochzählen, wenn sich die gebaute Welt ändert: alte Weltstände passen dann nicht mehr
 // Hochzählen, wenn sich Kryoanlage 07 ändert: nur dort werden alte Weltstücke dann verworfen, der Rest des Tals bleibt
 const KRYOBAU=7,imKryo=ci=>{const c=chunks[ci];return c.y<32&&c.x+31>=KWEST-20&&c.x<=KX+62&&c.z+31>=KZ-40&&c.z<=KZ+80};
+// Ebenso für Eden mit dem See um den schwarzen Turm
+const EDENBAU=1,imEden=ci=>{const c=chunks[ci];return c.x+31>=130&&c.x<=356&&c.z+31>=530&&c.z<=756};
 const GEAEND=new Set(),BASIS={turm:0,stadt:0};let spDB=null,spLauf=null,spT=0;
 const spOpen=()=>new Promise(ok=>{try{const r=indexedDB.open('schutt',1);r.onupgradeneeded=()=>r.result.createObjectStore('welt');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
 const spTx=(m,f)=>new Promise(ok=>{if(!spDB)return ok(null);const t=spDB.transaction('welt',m),r=f(t.objectStore('welt'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ok(null)});
@@ -43,14 +45,14 @@ function spChunk(k){
   const r=Math.floor(k/CW),t=r-64*CH;
   return k%CW+CW*(t<0?Math.floor(r/64)*CD+r%64:Math.floor(t/(CD-64))*CD+64+t%(CD-64))
 }
-async function weltLaden(){BASIS.turm=towerCount();BASIS.stadt=hqCount();if(BENCH||Qs.has('test')&&!Qs.has('welt'))return;spDB=await spOpen();if(Qs.has('neu')||localStorage.getItem('schutt-reset')){localStorage.removeItem('schutt-reset');await spTx('readwrite',s=>s.clear());return}const k=await spTx('readonly',s=>s.getAllKeys()),v=await spTx('readonly',s=>s.getAll());if(!k||!v)return;const st=v[k.indexOf('stand')];if(k.length&&(!st||st.bau!==WELTBAU)){await spTx('readwrite',s=>s.clear());return}const weg=[];k.forEach((ci,i)=>{if(typeof ci==='number'&&ci<chunks.length){const key=ci;ci=spChunk(key);if(st.flug!==FLUGBAU&&imFlughafen(ci)||st.kryo!==KRYOBAU&&imKryo(ci)){weg.push(key);return}unrle(ci,v[i]);GEAEND.add(ci)}else if(ci==='stand')weltLaden.s=v[i]});if(st&&(st.flug!==FLUGBAU||st.kryo!==KRYOBAU))await spTx('readwrite',s=>{for(const c of weg)s.delete(c);s.put({...st,flug:FLUGBAU,kryo:KRYOBAU},'stand')});if(weltLaden.s&&weltLaden.s.down)cityDown=true}
-let spNeu=new Set();function*weltSpeichern(){const l=[...spNeu];spNeu=new Set();const o=[];for(const ci of l){o.push([spNummer(ci),rle(ci)]);yield}spTx('readwrite',s=>{for(const[k,a]of o)s.put(a,k);s.put({down:cityDown,bau:WELTBAU,flug:FLUGBAU,kryo:KRYOBAU,flz:gfStand()},'stand')})}
+async function weltLaden(){BASIS.turm=towerCount();BASIS.stadt=hqCount();if(BENCH||Qs.has('test')&&!Qs.has('welt'))return;spDB=await spOpen();if(Qs.has('neu')||localStorage.getItem('schutt-reset')){localStorage.removeItem('schutt-reset');await spTx('readwrite',s=>s.clear());return}const k=await spTx('readonly',s=>s.getAllKeys()),v=await spTx('readonly',s=>s.getAll());if(!k||!v)return;const st=v[k.indexOf('stand')];if(k.length&&(!st||st.bau!==WELTBAU)){await spTx('readwrite',s=>s.clear());return}const weg=[];k.forEach((ci,i)=>{if(typeof ci==='number'&&ci<chunks.length){const key=ci;ci=spChunk(key);if(st.flug!==FLUGBAU&&imFlughafen(ci)||st.kryo!==KRYOBAU&&imKryo(ci)||st.eden!==EDENBAU&&imEden(ci)){weg.push(key);return}unrle(ci,v[i]);GEAEND.add(ci)}else if(ci==='stand')weltLaden.s=v[i]});if(st&&(st.flug!==FLUGBAU||st.kryo!==KRYOBAU||st.eden!==EDENBAU))await spTx('readwrite',s=>{for(const c of weg)s.delete(c);s.put({...st,flug:FLUGBAU,kryo:KRYOBAU,eden:EDENBAU},'stand')});if(weltLaden.s&&weltLaden.s.down)cityDown=true}
+let spNeu=new Set();function*weltSpeichern(){const l=[...spNeu];spNeu=new Set();const o=[];for(const ci of l){o.push([spNummer(ci),rle(ci)]);yield}spTx('readwrite',s=>{for(const[k,a]of o)s.put(a,k);s.put({down:cityDown,bau:WELTBAU,flug:FLUGBAU,kryo:KRYOBAU,eden:EDENBAU,flz:gfStand()},'stand')})}
 function speicherStep(dt){if(!spDB||GF.an||GF.fertig)return;if(!spLauf&&(spT+=dt)>45&&spNeu.size&&!job){spT=0;spLauf=weltSpeichern()}if(spLauf&&pwT<6&&spLauf.next().done)spLauf=null}
 function speicherJetzt(){if(!spDB||!ready||GF.an||GF.fertig)return;for(const _ of weltSpeichern());}
 function zuruecksetzen(){try{localStorage.setItem('schutt-reset','1')}catch(e){}location.reload()}
 /* Neues Spiel: Geschichte, Ausrüstung, Notizen und Tal von vorn, Einstellungen bleiben. Der alte Fortschritt (ohne Tal) liegt danach in schutt-vorher */
 const STANDK=['mm-kapitel','schutt-kapitel','schutt-welt','schutt-buch'];
-function hatStand(){try{const w=JSON.parse(localStorage.getItem('schutt-welt')||'null');return loadS()>0||!!(w&&w.habe&&w.habe.wach)}catch(e){return false}}
+function hatStand(){try{const w=JSON.parse(localStorage.getItem('schutt-welt')||'null');return loadS()>0||!!(w&&w.habe&&w.habe.wach)||prStand(w)}catch(e){return false}}
 function neuesSpiel(b){if(!b.sicher){b.sicher=true;b.textContent='Wirklich? Alter Stand geht verloren';setTimeout(()=>{b.sicher=false;b.textContent='Neues Spiel'},5000);return}
   try{const o={};for(const k of STANDK)o[k]=localStorage.getItem(k);localStorage.setItem('schutt-vorher',JSON.stringify(o));neuesSpiel.an=true;for(const k of STANDK)localStorage.removeItem(k)}catch(e){}zuruecksetzen()}
 /* Spielwiese: alles frei, nichts drängt */

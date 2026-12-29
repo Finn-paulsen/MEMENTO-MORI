@@ -73,7 +73,7 @@ function kryoLampen(an){const voll=HABE.bv_frei||HABE.wach;for(const[i,l]of KRYO
 const kryoTest=()=>Qs.has('test')&&!Qs.has('kryo');
 // Vom ersten Kapitel aufgerufen. Wer schon draußen war, fängt am Hof an
 function kryoStart(){if(KRYO.in)return;let w=null;try{w=JSON.parse(localStorage.getItem('schutt-welt')||'null')}catch(e){}
-  if(kryoTest()||w&&w.habe&&w.habe.wach){hole();HABE.wach=HABE.heim=true;const v=HABE.vesper;if(!v?.ende)delete HABE.hollow;chapter(Math.max(1,fdKap()));return}chapter(0)}
+  if(kryoTest()||w&&w.habe&&w.habe.wach){hole();HABE.wach=HABE.heim=true;const v=HABE.vesper;if(!v?.ende)delete HABE.hollow;chapter(Math.max(1,fdKap()));return}PR.lad=prStand(w)?w:null;chapter(0)}
 function kryoLos(){if(kryoTest()){fdRaus(true);HABE.heim=true;setGoal();return}
   if(typeof bvKryoLos==='function'&&bvKryoLos())return
   const k=KAPS[0];Object.assign(KRYO,{in:true,n:0,t:0});Object.assign(pl,{x:k.x+.6,y:KY+1.02,z:k.z+.5,yaw:-Math.PI/2,pitch:0,vx:0,vy:0,vz:0,hp:100});pl.eye=pl.y+6.3;
@@ -129,7 +129,7 @@ function kapWeg(){const V0=k=>k.n===1?4.6:4.85,S=4.25;for(const k of KAPS){const
   const s=S-Math.abs(l),q=l<0?-1:1,x=pl.x+N[3]*s*q,z=pl.z+N[5]*s*q;
   if(s<V0(k)-a&&!hitBox(x,pl.y+.1,z,1.1,6.9)&&!KAPS.some(o=>{if(o===k)return false;const[b,m]=kapIn(o,x,z);return b<V0(o)&&b>-5&&Math.abs(m)<S})){pl.x=x;pl.z=z}else{pl.x+=N[0]*(V0(k)-a);pl.z+=N[2]*(V0(k)-a)}}}
 let kryoT=0;
-function kryoStep(dt){kaltStep(dt);bvStep(dt);tiefStep(dt);const k0=KAPS[0];KRYO.bl=0;
+function kryoStep(dt){prStep(dt);kaltStep(dt);bvStep(dt);tiefStep(dt);const k0=KAPS[0];KRYO.bl=0;
   if(KRYO.in){KRYO.t+=dt;pl.x=k0.x+.6;pl.y=KY+1.02;pl.z=k0.z+.5;pl.vx=pl.vy=pl.vz=0;const erwachen=clamp(KRYO.t/2.4,0,1);pl.eye=pl.y+6.3+Math.sin(KRYO.t*13)*.035*(1-erwachen);pl.pitch=clamp(pl.pitch+.028*(1-erwachen)*Math.sin(KRYO.t*5.7)*dt,-.45,.45);pl.cool=.4;ruck=Math.max(ruck,(1-erwachen)*.085);if(mouse){mouse=false;kryoSchlag()}klang('kryo','l_bunker',undefined,0,0,.5,1.3);if(KRYO.t%3.4<dt)puff(pl.x+1.4,pl.eye-.5,pl.z,1.5,.4,0,.5,1.4,1.3,[.9,.96,1],.35)}
   const nah=kryoFern(pl.x,pl.z)<41&&pl.y<BUNKER.stollen.h;if(nah){const t=performance.now()*.001,l=KRYO.licht;l[0]=clamp(pl.x,KWEST+14,KX);l[2]=clamp(pl.z,KZ-25,KZ+40);bwSaallicht(l,t);if(BW.alarm)klang('kryoalarm','l_alarm',KX,KY+9,KZ,.5,1,{ref:40});
     // Kapseln sind nur Bild, deshalb hier von Hand undurchlässig

@@ -103,8 +103,8 @@ function fdSzene(k){
   talk([wer,7],['Erinnerung   ·   '+S.bild,9]);
   merk('Erinnerung '+k+' · '+p.name,S.bild+' '+S.weiter);
   spaeter(.6,vsSignal);
-  spaeter(17,()=>{if(!fdRuhe())return;talk(['Am schwarzen Turm wird das '+['erste','zweite','dritte','vierte','fünfte','sechste'][k-1]+' Licht blau.',4]);fdTurmblick(4.2)});
-  talk([S.weiter,9]);fdGabe(S.gabe);
+  // Der Film kommt, sobald die Erinnerung vorbei und niemand hinter dir her ist. Danach steht fest, wohin es geht
+  fdGabe(S.gabe);edFilmPlan(k,()=>talk([S.weiter,9]));
   }
 const fdRuhe=()=>pl.hp>0&&!fin&&!foes.some(e=>e.hp>0&&!e.ziv&&e.alert>0&&e.see);
 function fdStep(dt){
@@ -138,7 +138,7 @@ function fdEnde(k){
   ton('gong',undefined,0,0,{v:1,r:.6});vsSignal();FD.film=0;cv.style.filter='';spaeter(1,()=>{fdTurmblick(9)});talk(...Z);
 }
 // Farbe der Lichter am Turm: rot offen, blau beantwortet
-function fdLichtMat(i){const v=HABE.vesper||{},n=fdKap();if(v.ende==='aus')return DGLASS;if(v.ende==='stuhl')return NEON;return v.ende||i<n-1?NEONB:NEON}
+function fdLichtMat(i){if(EF.halt===i)return NEON;const v=HABE.vesper||{},n=fdKap();if(v.ende==='aus')return DGLASS;if(v.ende==='stuhl')return NEON;return v.ende||i<n-1?NEONB:NEON}
 /* ------------------------------------------------------------- Die Wand im Hof */
 D_.wand={s:()=>HABE.heim?'a':'neu',n:{
   neu:{t:'Sieben Fotos, mit rotem Faden verbunden. Deine Handschrift, aber älter. „Wenn du das liest, bist du wieder wach. Sie haben sich dein Gedächtnis geteilt. Hol es dir oder lass es. Ich habe mich nie einigen können.“ Darunter liegt eine Pistole.',f:()=>{if(HABE.heim)return;HABE.heim=true;if(!HABE.pistole)gibt(3,'pistole');merke();setGoal();merk('Die Wand im Hof','Malach in Eden, Cross in Neonhafen, Voss in Costa Ferrum, Rane in der Gläsernen Wüste, Ward in Helios, Kane in der Unterstadt. Unter dem siebten Foto steht Hollow. Es ist leer.')},

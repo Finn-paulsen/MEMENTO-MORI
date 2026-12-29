@@ -32,25 +32,22 @@ function edenBau(){
     box(x-10,27,z-8,x+10,38,z+7,material);
     box(x-9,27,z-7,x+9,37,z+6,0);
     box(x-3,27,z+7,x+3,35,z+7,0);
+    const kl=x===273;
     for(const a of [-1,1]){
       box(x+a*7-2,30,z+7,x+a*7+2,34,z+7,GLASS);
       box(x+a*10,30,z-3,x+a*10,34,z+3,GLASS);
-      box(x+a*7-1,27,z-6,x+a*7+1,28,z+1,WOOD);
-      box(x+a*7-1,29,z-6,x+a*7+1,29,z+1,x===273?WHITE:STRAW);
-      box(x+a*8,27,z+10,x+a*8,36,z+10,WOOD);
+      if(kl){box(x+a*7-1,27,z-6,x+a*7+1,29,z+1,WHITE);box(x+a*8,27,z+10,x+a*8,36,z+10,WOOD)}
     }
-    for(let i=0;i<6;i++)box(x-11+i*2,39+i,z-9,x+11-i*2,39+i,z+9,ROOF);
-    box(x-10,36,z+8,x+10,36,z+11,ROST);
-    box(x-2,37,z-2,x+2,37,z,NEONB);
-    schild(x+.5,38,z+8.07,name,17);
-    schild(x+.5,32.8,z-6.95,x===273?'BLUTGRUPPE  /  07-A':'VERGESSEN IST GNADE',12);
+    if(kl){box(x-11,39,z-9,x+11,39,z+8,DUNKEL);box(x-10,36,z+8,x+10,36,z+11,ROST);box(x-1,37,z,x+1,37,z,NEONB)}
+    else for(let i=0;i<6;i++)box(x-11+i*2,39+i,z-9,x+11-i*2,39+i,z+9,ROOF);
+    if(kl)schild(x+.5,32.8,z-6.95,'BLUTGRUPPE  /  07-A',12);else schild(x+.5,36,z-6.95,'VERGESSEN IST GNADE',7);
   }
   // Markt unter einer gestreiften Plane
   box(291,27,726,310,48,744,0);box(291,24,726,310,26,744,PLANK);
   for(const x of [292,309])for(const z of [728,741])box(x,27,z,x,37,z,WOOD);
   for(let i=0;i<10;i++)box(291+i*2,37,727,292+i*2,37,742,i%2?GELB:RUSSB);
-  box(293,27,732,307,29,734,WOOD);box(294,30,732,297,31,733,CRATE);
-  box(292,34,742,309,36,742,WOOD);schild(301,36,743.05,'TAUSCHMARKT  ·  EDEN',17);
+  box(293,27,732,307,29,734,WOOD);
+  tafel(301,36.3,743.75,'s',13,1.5,'TAUSCHMARKT  ·  EDEN',{bg:'#112622',fg:'#ffe4a0',weit:105,px:42,e:.56,at:idx(300,37,741)});
   const p=(id,l,x,y,z,f)=>pult('knopf','eden_'+id,l,x,y,z,'s',{schild:{},f});
   p('markt','Brot und Verband kaufen',303,28.8,735.25,edenKauf);
   p('termin','Klinik · Termin abrufen',273,30.7,732.28,edenTermin);
@@ -66,7 +63,6 @@ function edenBau(){
   p('grab','Lose Grabplatte untersuchen',284,30,713.3,edenGrab);
   box(311,27,709,326,56,721,0);box(311,22,709,326,26,721,CONC);
   box(313,27,712,323,34,714,DUNKEL);box(315,35,712,315,53,712,STEEL);
-  for(let j=0;j<4;j++)box(312,41+j*3,712,318,41+j*3,712,METAL);
   box(315,54,712,315,54,712,NEON);
   ED.relais=[];
   for(const y of [29,31,33]){box(322,y,715,322,y,715,NEONB);ED.relais.push(idx(322,y,715))}
@@ -81,6 +77,7 @@ function edenBau(){
     box(243,16+j*19,635+r,243,24+j*19,635+r,NEON);
   }
   box(242,139,633,244,149,635,STEEL);box(243,150,634,243,150,634,NEON);
+  edenOrtBau();
 }
 function edenNotiz(k,t){merk(k,t);merke();say(t,6)}
 function edenTermin(){
@@ -131,6 +128,7 @@ function edenEnde(w){
   edenNotiz('Eden Valley',({funk:'Die Liste läuft über alle Empfänger. Nela kennt jetzt den Namen ihres Bruders.',hirte:'Der Hirte verkauft die Aufnahmen. Die Klinik erhält Insulin. Dein Anteil beträgt 45 Mark.',flug:'Sechs Plätze gestrichen. Die Familien bleiben. Nela halbiert die Preise am Markt. 20 Mark Kurierlohn.'})[w]);
 }
 function edenInit(){
+  edenOrtInit();
   const d=edenD,geh=['Gehen',null],fertig=()=>!!d().ende;
   mensch('hirte','Silvan · der Hirte',333,27.05,741,[.15,.18,.17],[.66,.53,.27],{fest:true,modell:'vp_hirte'});
   mensch('nela','Nela · Klinik',273,27.05,740,[.23,.42,.4],[.88,.8,.63],{fest:true,modell:'vp_nela'});
@@ -208,6 +206,7 @@ function edenZiel(d){
   return ED.frist>0?['Waffenruhe · Hirte',333,741]:['Liste senden · Hirte oder Nela fragen',316,716];
 }
 function edenStep(dt){
+  edenOrtStep(dt);
   if(HABE.eden?.termin>0){
     HABE.eden.termin=Math.max(0,HABE.eden.termin-dt);
     if(!HABE.eden.termin){merke();say('Eden · Patient 07-A bitte zur Anmeldung.',5)}
@@ -249,6 +248,7 @@ function edenStep(dt){
   ED.ort.textContent='EDEN VALLEY   /   '+(netz?'207':'FUNK AUS')+stufe+'\n'+(d.ende?'Fahndung · Sichtkontakt lösen':name+'   '+richtung+' · '+Math.round(Math.hypot(dx,dz))+' Voxel');
 }
 function edenBild(){
+  edenOrtBild();
   if(HABE.vesper?.ende!=='aus'&&Math.hypot(cx0-243,cz0-634)<480){
     const t=performance.now()*.001%10;
     for(let i=0;i<7;i++){const m=V[idx(243,i?24+i*19:33,645-i)];if(m===NEON||m===NEONB)
@@ -260,12 +260,6 @@ function edenBild(){
     const c=[.7,.37,.11],u=297+j*1.35;
     kugel(u,30.36,734,.8,.68,.8,QT,c);
     cube(u,30.76,734,.1,.24,.1,QT,[.25,.36,.15]);
-  }
-  for(const x of [273,333]){
-    for(const a of [-1,1]){
-      cube(x+a*8,34,750,.42,.8,.42,QT,[1,.6,.23],.82);
-      cube(x+a*4.5,31,735,.2,7,.2,QT,[.24,.23,.19]);
-    }
   }
   if(edenNetz()&&V[idx(315,54,712)])kugel(315.5,55,712.5,1.3,1.3,1.3,QT,[1,.12,.02],1+Math.sin(t*3));
 }

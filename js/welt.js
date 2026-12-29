@@ -6,7 +6,7 @@ const riverX=(z,F=RIVER)=>{let i=0;while(i<F.length-2&&z>F[i+1][0])i++;const a=F
   return(2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[1]+(t3-t2)*m1};
 const RX=[];
 // Abstand zum Ufer: negativ heißt im Wasser
-function shore(x,z){const s=(RX[Math.min(z<1024?1023:D-1,z+4)]-RX[Math.max(0,z-4)])/8,w=10+noise(x/30,z/30)*7,r=Math.abs(x-RX[z])/Math.sqrt(1+s*s)-w;const l=Math.hypot((x-606)*.8,z-905)-46-noise(x/24,z/24+4)*14,p=Math.hypot(x-470,(z-400)*1.25)-22-noise(x/14,z/14)*9;return Math.min(r,l,p,seeufer(x,z))}
+function shore(x,z){const s=(RX[Math.min(z<1024?1023:D-1,z+4)]-RX[Math.max(0,z-4)])/8,w=10+noise(x/30,z/30)*7,r=Math.abs(x-RX[z])/Math.sqrt(1+s*s)-w;const l=Math.hypot((x-606)*.8,z-905)-46-noise(x/24,z/24+4)*14,p=Math.hypot(x-470,(z-400)*1.25)-22-noise(x/14,z/14)*9;const t=Math.hypot(x-231,(z-628)*.84)-41-noise(x/19+3,z/19)*11;return Math.min(r,l,p,t,seeufer(x,z))}
 const FIELDS=[[168,820,232,906],[388,742,446,800],[430,810,520,880],[884,600,940,690],[250,560,330,610]];
 const inField=(x,z)=>(neuland(x,z)?FELDN:FIELDS).some(f=>x>=f[0]&&x<=f[2]&&z>=f[1]&&z<=f[3]);
 // Landschaftstyp: 0 Wiese, 1 Nadelwald, 2 Birkenhain, 3 Heide
