@@ -46,7 +46,7 @@ function vsStation(id,name,x,y,z,f,i){
 }
 function vsBau(){
   VS07.punkte.length=0;NH.pulte.length=0;
-  vsNeon();vsCosta();vsGlas();vsHelios();vsUnten();vsTurm();
+  vsNeon();vsCosta();vsGlas();vsHelios();vsUnten();vsTurm();postenBau();
 }
 function vsNeon(){
   // Bau und Einrichtung stehen in js/neonhafen.js
@@ -113,6 +113,7 @@ function vsBrief(){
   const d=vsD();if(!d.kai)return say('Die Klinik in Neonhafen kennt die Fracht.',4);
   if(!d.kurs){
     if(d.pfand)d.kurs='siegel';
+    else if(poStand()==='dein')d.kurs='posten';
     else if(V[idx(1100,26,1542)]!==NEON)d.kurs='bruch';
     else return say('Peilsender oder Falschmeldung unter dem Dach. Alternativ das rote Relais am Mast zerstören oder ein Siegel besorgen.',6);
   }
@@ -242,6 +243,7 @@ function vsEnde(i){
   vsMeldung('Der siebte Passagier',['Ein Kind nennt zum ersten Mal seinen Namen. Auf Konto 714 bleibt nur eine Null.','120 Mark. Auf der Quittung steht dein nächstes Geburtsdatum.','Im Tal ist es still. Zum ersten Mal hörst du nur deinen eigenen Atem.'][i]);
 }
 function vsInit(){
+  postenInit();
   const weg=['Gehen',null],d=vsD;
   function person(id,name,x,y,z,farbe,knoten){
     mensch(id,name,x,y+.05,z,[.17,.18,.22],farbe,{fest:true,modell:'vp_'+id});
@@ -269,7 +271,7 @@ function vsZiel(d){
   if(!d.start)return ['Madame Zero · Nachtbar',1261,1516,0];
   if(!d.code)return ['Wohnung 404 · Vorher, Preis, Nachher',1260,1492,0];
   if(!d.kai)return ['Klinik · Konto 714',1287,1513,0];
-  if(!d.brief)return d.kurs||d.pfand?['Frachtbrief am Kai',1106,1553,1]:['Lotse · Peilsender oder Falschmeldung',1082,1548,1];
+  if(!d.brief)return d.kurs||d.pfand||poStand()==='dein'?['Frachtbrief am Kai',1106,1553,1]:['Lotse · Peilsender oder Falschmeldung',1082,1548,1];
   if(!d.band)return [[ 'Rumpf',1786,783,2],['Westflügel',1772,771,2],['Cockpit',1798,765,2]][d.bake||0];
   if(!d.kastor)return ['Ringgenerator · Kaltstart',1628,1109,3];
   if(!d.kern)return d.sieg||MAGNET.an?['Ringgenerator · Kern lösen',1645,1109,3]:['KASTOR besiegen oder Magnet einschalten',pu('magnet')?.x||1718,1164,3];
@@ -277,6 +279,7 @@ function vsZiel(d){
   return ['Archiv · über den Steg bei Eden',243,640,5];
 }
 function vsReset(){
+  postenReset();
   vsSignal();
   vsBotAus();VS07.karte=false;VS07.zeit=0;
   if(VS07.fenster)VS07.fenster.hidden=true;

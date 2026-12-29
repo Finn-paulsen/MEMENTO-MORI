@@ -1,6 +1,7 @@
 'use strict';
 /* Gläserne Wüste, Helios und Costa Ferrum: Bau, Aufstellung der Modelle aus blender/orte.py, Licht und Stimmung. Zeichnen übernimmt nhBild in js/neonhafen.js */
-const orteModelle=()=>({cf_halle:CF_HALLE_MESH,cf_funkwand:CF_FUNKWAND_MESH,cf_mast:CF_MAST_MESH,cf_radar:CF_RADAR_MESH,cf_faehre:CF_FAEHRE_MESH,cf_patrouille:CF_PATROUILLE_MESH,cf_geschuetz:CF_GESCHUETZ_MESH,cf_container1:CF_CONTAINER1_MESH,cf_container2:CF_CONTAINER2_MESH,cf_kante:CF_KANTE_MESH,cf_laterne:CF_LATERNE_MESH,cf_pumpe:CF_PUMPE_MESH,cf_boje:CF_BOJE_MESH,cf_poller:CF_POLLER_MESH,
+const orteModelle=()=>({cf_wache:CF_WACHE_MESH,cf_telefon:CF_TELEFON_MESH,cf_fahne1:CF_FAHNE1_MESH,cf_fahne2:CF_FAHNE2_MESH,cf_steg:CF_STEG_MESH,kt_karte:KT_KARTE_MESH,
+ cf_halle:CF_HALLE_MESH,cf_funkwand:CF_FUNKWAND_MESH,cf_mast:CF_MAST_MESH,cf_radar:CF_RADAR_MESH,cf_faehre:CF_FAEHRE_MESH,cf_patrouille:CF_PATROUILLE_MESH,cf_geschuetz:CF_GESCHUETZ_MESH,cf_container1:CF_CONTAINER1_MESH,cf_container2:CF_CONTAINER2_MESH,cf_kante:CF_KANTE_MESH,cf_laterne:CF_LATERNE_MESH,cf_pumpe:CF_PUMPE_MESH,cf_boje:CF_BOJE_MESH,cf_poller:CF_POLLER_MESH,
  gw_rumpf:GW_RUMPF_MESH,gw_cockpit:GW_COCKPIT_MESH,gw_fluegel:GW_FLUEGEL_MESH,gw_triebwerk:GW_TRIEBWERK_MESH,gw_leitwerk:GW_LEITWERK_MESH,gw_sitz:GW_SITZ_MESH,gw_koffer:GW_KOFFER_MESH,gw_kristall1:GW_KRISTALL1_MESH,gw_kristall2:GW_KRISTALL2_MESH,gw_baum1:GW_BAUM1_MESH,gw_baum2:GW_BAUM2_MESH,gw_bake:GW_BAKE_MESH,hl_ring:HL_RING_MESH,hl_ringblau:HL_RINGBLAU_MESH,hl_ringaus:HL_RINGAUS_MESH,hl_pfeiler:HL_PFEILER_MESH,hl_kern:HL_KERN_MESH,hl_kuehlturm:HL_KUEHLTURM_MESH,hl_rohre:HL_ROHRE_MESH,hl_bogen:HL_BOGEN_MESH,hl_trafo:HL_TRAFO_MESH});
 const helKern=()=>HABE.vesper?.kern?.12:1;
 const GW={x:1786,z:772,y:32,r0:75,r1:170,mood:'glas',dunst:[.50,.33,.20,.0034],hof:.09,nass:1,k:0,t:0,licht0:[
@@ -15,7 +16,7 @@ const cfRelais=()=>V[idx(1100,26,1542)]===NEON?.8+.2*Math.sin(performance.now()*
 const CF={x:1092,z:1550,y:22,r0:52,r1:125,mood:'kueste',dunst:[.27,.32,.36,.0040],hof:.10,nass:0,k:0,t:0,licht0:[
  [1101,26.5,1544.5,22,[2.6,.22,.12],1,null,cfRelais],[1075.5,31.6,1550,22,[2.0,1.15,.42],.7,[1080,34,1550]],[1086.5,31.6,1550,22,[2.0,1.15,.42],.7,[1080,34,1550]],
  [1112.5,31,1566.4,21,[2.0,1.1,.38],.8,[1112,24,1569]],[1113,31,1539.6,20,[1.8,1.0,.36],.6,[1112,24,1537]],[1059.5,26.4,1546,17,[1.7,1.0,.42],.6,[1059,23,1529]],
- [1101,49.5,1541,30,[2.0,.2,.1],.8,[1100,44,1540]],[1081,24,1529,14,[.35,.8,1.0],.3,null]]};
+ [1101,49.5,1541,30,[2.0,.2,.1],.8,[1100,44,1540]],[1081,24,1529,14,[.35,.8,1.0],.3,null],[1186.5,29.5,1573,13,[1.9,1.1,.45],.4,[1186,24,1573]]]};
 MOODS.kueste={h:[.40,.45,.48],z:[.12,.17,.24],s:[1.0,.80,.62],a:[.10,.115,.13],b:[.24,.29,.36],g:[1,.62,.34],f:380,d:[-.62,.40,.42]};
 const oTeil=(m,x,y,z,r,at,weit,gross)=>{nhTeil(m,x,y,z,r,at,weit);NH.teile[NH.teile.length-1].gross=gross||12};
 const oHM=(x,z)=>HM[(z|0)*W+(x|0)];
@@ -102,6 +103,7 @@ function cfBau(){
 }
 /* Schwebender Kern, Dampf, Funken und Klang */
 function orteBild(){
+  postenBild();
   const d=HABE.vesper||{},t=performance.now()*.001;
   if(Math.hypot(1101-cx0,1541-cz0)<700&&V[idx(1100,46,1540)]&&nhSicht([1101,49,1541],8)){
     if(cfRelais()>0&&d.kurs!=='still')CF.dreh=(CF.dreh||0)+Math.min(.05,t-(CF.zt||t))*.9;CF.zt=t;

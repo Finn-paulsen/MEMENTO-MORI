@@ -137,14 +137,14 @@ function riPack(mesh,a){
     gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,type,norm,20,offset)
   });gl.bindVertexArray(null);return {vao,count:mesh.count};
 }
-const RI_ORT={saw:'riedel',quarry:'steinbruch',tower:'turm',city:'stadt',bunker:'stadt',werk:'werk',flug:'flug',bahn:'bahn',stahl:'stahl',hafen:'hafen',nacht:'nacht'},RI_ART={koenigin:'koenigin',fahrplan:'fahrplan',stimme:'stimme',ramm:'ramm',schild:'schild','lösch':'loesch',mech:'mech',doppel:'krahl'};
+const RI_ORT={saw:'riedel',quarry:'steinbruch',tower:'turm',city:'stadt',bunker:'stadt',werk:'werk',flug:'flug',bahn:'bahn',stahl:'stahl',hafen:'hafen',costa:'hafen',nacht:'nacht'},RI_ART={koenigin:'koenigin',fahrplan:'fahrplan',stimme:'stimme',ramm:'ramm',schild:'schild','lösch':'loesch',mech:'mech',doppel:'krahl'};
 // Name des Modells. Bleibt je Figur fest, auch wenn sie später aufgibt oder die Seite wechselt.
 function riModell(e){
   if(e.modell!==undefined)return e.modell;
   let m;
   if(e.bro)m='bruder';
   else if(e.k==='ziv')m=['jule','jette','mara','b1'].includes(e.id)?'jule':['sch0','voss','kap_ilse','schalterin','mechaniker','b3','b5'].includes(e.id)?'wirtin':['b0','hinnerk','kant','thees'].includes(e.id)?'meister':'arbeiter';
-  else m=RI_ART[e.art]||(e.boss?'krahl':RI_ORT[e.k]||null);
+  else m=RI_ART[e.art]||(e.vor?'turm':e.boss?'krahl':RI_ORT[e.k]||null);
   return e.modell=m
 }
 const riRuest=e=>e.art!=='koenigin'?3:e.hp>800?3:e.hp>500?2:e.hp>260?1:0;

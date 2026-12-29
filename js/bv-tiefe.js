@@ -143,7 +143,7 @@ function tiefAktion(n){
       pl.hp=100;return fund('hilfe','Blutung gestillt. Neben dir liegt ein Armband mit deiner Nummer.');
     case 3:
       if(d.karte)return kamera(BV_KAMS);
-      return fund('karte','Dienstausweis 07-A · ausgestellt sechs Jahre vor deiner Geburt. Öffnet das Magazin im Norden. Erneut drücken für Kameras.');
+      return fund('karte','Dienstausweis 07-A · ausgestellt sechs Jahre vor deiner Geburt. Öffnet das Magazin im Norden. An der Wand gegenüber hängt eine Karte vom Tal. Erneut drücken für Kameras.');
     case 4:
       if(!d.kalt)return say('Kryo B läuft heiß. Kühlbecken in UG 3 öffnen.');
       if(d.rettung)return say('Vier stabile Lebenszeichen.');

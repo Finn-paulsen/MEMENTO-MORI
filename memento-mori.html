@@ -13,8 +13,8 @@
   #goal{position:absolute;left:32px;top:28px;max-width:420px;text-shadow:0 1px 3px #000,0 0 12px #000c}
   #goal b{display:block;font-size:22px;font-weight:600;line-height:1.2}
   #goal span{font-size:15px;opacity:.85}
-  #mark{position:absolute;transform:translate(-50%,-100%);font-size:14px;text-align:center;text-shadow:0 1px 3px #000;display:none}
-  #mark i{display:block;width:10px;height:10px;margin:4px auto 0;background:#ffb35c;transform:rotate(45deg)}
+  #mark,#mark2{position:absolute;transform:translate(-50%,-100%);font-size:14px;text-align:center;text-shadow:0 1px 3px #000;display:none}
+  #mark i,#mark2 i{display:block;width:10px;height:10px;margin:4px auto 0;background:#ffb35c;transform:rotate(45deg)}
   #hp{position:absolute;left:32px;bottom:32px;width:240px;height:8px;background:#0007}
   #hp i{display:block;height:100%;width:100%;background:#f1e4d3}
   #weap{position:absolute;right:32px;bottom:26px;text-align:right;font-size:16px;text-shadow:0 1px 3px #000}
@@ -244,6 +244,12 @@
 <script src="js/cf_pumpe-mesh.js"></script>
 <script src="js/cf_boje-mesh.js"></script>
 <script src="js/cf_poller-mesh.js"></script>
+<script src="js/cf_wache-mesh.js"></script>
+<script src="js/cf_telefon-mesh.js"></script>
+<script src="js/cf_fahne1-mesh.js"></script>
+<script src="js/cf_fahne2-mesh.js"></script>
+<script src="js/cf_steg-mesh.js"></script>
+<script src="js/kt_karte-mesh.js"></script>
 <script src="js/riedel.js"></script>
 <script src="js/figur.js"></script>
 <script src="js/natur.js"></script>
@@ -380,6 +386,8 @@
 <script src="js/vesper.js"></script>
 <script src="js/neonhafen.js"></script>
 <script src="js/orte-neu.js"></script>
+<script src="js/karte.js"></script>
+<script src="js/posten.js"></script>
 <script src="js/stimmen-rat.js"></script>
 <script src="js/stimmen-elf.js"></script>
 <script>
@@ -1059,11 +1067,11 @@ function hudFrame(){const VP=krVP||window_VP(),W0=GF.an&&GF.drin?gfWelt([pl.x,pl
   m.style.display='block';m.style.left=clamp((x/w*.5+.5)*100,4,96)+'%';m.style.top=clamp((.5-y/w*.5)*100,8,88)+'%';m.firstElementChild.textContent=Math.round(Math.hypot(W0[0]-g.x,W0[2]-g.z)/4)+' m'}
 const window_VP=()=>VP;
 function frame(now){requestAnimationFrame(frame);const dms=Math.min(250,now-last);last=now;if(!ready)return;const t0=performance.now();
-  live=running;physMs=physN=0;if(running){if(BENCH)bench(dms);if(FOTO.an)fotoStep(dms);else if(EN.film)enFilmBild(dms);else if(REP.an)repTick(dms);else acc=Math.min(acc+dms/1000*FO.ts,.05);let n=0;while(!FOTO.an&&acc>=1/120&&n<6){if(n%2===0||acc<1/60){}update(1/120);acc-=1/120;n++}}
+  live=running;physMs=physN=0;if(running){if(BENCH)bench(dms);if(FOTO.an)fotoStep(dms);else if(EN.film)enFilmBild(dms);else if(REP.an)repTick(dms);else if(!KRT.an)acc=Math.min(acc+dms/1000*FO.ts,.05);let n=0;while(!FOTO.an&&acc>=1/120&&n<6){if(n%2===0||acc<1/60){}update(1/120);acc-=1/120;n++}}
   let done=0;for(const c of dirty){dirty.delete(c);mesh(c);if(++done&&performance.now()-t0>5)break}
   // Das ferne Land entsteht im Hintergrund, das Nächste zuerst
   fernStep(performance.now(),running?3:10);
-  titelStep(dms);titelBild();fotoBild();live=false;if(running&&!FOTO.an){hudFrame()}
+  titelStep(dms);titelBild();fotoBild();live=false;if(running&&!FOTO.an){hudFrame();karteHud()}
   const cpu=performance.now()-t0;if(running){hist.push(dms);if(hist.length>400)hist.shift();if(rec){rec.dt.push(dms);rec.cpu.push(cpu)}
     if(now-perfT>400){perfT=now;const a=hist.reduce((x,y)=>x+y,0)/hist.length,s=[...hist].sort((x,y)=>y-x),lo=s[Math.floor(s.length*.01)];if(showPerf)$('#perf').innerText=`${Math.round(1000/a)} FPS\n1 % Low: ${Math.round(1000/lo)}\nCPU ${cpu.toFixed(1)} ms, GPU ${gpuMs.toFixed(1)} ms\n${W2} x ${H2}`;
       // Auflösung automatisch senken, wenn 60 FPS in Gefahr sind
