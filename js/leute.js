@@ -52,7 +52,7 @@ bruder:{s:()=>HABE.bruder===2?'kalt':HABE.bruder?'los':HABE.verrat?'verrat':'los
   los:{t:()=>bro.stay?'Was steht an?':'Ich bin bei dir.',o:[['Komm mit.','mit',()=>{bro.stay=false;WS.duo=true},()=>bro.stay],['Bleib hier am Hof.',null,()=>{bro.stay=true},()=>!bro.stay],['Nichts.',null]]},
   mit:{t:'B ruft mich oder lässt mich warten. N, und ich gebe dir Deckung. Sieh einen Schalter an und drück B, dann bediene ich ihn.',o:[['Los.',null]]},kalt:{t:'…',o:[['(Gehen)',null]]}}}};
 function magazin(){for(const w of WA)if(w.mag&&!w.gross){w.mag=Math.ceil(w.mag*1.6);w.gross=true}}
-function rede(id){const d=D_[id];if(!d||!['krahl','nachttor','geist','elic'].includes(id)&&foes.some(e=>e.hp>0&&!e.ziv&&!e.auf&&e.alert>0&&e.see&&Math.hypot(e.x-pl.x,e.z-pl.z)<150)){say('Nicht jetzt. Hier wird geschossen.',2);return}DLG={id};mouse=false;if(FO.an)FO.an=false;knoten(d.s())}
+function rede(id){const d=D_[id];if(!d||!['krahl','nachttor','geist','elic'].includes(id)&&!(id==='hirte'&&ED.frist>0)&&foes.some(e=>e.hp>0&&!e.ziv&&!e.auf&&e.alert>0&&e.see&&Math.hypot(e.x-pl.x,e.z-pl.z)<150)){say('Nicht jetzt. Hier wird geschossen.',2);return}DLG={id};mouse=false;if(FO.an)FO.an=false;knoten(d.s())}
 // Nur abgeschlossene Gesprächsthemen ausblenden. Aktionen und Aufträge bleiben verfügbar.
 const THEMEN={
  hinnerk:{werk:'Weg ins Seewerk',wasser:'Kühlwasser'},

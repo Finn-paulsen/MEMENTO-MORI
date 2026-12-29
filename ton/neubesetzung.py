@@ -64,6 +64,9 @@ with ThreadPoolExecutor(max_workers=2) as pool:
         s=read(p).strip()
         bank=json.loads(s.split(a)[1][:-len(b)])
         todo=[(k,file) for k in plan['zeilen'][file]]
+        if len(sys.argv)>2:
+            todo=[(k,f) for k,f in todo if plan['zeilen'][f][k][0] in sys.argv[2:]]
+            if not todo:continue
         print(file,len(todo),flush=True)
         for k,data in pool.map(render,todo):bank[k]=data
         p.write_text(a+json.dumps(bank,ensure_ascii=False)+b+'\n','utf8')

@@ -11,6 +11,15 @@ function talStand(h=HABE){
   for(const [k,n] of Object.entries(paare))p[k]+=n;
   log.push([t,v,paare])
  }
+ if(h.vesper?.strom==='wasser')tat('Unterstadt · Brunnen',[0,2,2,0,-1]);
+ if(h.vesper?.strom==='schlaf')tat('Unterstadt · Zwölf erwacht',[0,-1,0,0,3]);
+ if(h.vesper?.strom==='beide')tat('Unterstadt · Beide Kreise',[0,2,1,0,3],{'14':1});
+ if(h.vesper?.ende==='namen')tat('Archiv · Namen zurückgegeben',[-2,0,2,-2,3],{'24':1});
+ if(h.vesper?.ende==='verkauf')tat('Archiv · Erben',[3,0,-2,1,-2]);
+ if(h.vesper?.ende==='aus')tat('Archiv · Leitung getrennt',[-1,1,1,-1,0]);
+ if(h.eden?.ende==='funk')tat('Eden · Namen veröffentlicht',[-2,1,2,-1,1],{'24':1});
+ if(h.eden?.ende==='hirte')tat('Eden · Handel mit dem Hirten',[2,1,-1,1,-2],{'14':-1});
+ if(h.eden?.ende==='flug')tat('Eden · Sechs Plätze gestrichen',[-1,0,1,-1,3],{'24':1});
  if(h.riedelLohn==='lassen')tat('Lohn freigegeben',[-1,3,1,0,0],{'12':1});
  if(h.riedelLohn==='nehmen')tat('Lohn genommen',[1,-3,-1,0,0],{'12':-1});
  if(h.ilseHilfe)tat('Ilse geholfen',[0,0,1,-1,3],{'24':1});

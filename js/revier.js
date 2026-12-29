@@ -35,6 +35,7 @@ function revInit(){
  revReset()
 }
 function revReset(){
+ edenRuhe();vsReset();
  for(let i=foes.length-1;i>=0;i--)if(foes[i].streife)foes.splice(i,1);
  for(const g of REVIER){
   const d=revD(g);g.lokal=false;g.leute=[];g.bote=null;g.wache.forEach((e,i)=>{

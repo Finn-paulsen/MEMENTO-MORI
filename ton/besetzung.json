@@ -224,6 +224,36 @@
       "karlsson",
       1.12,
       1.1
+    ],
+    "hirte": [
+      "karlsson",
+      0.95,
+      0.94
+    ],
+    "nela": [
+      "ramona",
+      1.03,
+      1
+    ],
+    "zero": [
+      "eva_k",
+      0.96,
+      0.97
+    ],
+    "lotse": [
+      "karlsson",
+      0.96,
+      1.02
+    ],
+    "lio": [
+      "ramona",
+      1.02,
+      1.02
+    ],
+    "archivar": [
+      "thorsten",
+      0.93,
+      0.94
     ]
   },
   "zeilen": {
@@ -343,6 +373,106 @@
       "|Auftrag bestätigt. Bewusstsein sichern. Körper nachrangig.": [
         "anlage",
         "laut"
+      ],
+      "hirte|Ich habe sechs Familien durch den Winter gebracht. Eine davon hat mir dafür ihren schlimmsten Tag verkauft. Würdest du ihr den wirklich zurückgeben?": [
+        "hirte",
+        "nah"
+      ],
+      "hirte|Die Direktion zahlt in Insulin. Für jede Erinnerung eine Ampulle. Frag Nela, wie viele Kinder heute noch leben.": [
+        "hirte",
+        "nah"
+      ],
+      "hirte|Gib mir die Liste aus dem Funkhaus. Ich lasse die Patienten hier. Die Aufnahmen gehen mit Flug zwei null sieben.": [
+        "hirte",
+        "nah"
+      ],
+      "hirte|Du hast die Namen gebracht. Heute Nacht schläft das Tal. Morgen musst du mit dem Rest leben.": [
+        "hirte",
+        "nah"
+      ],
+      "hirte|Die Menschen sollten ihren Schmerz selbst behalten dürfen, sagst du. Dann bleib auch hier, wenn sie aufwachen.": [
+        "hirte",
+        "nah"
+      ],
+      "hirte|Sie haben mein Tal umstellt. Gib mir ein Zeichen, dann rufe ich die Männer zurück. Die Liste kostet es dich.": [
+        "hirte",
+        "nah"
+      ],
+      "nela|Mein Vater sitzt jeden Morgen am Frühstückstisch. Er deckt für drei. Wenn ich ihn frage, wer fehlt, bricht er in Tränen aus.": [
+        "nela",
+        "nah"
+      ],
+      "nela|Am Ufer steht ein Grab mit deinem Namen. Unter der Platte liegt ein Abholschein. Bring ihn zum Funkhaus. Dann kennst du den Preis für unseren Frieden.": [
+        "nela",
+        "nah"
+      ],
+      "nela|Der Hirte will die Liste, der Sender kann sie veröffentlichen. Oder du gehst selbst zum Flughafen und streichst die Namen im Cockpit.": [
+        "nela",
+        "nah"
+      ],
+      "nela|An der Tür hängt jetzt ein Zettel mit allen Namen. Mein Vater liest ihn jeden Morgen.": [
+        "nela",
+        "nah"
+      ],
+      "nela|Zwölf Mark für einen Verband. Für die Hälfte, wenn du uns den Transport erspart hast.": [
+        "nela",
+        "nah"
+      ],
+      "nela|Komm wieder, wenn du das Geld hast. Die Krankenstation im Westflügel hilft dir vielleicht auch so.": [
+        "nela",
+        "nah"
+      ],
+      "zero|Man hat sechs Tickets bezahlt. Aber sieben Leute sind ausgestiegen. Der siebte hatte deine Stimme.": [
+        "zero",
+        "nah"
+      ],
+      "zero|In Wohnung vier null vier stehen drei Spiegel. Einer zeigt die Mieterin vor der Operation. Der zweite zeigt sie danach. Der dritte ist für die Rechnung.": [
+        "zero",
+        "nah"
+      ],
+      "zero|Die Klinik schreibt alle Schulden auf eine Glasplatte. Bring mir die echte Nummer und ich verschaffe dir einen Platz auf der Fähre.": [
+        "zero",
+        "nah"
+      ],
+      "zero|Auf dem Kai wartet ein Boot. Wer die Liste besitzt, entscheidet, wer auf der anderen Seite ankommt.": [
+        "zero",
+        "nah"
+      ],
+      "lotse|An der Küste gibt es zwei Währungen. Diesel und Schweigen. Heute nehme ich auch die Wahrheit.": [
+        "lotse",
+        "nah"
+      ],
+      "lotse|Der Sender lotst die Patrouille zu uns. Stell ihn ab, oder lenk die Wachen mit einer falschen Frachtmeldung weg.": [
+        "lotse",
+        "nah"
+      ],
+      "lotse|Der Flugschreiber liegt im Glasfeld. Geh den roten Lampen nach. Wenn du dich selbst hörst, bleib stehen.": [
+        "lotse",
+        "nah"
+      ],
+      "lio|Diese Menschen haben keine Namen mehr. Sie tragen die Nummer der Pumpe, die ihnen Wasser gibt.": [
+        "lio",
+        "nah"
+      ],
+      "lio|Mit dem Strom aus Helios kann ich die Filter starten. Oder wir wecken die Schlafenden. Für beides reicht es nur, wenn du den Speicher heil gelassen hast.": [
+        "lio",
+        "nah"
+      ],
+      "lio|Wenn du oben bist, sag ihnen, dass wir noch hier sind.": [
+        "lio",
+        "nah"
+      ],
+      "archivar|Ich habe deinen Tod beurkundet. Siebenmal. Beim achten Mal hast du mich darum gebeten, die Feder wegzulegen.": [
+        "archivar",
+        "band"
+      ],
+      "archivar|Die Erben kaufen sich neue Körper. Die Namenlosen bezahlen dafür mit ihrem ersten Schultag, mit ihren Kindern, mit dem Geruch von Regen.": [
+        "archivar",
+        "band"
+      ],
+      "archivar|Gib die Namen zurück, verkaufe den Speicher oder trenne die Leitung. Du darfst nur einmal entscheiden.": [
+        "archivar",
+        "band"
       ]
     },
     "stimmen-elf": {

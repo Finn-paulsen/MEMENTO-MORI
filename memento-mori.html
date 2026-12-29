@@ -303,6 +303,8 @@
 <script src="js/elf.js"></script>
 <script src="js/fraktionen.js"></script>
 <script src="js/revier.js"></script>
+<script src="js/eden.js"></script>
+<script src="js/vesper.js"></script>
 <script src="js/stimmen-rat.js"></script>
 <script src="js/stimmen-elf.js"></script>
 <script>
@@ -379,7 +381,7 @@ function build(){
    box(s.x+8,g+54,s.z+8,s.x+13,g+58,s.z+13,CONC);box(s.x-6,g+54,s.z-6,s.x-6,g+64,s.z-6,METAL)}
   {const R=58;for(let i=-R;i<=R;i++){if(Math.abs(i)<9)continue;for(const k of[-R,R]){box(s.x+i,g-2,s.z+k,s.x+i,g+8,s.z+k+1,CONC);box(s.x+k,g-2,s.z+i,s.x+k+1,g+8,s.z+i,CONC)}}}
   watch(s.x-46,s.z+36,g);watch(s.x+34,s.z+36,g);house(s.x-52,s.z-50,28,20,12,g,PLANK,ROOF,1,'s');crates(s.x+34,s.z-30,g);crates(s.x+30,s.z+10,g);crates(s.x-36,s.z+8,g);
-  city();kraftwerk();decor();pass();decorNeu();bauOrte();bauTaten();bauMehr();bauKeller();bauMoebel();saegeBau();flughafenBau();flugTechnikBau();bauSchloss();bauKryo();bauSeeSperre();bauDenkmal();bauNacht();bauSperren();bauSpuren();
+  city();kraftwerk();decor();pass();decorNeu();bauOrte();bauTaten();bauMehr();bauKeller();bauMoebel();saegeBau();flughafenBau();flugTechnikBau();bauSchloss();bauKryo();bauSeeSperre();bauDenkmal();bauNacht();bauSperren();bauSpuren();edenBau();vsBau();
 }
 /* -------------------------------------------------------------- WebGL */
 const Qs=new URLSearchParams(location.search), BENCH=Qs.has('bench'), FW=+Qs.get('w')||0, FH=+Qs.get('h')||0;
@@ -871,9 +873,9 @@ function walkTo(e,x,y,z,v,dt){e.rt=(e.rt||0)-dt;if(e.block)e.stuck=(e.stuck||0)+
 /* ------------------------------------------------------------- Gegner */
 const foes=[];
 function spawnFoes(){for(const[k,n,r]of[['saw',4,34],['quarry',5,40],['tower',7,50]])for(let i=0;i<n;i++){let x,z,y,t=0;do{const a=rnd()*6.28,q=rnd()*r+8;x=SITE[k].x+Math.cos(a)*q;z=SITE[k].z+Math.sin(a)*q;y=SITE[k].h+.01}while(hitBox(x,y,z,1.6,8,bodies)&&t++<60);foes.push({x,y,z,vx:0,vy:0,vz:0,yaw:rnd()*6,hp:100,k,alert:0,sus:0,cool:1,walk:0,tx:x,tz:z,wait:rnd()*4,see:false,ground:true,side:1})}}
-function hurtFoe(e,d,push,art){if(e.hp<=0||e.kap&&KAPS[e.kap-1].t<1)return;e.hp-=d;if(e.hp<=0)PIS.tod=.34;if(e.art==='drohne'){hitT=e.hp<=0?.34:.15;e.alert=8;e.lk=[pl.x,pl.y,pl.z];if(e.hp<=0)drohneTot(e);return}if(!(e.auf&&e.hp>0))e.alert=8;if(art!=='feuer')hitT=.15;if(e.hp<=0){if(e.bezirk){if(e.freund&&["","kopf","hammer","schub","tesla","fin","nano","seil","panzer"].includes(art))revSach(REVIER.find(g=>g.k===e.bezirk)).verrat=true;revVerlust(e)}ragdoll(e,push||[0,0,0]);ton('hieb',e.x,e.y+3,e.z,{v:.7,r:.75});toetung(e,art)}}
+function hurtFoe(e,d,push,art){if(e.hp<=0||e.kap&&KAPS[e.kap-1].t<1)return;edenZeuge(e,art);e.hp-=d;if(e===VS07.bot)vsTreffer(e);if(e.hp<=0)PIS.tod=.34;if(e.art==='drohne'){hitT=e.hp<=0?.34:.15;e.alert=8;e.lk=[pl.x,pl.y,pl.z];if(e.hp<=0)drohneTot(e);return}if(!(e.auf&&e.hp>0))e.alert=8;if(art!=='feuer')hitT=.15;if(e.hp<=0){if(e.bezirk){if(e.freund&&["","kopf","hammer","schub","tesla","fin","nano","seil","panzer"].includes(art))revSach(REVIER.find(g=>g.k===e.bezirk)).verrat=true;revVerlust(e)}ragdoll(e,push||[0,0,0]);ton('hieb',e.x,e.y+3,e.z,{v:.7,r:.75});toetung(e,art)}}
 let tick=0,hitT=0,hurtA=0;
-function stepFoes(dt){tick++;wayN=0;foes.forEach((e,i)=>{if(e.hp<=0||e.eis)return;if(e.art==='drohne'){drohneStep(e,dt);return}if(GF.an&&!e.ziv&&gfBord(e)!==GF.drin){e.alert=0;e.see=false;return}const dx=pl.x-e.x,dz=pl.z-e.z,dist=Math.hypot(dx,dz);if(e.bezirk&&!e.auf&&!e.frei&&!e.ko&&!(e.burn>0||e.taumel>0||e.flieht>0)&&revSchritt(e,dt))return;if((e.ziv||e.auf||e.burn>0||e.taumel>0||e.flieht>0||e.k==='werk'&&WS.mein)&&foeMehr(e,dt,dist))return;if(e.art&&artStep(e,dt,dist))return;if(dist>420)return;
+function stepFoes(dt){tick++;wayN=0;foes.forEach((e,i)=>{if(e.hp<=0||e.eis||e.eden&&ED.frist>0)return;if(e.art==='drohne'){drohneStep(e,dt);return}if(GF.an&&!e.ziv&&gfBord(e)!==GF.drin){e.alert=0;e.see=false;return}const dx=pl.x-e.x,dz=pl.z-e.z,dist=Math.hypot(dx,dz);if(e.bezirk&&!e.auf&&!e.frei&&!e.ko&&!(e.burn>0||e.taumel>0||e.flieht>0)&&revSchritt(e,dt))return;if((e.ziv||e.auf||e.burn>0||e.taumel>0||e.flieht>0||e.k==='werk'&&WS.mein)&&foeMehr(e,dt,dist))return;if(e.art&&artStep(e,dt,dist))return;if(dist>420)return;
   if((tick+i)%9===0){const ey=e.y+6.5,ty=pl.eye-1-ey,l=Math.hypot(dx,ty,dz),h=l>.1?ray(e.x,ey,e.z,dx/l,ty/l,dz/l,l):null;const dh=l<240&&!h&&l>.1?dynRay([e.x,ey,e.z],[dx/l,ty/l,dz/l],l-.5):null;e.see=l<(e.k==='city'&&(SCHALT.dunkel||WS.strom<.2||!WS.netz[1])?75:240)&&!h&&(!dh||drive&&dh.b===akt.b)&&!getarnt(e,l);e.sus-=9*dt;const face=(-Math.sin(e.yaw)*dx-Math.cos(e.yaw)*dz)/(dist||1);if(e.see&&(e.alert>0||(dist<(e.sus>0?200:120)&&face>(e.sus>0?-.2:.25))||dist<14)){e.alert=6;e.lk=[pl.x,pl.y,pl.z]}
     if(e.alert<=0)for(const g of rags){if(g.found||g.age<1.5)continue;const t=g.parts[0].p,gx=t[0]-e.x,gy=t[1]+.8-ey,gz=t[2]-e.z,gl0=Math.hypot(gx,gy,gz);if(gl0>100||(-Math.sin(e.yaw)*gx-Math.cos(e.yaw)*gz)/gl0<.2||ray(e.x,ey,e.z,gx/gl0,gy/gl0,gz/gl0,gl0-1))continue;g.found=true;say('Eine Wache hat den Toten gefunden. Sie suchen dich.',4);for(const f of foes)if(f.k===e.k&&f.hp>0&&!f.auf&&!f.ziv){f.sus=25;f.tx=t[0]+(R()-.5)*14;f.tz=t[2]+(R()-.5)*14;f.wait=0}}}
   let sp=0;if(e.alert>0){e.alert-=dt;if(!e.lk)e.lk=[pl.x,pl.y,pl.z];const run=!e.see||dist>90;if(run){if(!walkTo(e,...e.lk,17,dt))e.vx=e.vz=0}const a=run&&e.vx*e.vx+e.vz*e.vz>1?Math.atan2(-e.vx,-e.vz):Math.atan2(-dx,-dz);let da=((a-e.yaw+9.42478)%6.28319)-3.14159;e.yaw+=clamp(da,-6*dt,6*dt);
@@ -920,7 +922,7 @@ function szene(kr){
   // Würfel sammeln: Trümmer, Gegner, Projektile, Missionsziel
   cuN=0;for(const o of deb){const k=Math.sin(o.a/2),s=o.s*Math.min(1,o.life);cube(o.x,o.y,o.z,s*(o.form===1?1.54:1.04),s*(o.form===2?.091:o.form===1?.24:.57),s*(o.form===1?.32:.83),[o.ax*k,o.ay*k,o.az*k,Math.cos(o.a/2)],o.c,o.e)}
   if(bro.ride&&wg.b.rp){const T=wg.T,b=wg.b,w=istTruck()?tLoc(5,3.05,18.5,b.rp,b.rq):tLoc(2*T.mitte-T.sitz.H[0],T.sitz.H[1]-1.5,T.sitz.H[2],b.rp,b.rq);bro.x=w[0];bro.y=w[1];bro.z=w[2];bro.yaw=tYaw(b.rq);bro.walk=0}
-  kuN=0;revBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();spBild();drawTruck();drawMill();
+  kuN=0;revBild();edenBild();vsBild();hautBild();RI.poses.length=0;schlossBild();kryoBild();spBild();drawTruck();drawMill();
   for(const e of[...foes,bro]){if(e.hp<=0||e.art==='drohne'||!e.act&&e.bro||e.bro&&e.ride&&!istTruck())continue;const X=e.x-cx0,Z=e.z-cz0,D=X*X+Z*Z;if(D>620*620||D>900&&planes[16]*e.x+planes[17]*e.y+planes[18]*e.z+planes[19]<-60)continue;figur(e)}
   for(const g of rags){const L=g.parts.map(o=>o.pp!==o.p?{p:mix3(o.pp,o.p),q:mixq(o.pq,o.q)}:o);if(!leiche(g,L))g.parts.forEach((o,i)=>puppe(o,i,L[i].p,L[i].q))}fallBild();
   for(const o of nades){const s=o.art==='bombe'?1.6:o.art==='atom'?1.8:.7;cube(o.x,o.y,o.z,s,s,s*(o.art==='bombe'?2:1),o.art==='bombe'?qx(1.4):qmul(qy(o.life*9),qx(o.life*7)),o.art==='atom'?PAL[GELB]:o.art==='beton'?PAL[CONC]:GUN,o.art==='loch'?3:0)}waffenWelt();eitelBild();nachtBild();hgBild();tatenBild();hundBild();mehrBild();kellerBild();regenBild();
@@ -1017,7 +1019,7 @@ async function boot(){const pause=()=>new Promise(r=>setTimeout(r,0)),t0=perform
   for(let i=0;i<240&&(i<4||bodies.some(wake));i++)physStep(); // Kisten kommen in der Ladezeit zur Ruhe
   if(NM)for(const s of[SITE.saw,SITE.quarry,SITE.tower,SITE.city,SITE.werk]){for(let z=(s.z-s.r-8)>>5;z<=(s.z+s.r+8)>>5;z++)for(let x=(s.x-s.r-8)>>5;x<=(s.x+s.r+8)>>5;x++)navTile(z*CW+x);await pause()}
   bodies.forEach(b=>{b.slp=b.rb.isSleeping();b.slpAt=b.p});nav.load=nav.ms|0;
-  spawnFoes();tw0=BASIS.turm;initStory();wagenInit();initLeute();initSchalt();initItems();initLaut();ichInit();initBild();fahrMenue();verkehrMenue();initOrte();initTaten();initMehr();initKeller();initSchloss();elfEinbau();initGeist();initNacht();ratEinbau();flughafenInit();flugSchadenInit();hgInit();gfInit();freiStellen();saegeInit();revInit();pultSchilder();for(let i=0;i<150;i++)physStep();
+  spawnFoes();tw0=BASIS.turm;initStory();wagenInit();initLeute();initSchalt();initItems();initLaut();ichInit();initBild();fahrMenue();verkehrMenue();initOrte();initTaten();initMehr();initKeller();initSchloss();elfEinbau();initGeist();initNacht();ratEinbau();flughafenInit();flugSchadenInit();hgInit();gfInit();freiStellen();saegeInit();revInit();edenInit();vsInit();pultSchilder();for(let i=0;i<150;i++)physStep();
   helfer();for(const c of dirty){const d=Math.hypot(c.x+16-pl.x,c.z+16-pl.z);if(leer(c)&&!(c.x<ALT&&c.z<ALT)){c.leer=true;dirty.delete(c)}else if(d>420){dirty.delete(c);FERN.push(c)}}
   {let n=0,tm=performance.now();for(const g of GR){if(leer(g)&&!(g.x<ALT&&g.z<ALT)){g.da=true;continue}if(!HELF.length)gmesh(g);else while(!schick(g,-1-g.k))await pause();n++;if(performance.now()-tm>40){titelLaden(.55+Math.min(1,n/1200)*.1,'23 Herzschläge gezählt');await pause();tm=performance.now()}}}
   const all=dirty.size;let n=0,tm=performance.now();for(const c of dirty){dirty.delete(c);mesh(c);n++;if(performance.now()-tm>40){titelLaden(.65+n/all*.3,'Kapsel 01 taut auf');await pause();tm=performance.now()}}
