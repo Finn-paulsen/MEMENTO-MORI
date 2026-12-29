@@ -4,7 +4,7 @@ const GRIFF={zug:null,hand:null,sprung:false,land:0,kante:null,leitern:[]};
 function leiternBau(){
   // x, Boden, Vorderkante, Dachhöhe. Sprossen gehören zur zerstörbaren Welt.
   for(const [x,y,z,oben] of [[1142,34,1007,119],[1209,34,1007,89],[1449,42,149,70],[1679,30,1480,64]]){
-    // Dachkante am Ausstieg von �berstehenden Fensterb�ndern befreien.
+    // Dachkante am Ausstieg von überstehenden Fensterbändern befreien.
     box(x-1,oben,z-4,x+2,oben+7,z,0);
     for(const a of [-2,2])box(x+a,y,z,x+a,oben-1,z,STEEL);
     for(let i=y+1;i<oben;i+=2)box(x-1,i,z,x+1,i,z,GELB);

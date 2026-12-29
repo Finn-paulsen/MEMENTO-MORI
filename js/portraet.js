@@ -1,5 +1,5 @@
 'use strict';
-// Größe, Statur, Teint, Kiefer, Wangen, Nasenprofil, Gesichtslänge, Haarfarbe, Alter, Iris, Detail
+// GrÃ¶ÃŸe, Statur, Teint, Kiefer, Wangen, Nasenprofil, GesichtslÃ¤nge, Haarfarbe, Alter, Iris, Detail
 const PORTRAETS={
  bruder:[1.025,1.05,.51,.11,.02,.018,.98,'402a22',.21,'58716c','schnitt'],
  jule:[.972,.96,.62,-.09,.04,-.014,.98,'863c21',.12,'407269','sprossen'],
@@ -52,8 +52,8 @@ function portrMund(e,id,t,dt,aktiv){
    if(rede&&!DLG.aufnahme){
      const u=(t-DLG.beginn)/Math.max(.01,DLG.bis-DLG.beginn)*rede.length;
      const c=rede.charAt(Math.floor(u));
-     offen=/[aäe]/i.test(c)?.84:/[ouöü]/i.test(c)?.59:/[i]/i.test(c)?.4:/[mbp\s.,!?]/i.test(c)?0:.17;
-     rund=/[ouöü]/i.test(c)?.75:0
+     offen=/[aÃ¤e]/i.test(c)?.84:/[ouÃ¶Ã¼]/i.test(c)?.59:/[i]/i.test(c)?.4:/[mbp\s.,!?]/i.test(c)?0:.17;
+     rund=/[ouÃ¶Ã¼]/i.test(c)?.75:0
    }else if(!rede)offen=.27+.24*Math.sin(t*17)
  }
  e.kiefer=(e.kiefer||0)+(offen-(e.kiefer||0))*(1-Math.exp(-dt*(offen>e.kiefer?24:16)));

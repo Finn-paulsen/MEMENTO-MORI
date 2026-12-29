@@ -1,23 +1,23 @@
 'use strict';
 // Name, Mittelpunkt, Typ. Die vier Seeziele haben keine Landverbindung.
 const WEGE_ORTE=[
- ['Waldhof',339,1184,'Hof'],['Brückenwacht',487,1184,'Wache'],
- ['Schäferhaus',370,1388,'Hütte'],['Kieslager',639,1412,'Lager'],
+ ['Waldhof',339,1184,'Hof'],['BrÃ¼ckenwacht',487,1184,'Wache'],
+ ['SchÃ¤ferhaus',370,1388,'HÃ¼tte'],['Kieslager',639,1412,'Lager'],
  ['Parkgarage',372,1632,'Tankstelle'],['Waschhof',508,1690,'Hof'],
  ['Milchrampe',613,1576,'Lager'],['Weststollen',502,1908,'Bunker'],
- ['Salzhof',595,2078,'Hof'],['Schluchtblick',793,1766,'Hütte'],
- ['Notlager Ost',1094,1882,'Bunker'],['Leitstand Süd',1094,2079,'Wache'],
+ ['Salzhof',595,2078,'Hof'],['Schluchtblick',793,1766,'HÃ¼tte'],
+ ['Notlager Ost',1094,1882,'Bunker'],['Leitstand SÃ¼d',1094,2079,'Wache'],
  ['Lotsenrast',1250,2157,'Tankstelle'],['Zollhof',1540,2083,'Wache'],
  ['Gratwarte',889,274,'Wache'],['Sprengdepot',873,372,'Bunker'],
- ['Bergrettung',1263,412,'Hütte'],['Flugbenzin',1320,526,'Tankstelle'],
- ['Kabelhof',1218,630,'Lager'],['Passrast',1166,714,'Hütte'],
+ ['Bergrettung',1263,412,'HÃ¼tte'],['Flugbenzin',1320,526,'Tankstelle'],
+ ['Kabelhof',1218,630,'Lager'],['Passrast',1166,714,'HÃ¼tte'],
  ['Altmetall',1715,963,'Lager'],['Ofenwacht',1772,1060,'Wache'],
  ['Boje Nord',414,2320,'Boot'],['Treibgut',1020,2460,'Boot'],
  ['Adlerhorst',1510,2850,'Helikopter'],['Windmesser',1860,2610,'Helikopter']
 ];
 function wegeBau(steg){
  const b=box,hoehe=(x,z)=>HM[z*W+x],boden=new Map();
- // Querschnitte mit gemeinsamem Höhenprofil. In Kurven gewinnt der nächste Achspunkt.
+ // Querschnitte mit gemeinsamem HÃ¶henprofil. In Kurven gewinnt der nÃ¤chste Achspunkt.
  function weg(r,...punkte){
    const p=punkte.map(([x,z,y])=>[x,z,y??Math.max(21,hoehe(x,z))]);
    for(let j=1;j<p.length;j++){
@@ -43,7 +43,7 @@ function wegeBau(steg){
  weg(4,[578,1576,28],[688,1635,26],[757,1766,26],[757,1885,24],[535,1890,24]);
  weg(4,[757,1766,26],[788,1600,25],[788,1485,26]);
  weg(6,[1060,1696,20],[1060,1800,24],[1060,2120,24]);
- // Archivzufahrten, Flugfeld und Verbindung zwischen Werkstraße und Gießerei
+ // Archivzufahrten, Flugfeld und Verbindung zwischen WerkstraÃŸe und GieÃŸerei
  weg(4,[770,340],[836,336,grat],[836,239,grat]);
  weg(4,[836,306,grat],[926,306,49],[926,270,56]);
  weg(6,[1260,330],[1298,368,35],[1298,474,32],[1380,474,32]);
@@ -54,13 +54,13 @@ function wegeBau(steg){
  weg(5,[1498,995],[1530,1017,30],[1679,1017,31],[1736,1060,31],[1736,1100,31]);
  weg(4,[1679,1017,31],[1679,924,32],[1725,854,31],[1785,818]);
  weg(4,[1668,955],[1679,955,32]);
- // Tunnel behalten das Gelände über dem Gewölbe. Brücken lassen das Flussbett unangetastet.
+ // Tunnel behalten das GelÃ¤nde Ã¼ber dem GewÃ¶lbe. BrÃ¼cken lassen das Flussbett unangetastet.
  for(const [k,{y,r,d}] of boden){
    const x=k%W,z=Math.floor(k/W),h=HM[k],rand=d>(r-1)**2;
    const tunnel=z>=1940&&z<=2043&&(Math.abs(x-535)<=6||Math.abs(x-1060)<=6);
    const br=GM[k]||z>=2114&&z<=2126&&x>=881&&x<=919;
    if(br){
-     // Schleusenbrücke unter dem vorhandenen oberen Querträger.
+     // SchleusenbrÃ¼cke unter dem vorhandenen oberen QuertrÃ¤ger.
      b(x,y-2,z,x,y-1,z,rand?GELB:PLANK);
      if(x%18<2&&rand)b(x,3,z,x,y-3,z,STEEL);
      continue
@@ -94,7 +94,7 @@ function wegeBau(steg){
    const boot=art==='Boot',flug=art==='Helikopter';
    let ziel,dist=Infinity;
    if(!boot&&!flug){
-     // Kurzer Zubringer zur nächsten Spur, einschließlich der vorhandenen Küstenstraße.
+     // Kurzer Zubringer zur nÃ¤chsten Spur, einschlieÃŸlich der vorhandenen KÃ¼stenstraÃŸe.
      for(const [k,q] of boden){
        const a=k%W,c=Math.floor(k/W),d=(a-x)**2+(c-z)**2;
        if(d<dist){dist=d;ziel=[a,c,q.y]}
@@ -103,7 +103,7 @@ function wegeBau(steg){
    }
    const y=boot?25:flug?91:ziel[2];
    if(boot||flug){
-     // Geschlossene Schwimmkörper ohne Grundpfeiler bzw. senkrechter Felssockel.
+     // Geschlossene SchwimmkÃ¶rper ohne Grundpfeiler bzw. senkrechter Felssockel.
      if(flug){
        for(let h=3;h<y-2;h++){
          rund(x,z,38-Math.floor(h/7),h,h,ROCK);
@@ -129,8 +129,8 @@ function wegeBau(steg){
      }
      b(x-29,y,z-21,x-28,y+32,z-20,STEEL);b(x-29,y+33,z-21,x-28,y+35,z-20,NEON);
      const [a,c]=boot?[x<600?923:932,2240]:[x<1700?1527:1570,2326];
-     steg(a,24,c,'hin'+x,art+' · '+name,x,y,z+22);
-     steg(x,y,z+13,'zur'+x,art+' · '+(boot?'Salzschleuse':'Werft'),a,24,c+7);
+     steg(a,24,c,'hin'+x,art+' Â· '+name,x,y,z+22);
+     steg(x,y,z+13,'zur'+x,art+' Â· '+(boot?'Salzschleuse':'Werft'),a,24,c+7);
      continue
    }
    function frei(a,c,m){
