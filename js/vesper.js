@@ -201,7 +201,7 @@ function vsUnten(){
   vsStation('wasser','Wasser',1255,10,798,()=>vsSaft('wasser'),4);
   vsStation('schlaf','Kapseln',1271,10,798,()=>vsSaft('schlaf'),4);
   vsStation('bus','Verteiler',1263,10,811,()=>vsSaft('beide'),4);
-  box(1253,18,798,1272,22,798,DUNKEL);vsSchild(1263,20,799,'DIE NAMENLOSEN  /  12',18,4);
+  box(1253,18,798,1272,22,798,DUNKEL);vsSchild(1263,20,799,'DIE NAMENLOSEN  /  12',18,4);usBau();
 }
 function vsSaft(k){
   const d=vsD();if(!d.kern)return say('Der Generator braucht den Kern von Helios.',4);

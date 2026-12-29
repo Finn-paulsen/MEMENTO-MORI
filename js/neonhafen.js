@@ -2,7 +2,7 @@
 /* Neonhafen: Ausbau der Gasse, Einrichtung aus Blender (blender/neon.py), Ortslicht, Dunst und Nässe.
    Dazu die Zielanzeige: Es steht immer nur ein Auftrag auf dem Bildschirm, der alte oder der am Ort. */
 const NH={x:1274,z:1507,y:22,r0:95,r1:210,mood:'neon',dunst:[.085,.06,.12,.0042],hof:.13,nass:0,teile:[],pulte:[],k:0,licht:new Float32Array(32),farbe:new Float32Array(24),n:0,t:0};
-const nhModelle=()=>({...orteModelle(),...edenModelle(),nh_bar:NH_BAR_MESH,nh_klinik:NH_KLINIK_MESH,nh_z404:NH_Z404_MESH,nh_pfand:NH_PFAND_MESH,nh_zero:NH_ZERO_MESH,nh_klima:NH_KLIMA_MESH,nh_fenster1:NH_FENSTER1_MESH,nh_fenster2:NH_FENSTER2_MESH,nh_fenster3:NH_FENSTER3_MESH,
+const nhModelle=()=>({...orteModelle(),...edenModelle(),...usModelle(),nh_bar:NH_BAR_MESH,nh_klinik:NH_KLINIK_MESH,nh_z404:NH_Z404_MESH,nh_pfand:NH_PFAND_MESH,nh_zero:NH_ZERO_MESH,nh_klima:NH_KLIMA_MESH,nh_fenster1:NH_FENSTER1_MESH,nh_fenster2:NH_FENSTER2_MESH,nh_fenster3:NH_FENSTER3_MESH,
   nh_balkon:NH_BALKON_MESH,nh_rohre:NH_ROHRE_MESH,nh_markise:NH_MARKISE_MESH,nh_kabel:NH_KABEL_MESH,nh_automat:NH_AUTOMAT_MESH,nh_stand:NH_STAND_MESH,nh_muell:NH_MUELL_MESH,nh_tresen:NH_TRESEN_MESH,nh_tablet:NH_TABLET_MESH,nh_regal:NH_REGAL_MESH,
   nh_hocker:NH_HOCKER_MESH,nh_nische:NH_NISCHE_MESH,nh_spiegel:NH_SPIEGEL_MESH,nh_bett:NH_BETT_MESH,nh_esstisch:NH_ESSTISCH_MESH,nh_bilder:NH_BILDER_MESH,nh_lampe:NH_LAMPE_MESH,nh_liege:NH_LIEGE_MESH,nh_pult:NH_PULT_MESH,nh_schrank:NH_SCHRANK_MESH,
   nh_theke:NH_THEKE_MESH,nh_glaeser:NH_GLAESER_MESH,nh_konsole:NH_KONSOLE_MESH,
@@ -138,7 +138,7 @@ const NH_LICHT=[
  [1277.6,37.5,1499.5,24,[2.0,1.4,.35],.8,[1280,36,1499]],[1274,29,1488.8,30,[2.4,1.3,.5],1,[1273,24,1490]],[1274,32.4,1506,24,[1.9,.85,.34],.8,null],[1260,42.5,1528,30,[.25,.75,1.1],.6,null],
  [1259.5,27.6,1513,17,[1.1,.3,.55],0,[1259,25,1514]],[1258.4,27.2,1520,15,[1.2,.72,.36],0,null],[1262.6,27.4,1498.2,19,[1.45,.92,.48],0,[1262,32,1498]],[1288,29,1515.5,20,[.62,1.05,1.0],0,null],[1287.6,28.5,1497,19,[1.15,.75,.5],0,null]];
 // Drei Orte teilen sich Licht, Dunst und Stimmung: Neonhafen, Gläserne Wüste, Helios (js/orte-neu.js). Es wirkt immer nur der nächste
-let NHO=NH;const nhOrte=()=>[NH,GW,HL,CF,ED_O];
+let NHO=NH;const nhOrte=()=>[NH,GW,HL,CF,ED_O,US];
 // Wo zwei Orte ineinander übergehen, blenden Lampen und Dunst an der Grenze aus. rein ist dort 0
 let nhRein=1,nhDunstF=NH.dunst;
 function nhSicht(p,r){for(let i=0;i<24;i+=4)if(planes[i]*p[0]+planes[i+1]*p[1]+planes[i+2]*p[2]+planes[i+3]<-r*Math.hypot(planes[i],planes[i+1],planes[i+2]))return false;return true}

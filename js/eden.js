@@ -248,7 +248,7 @@ function edenStep(dt){
   ED.ort.textContent='EDEN VALLEY   /   '+(netz?'207':'FUNK AUS')+stufe+'\n'+(d.ende?'Fahndung · Sichtkontakt lösen':name+'   '+richtung+' · '+Math.round(Math.hypot(dx,dz))+' Voxel');
 }
 function edenBild(){
-  edenOrtBild();
+  edenOrtBild();usBild();
   if(HABE.vesper?.ende!=='aus'&&Math.hypot(cx0-243,cz0-634)<480){
     const t=performance.now()*.001%10;
     for(let i=0;i<7;i++){const m=V[idx(243,i?24+i*19:33,645-i)];if(m===NEON||m===NEONB)
