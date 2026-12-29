@@ -1,6 +1,7 @@
 'use strict';
-/* Gläserne Wüste und Helios: Bau, Aufstellung der Modelle aus blender/orte.py, Licht und Stimmung. Zeichnen übernimmt nhBild in js/neonhafen.js */
-const orteModelle=()=>({gw_rumpf:GW_RUMPF_MESH,gw_cockpit:GW_COCKPIT_MESH,gw_fluegel:GW_FLUEGEL_MESH,gw_triebwerk:GW_TRIEBWERK_MESH,gw_leitwerk:GW_LEITWERK_MESH,gw_sitz:GW_SITZ_MESH,gw_koffer:GW_KOFFER_MESH,gw_kristall1:GW_KRISTALL1_MESH,gw_kristall2:GW_KRISTALL2_MESH,gw_baum1:GW_BAUM1_MESH,gw_baum2:GW_BAUM2_MESH,gw_bake:GW_BAKE_MESH,hl_ring:HL_RING_MESH,hl_ringblau:HL_RINGBLAU_MESH,hl_ringaus:HL_RINGAUS_MESH,hl_pfeiler:HL_PFEILER_MESH,hl_kern:HL_KERN_MESH,hl_kuehlturm:HL_KUEHLTURM_MESH,hl_rohre:HL_ROHRE_MESH,hl_bogen:HL_BOGEN_MESH,hl_trafo:HL_TRAFO_MESH});
+/* Gläserne Wüste, Helios und Costa Ferrum: Bau, Aufstellung der Modelle aus blender/orte.py, Licht und Stimmung. Zeichnen übernimmt nhBild in js/neonhafen.js */
+const orteModelle=()=>({cf_halle:CF_HALLE_MESH,cf_funkwand:CF_FUNKWAND_MESH,cf_mast:CF_MAST_MESH,cf_radar:CF_RADAR_MESH,cf_faehre:CF_FAEHRE_MESH,cf_patrouille:CF_PATROUILLE_MESH,cf_geschuetz:CF_GESCHUETZ_MESH,cf_container1:CF_CONTAINER1_MESH,cf_container2:CF_CONTAINER2_MESH,cf_kante:CF_KANTE_MESH,cf_laterne:CF_LATERNE_MESH,cf_pumpe:CF_PUMPE_MESH,cf_boje:CF_BOJE_MESH,cf_poller:CF_POLLER_MESH,
+ gw_rumpf:GW_RUMPF_MESH,gw_cockpit:GW_COCKPIT_MESH,gw_fluegel:GW_FLUEGEL_MESH,gw_triebwerk:GW_TRIEBWERK_MESH,gw_leitwerk:GW_LEITWERK_MESH,gw_sitz:GW_SITZ_MESH,gw_koffer:GW_KOFFER_MESH,gw_kristall1:GW_KRISTALL1_MESH,gw_kristall2:GW_KRISTALL2_MESH,gw_baum1:GW_BAUM1_MESH,gw_baum2:GW_BAUM2_MESH,gw_bake:GW_BAKE_MESH,hl_ring:HL_RING_MESH,hl_ringblau:HL_RINGBLAU_MESH,hl_ringaus:HL_RINGAUS_MESH,hl_pfeiler:HL_PFEILER_MESH,hl_kern:HL_KERN_MESH,hl_kuehlturm:HL_KUEHLTURM_MESH,hl_rohre:HL_ROHRE_MESH,hl_bogen:HL_BOGEN_MESH,hl_trafo:HL_TRAFO_MESH});
 const helKern=()=>HABE.vesper?.kern?.12:1;
 const GW={x:1786,z:772,y:32,r0:75,r1:170,mood:'glas',dunst:[.50,.33,.20,.0034],hof:.09,nass:1,k:0,t:0,licht0:[
  [1783.5,45.6,780.5,26,[2.3,.35,.16],1,[1783,45,780]],[1769.5,45.6,768.5,26,[2.3,.35,.16],1,[1769,45,768]],[1795.5,45.6,762.5,26,[2.3,.35,.16],1,[1795,45,762]],
@@ -10,6 +11,12 @@ const HL={x:1637,z:1097,y:31,r0:60,r1:135,mood:'helios',staerke:.85,dunst:[.24,.
  [1637.5,38,1103,26,[2.1,1.0,.35],.5,null,helKern],[1669,36,1082,18,[1.6,.95,.45],.4,null],[1700,81,1060,34,[1.8,.25,.12],.6,null]]};
 MOODS.glas={h:[.80,.50,.29],z:[.27,.28,.36],s:[2.2,1.25,.58],a:[.17,.13,.11],b:[.33,.32,.39],g:[1,.55,.2],f:430,d:[-.62,.40,.42]};
 MOODS.helios={h:[.44,.37,.36],z:[.10,.14,.23],s:[1.15,.80,.58],a:[.12,.105,.11],b:[.25,.29,.38],g:[1,.55,.25],f:560,d:[-.62,.40,.42]};
+const cfRelais=()=>V[idx(1100,26,1542)]===NEON?.8+.2*Math.sin(performance.now()*.006):0;
+const CF={x:1092,z:1550,y:22,r0:52,r1:125,mood:'kueste',dunst:[.27,.32,.36,.0040],hof:.10,nass:0,k:0,t:0,licht0:[
+ [1101,26.5,1544.5,22,[2.6,.22,.12],1,null,cfRelais],[1075.5,31.6,1550,22,[2.0,1.15,.42],.7,[1080,34,1550]],[1086.5,31.6,1550,22,[2.0,1.15,.42],.7,[1080,34,1550]],
+ [1112.5,31,1566.4,21,[2.0,1.1,.38],.8,[1112,24,1569]],[1113,31,1539.6,20,[1.8,1.0,.36],.6,[1112,24,1537]],[1059.5,26.4,1546,17,[1.7,1.0,.42],.6,[1059,23,1529]],
+ [1101,49.5,1541,30,[2.0,.2,.1],.8,[1100,44,1540]],[1081,24,1529,14,[.35,.8,1.0],.3,null]]};
+MOODS.kueste={h:[.40,.45,.48],z:[.12,.17,.24],s:[1.0,.80,.62],a:[.10,.115,.13],b:[.24,.29,.36],g:[1,.62,.34],f:380,d:[-.62,.40,.42]};
 const oTeil=(m,x,y,z,r,at,weit,gross)=>{nhTeil(m,x,y,z,r,at,weit);NH.teile[NH.teile.length-1].gross=gross||12};
 const oHM=(x,z)=>HM[(z|0)*W+(x|0)];
 function gwBau(){
@@ -69,9 +76,36 @@ function hlBau(y){
   oTeil('hl_bogen',1653.5,y,1081.5,Math.PI,null,500);
   {const h=oHM(1676,1050);box(1674,h,1049,1677,h+4,1050,DUNKEL);oTeil('hl_trafo',1676,h,1050,'w',[1675,h+2,1050],420)}
 }
+/* Kai 9: Halle, Peilmast, die stumme Fähre, Küstenwache. Decks und Rümpfe sind innen Voxel, damit man darauf stehen kann */
+function cfBau(){
+  const y=WL+4;
+  box(1067,y-4,1535,1116,y-1,1572,CONC);box(1068,y-1,1536,1121,y-1,1571,PLANK);
+  for(const z of [1536,1571])box(1068,y,z,1114,y,z,DUNKEL);
+  for(let i=0;i<4;i++){const x=1073.87+i*11.75;oTeil('cf_kante',x,y,1536.5,'n',[x|0,y,1536],320);oTeil('cf_kante',x,y,1571.5,'s',[x|0,y,1571],320)}
+  for(const x of [1069,1091])for(const z of [1538,1559])box(x,y,z,x+1,y+11,z+1,STEEL);
+  box(1068,y+12,1537,1094,y+12,1562,DUNKEL);oTeil('cf_halle',1081.5,y,1550,0,[1080,y+12,1550],700,22);
+  tafel(1081.5,y+12.6,1563.36,'s',19,1.5,'COSTA FERRUM   /   KAI 9',{bg:'#2a1410',fg:vsFarb[1],weit:140,px:64,e:.9,at:idx(1080,y+12,1562)});
+  box(1073,y,1541,1089,y+7,1542,DUNKEL);oTeil('cf_funkwand',1081.5,y,1542,'s',[1081,y+4,1541],220);
+  box(1100,y,1540,1101,y+25,1541,DUNKEL);for(let j=0;j<3;j++)box(1100,y+3+j,1542,1101,y+3+j,1542,NEON);
+  oTeil('cf_mast',1101,y,1541,0,[1100,y+2,1540],1000,36);
+  // Geschütz, Container, Pumpe, Laternen
+  box(1073,y,1565,1077,y+3,1569,DUNKEL);oTeil('cf_geschuetz',1075.5,y,1567.5,'w',[1075,y+2,1567],420,16);
+  for(const [n,x,h] of [[1,1088.5,0],[2,1089.3,5],[2,1103.5,0]]){box(Math.round(x)-5,y+h,1566,Math.round(x)+4,y+h+4,1569,DUNKEL);oTeil('cf_container'+n,x,y+h+.03,1568,'n',[Math.round(x),y+h+2,1567],420)}
+  box(1111,y,1539,1112,y+4,1539,DUNKEL);oTeil('cf_pumpe',1112,y,1539.5,'s',[1111,y+2,1539],200);
+  for(const [x,z,r] of [[1112,1569,0],[1112,1537,'s'],[1068,1563,-Math.PI/2]]){box(x,y,z,x,y+3,z,DUNKEL);oTeil('cf_laterne',x+.5,y,z+.5,r,[x,y+2,z],300)}
+  for(const [x,z] of [[1068.7,1540],[1068.7,1551],[1068.7,1558]])oTeil('cf_poller',x,y,z,0,null,140);
+  // Fähre mit Steg, Deck liegt eine Stufe tiefer als der Kai
+  box(1057,WL-1,1523,1061,WL+2,1525,DUNKEL);box(1056,WL-1,1526,1062,WL+2,1554,DUNKEL);box(1057,WL+3,1526,1061,WL+9,1533,DUNKEL);
+  box(1062,WL+2,1543,1067,WL+2,1546,PLANK);oTeil('cf_faehre',1059.5,WL,1538,0,[1059,WL+1,1540],700,24);
+  box(1072,WL-1,1525,1092,WL+1,1528,DUNKEL);oTeil('cf_patrouille',1081,WL,1527,'w',[1082,WL,1527],500,18);
+  for(const [x,z] of [[1036,1546],[1026,1524],[1034,1504]])oTeil('cf_boje',x,WL,z,0,null,500);
+}
 /* Schwebender Kern, Dampf, Funken und Klang */
 function orteBild(){
   const d=HABE.vesper||{},t=performance.now()*.001;
+  if(Math.hypot(1101-cx0,1541-cz0)<700&&V[idx(1100,46,1540)]&&nhSicht([1101,49,1541],8)){
+    if(cfRelais()>0&&d.kurs!=='still')CF.dreh=(CF.dreh||0)+Math.min(.05,t-(CF.zt||t))*.9;CF.zt=t;
+    CF.b=riTeil(CF.b,'cf_radar',[1101,49.2,1541],qy(CF.dreh||0),1)}
   {const m=d.kern?'hl_ringaus':MAGNET.an?'hl_ringblau':'hl_ring';if(HL.ring&&HL.ring.m!==m){HL.ring.m=m;HL.ring.b=null}}
   if(!d.kern&&Math.hypot(1637-cx0,1097-cz0)<900&&nhSicht([1637.5,52,1097.5],14)&&V[idx(1637,37,1097)])
     HL.b=riTeil(HL.b,'hl_kern',[1637.5,NEU.stahlwerk.h+21+.25*Math.sin(t*1.4),1097.5],qmul(qz(t*(d.kastor?.9:.25)),qy(t*.6)),1);
@@ -85,5 +119,9 @@ function orteStep(dt){
   if((GW.t-=dt)<0&&GW.k>.4){GW.t=.3;
     const a=R()*6.28,r=R()*30;puff(GW.x+Math.cos(a)*r,34+R()*3,GW.z+Math.sin(a)*r,5+R()*3,.3,1.5,2.4,2.2,3.4,[.60,.42,.27],.05);
     if(R()<.4)puff(1777,37,755,.6,3,.4,1.6,2.2,3.5,[.10,.09,.09],.22)}
+  if((CF.t-=dt)<0&&CF.k>.4){CF.t=.45;const a=R()*6.28,r=18+R()*34;
+    puff(CF.x+Math.cos(a)*r,WL+1.5,CF.z+Math.sin(a)*r,6,.2,1.6,2.8,3.4,4.2,[.46,.51,.55],.055);
+    if(R()<.25)puff(1059.5,32,1533.4,.4,2.4,.3,1.1,1.8,3.2,[.16,.16,.17],.16)}
+  if(CF.k>.3){klang('cfWind','l_wind',undefined,0,0,.16*CF.k,.55,{bus:TA});klang('cfDiesel','l_brumm',1059,22,1532,.22,.6,{bus:TA,ref:12})}
   if(GW.k>.3)klang('gwWind','l_wind',undefined,0,0,.34*GW.k,.72,{bus:TA});
 }

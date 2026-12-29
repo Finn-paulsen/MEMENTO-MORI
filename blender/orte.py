@@ -1,4 +1,4 @@
-"""Gläserne Wüste (gw_) und Helios (hl_). Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
+"""Gläserne Wüste (gw_), Helios (hl_) und Costa Ferrum (cf_). Maße in Spielvoxeln, y 0 ist der Boden, vorn ist -z.
 Aufruf: blender -b --factory-startup --python-exit-code 1 -P blender/orte.py -- alle | gw_rumpf hl_ring ...
 Werkzeuge und Farben kommen aus neon.py. Aufgestellt wird alles in js/orte-neu.js."""
 import sys
@@ -286,6 +286,198 @@ def hl_trafo():
         zyl(ku,x,0,5.2,7.7,.1,None,6);rohr(0,gum,[(x,7.6,0),(x*1.2,8.2,.8),(x*1.3,5.4,2.6),(x*1.4,.3,3.4)],.14,6)
     quader(0,warn,-.7,.7,2.4,3.6,-2.3,-2.2,.02);txt(schw,'HV',(0,3.0,-2.31),.8)
     dreh(rot,2.2,-1.0,[(5.2,.12),(5.5,.24),(5.8,.1)],8);zyl(gr,-2.0,.9,5.2,6.4,.55,None,14)
+# ================================================================ Costa Ferrum
+FARBEN.update({'grau':('Lack.marine','56636b'),'grau2':('Lack.marinedunkel','333d44'),'rost':('Lack.rost','6e3a22'),'blech':('Stahl.blech','5e6264'),'deck':('Holz.deck','6a5138'),'orange':('Stoff.weste','c4571c'),'natr':('Glut.natrium','ffb45a')})
+def leuchte(x,y,z,lang=2.4,ax='x'):
+    a=lang/2;quader(0,dk,x-(a if ax=='x' else .3),x+(a if ax=='x' else .3),y,y+.35,z-(.3 if ax=='x' else a),z+(.3 if ax=='x' else a),.05)
+    stab(0,natr,(x-a*.9,y-.08,z) if ax=='x' else (x,y-.08,z-a*.9),(x+a*.9,y-.08,z) if ax=='x' else (x,y-.08,z+a*.9),.14,None,6)
+def fachwerk(m,a,b,h,n,r=.12):
+    # Träger von a nach b, Höhe h nach unten
+    P=[[a[i]+(b[i]-a[i])*k/n for i in range(3)] for k in range(n+1)]
+    stab(0,m,a,b,r*1.4,None,5);stab(0,m,(a[0],a[1]-h,a[2]),(b[0],b[1]-h,b[2]),r*1.4,None,5)
+    for k in range(n):
+        p,q=P[k],P[k+1];stab(0,m,(p[0],p[1]-(h if k%2 else 0),p[2]),(q[0],q[1]-(0 if k%2 else h),q[2]),r,None,4)
+@bau
+def cf_halle():
+    # Offene Kaihalle, 27 breit in x, 26 tief in z, Stützen umschließen die Voxel
+    for x in(-11.5,10.5):
+        for z in(-11,10):
+            for s in(-1,1):quader(0,blech,x-1.25,x+1.25,0,11.6,z+s*1.12-.13,z+s*1.12+.13,0)
+            quader(0,grau2,x-1.1,x+1.1,0,11.6,z-1.02,z+1.02,0);quader(0,dk,x-1.7,x+1.7,0,.5,z-1.7,z+1.7,.05)
+            quader(0,warn,x-1.27,x+1.27,1.2,2.3,z-1.27,z+1.27,0)
+            for sx in(-1,1):
+                if abs(x+sx*4)<13:stab(0,blech,(x+sx,8.2,z),(x+sx*3.4,11.5,z),.2,None,6)
+    for z in(-11,-3.7,3.3,10):fachwerk(blech,(-13,11.7,z),(13,11.7,z),1.5,14)
+    for x in(-11.5,-.5,10.5):stab(0,blech,(x,11.75,-13),(x,11.75,13),.22,None,6)
+    # Decke und Wellblech, die Voxelplatte steckt dazwischen
+    quader(0,grau2,-13.6,13.6,11.85,11.98,-13.1,13.1,0)
+    n=54
+    for z0,z1,m in((-13.4,-6,rost),(-5.9,.6,blech),(.7,7,rost),(7.1,13.4,blech)):
+        S=[]
+        for z in(z0,z1):
+            P=[(-13.8+27.6*i/n,13.15+1.3*(1-abs(i/n*2-1))+(.13 if i%2 else 0),z) for i in range(n+1)];S.append(P+[(p[0],p[1]-.12,z) for p in reversed(P)])
+        huelle(0,m,S,False)
+    for z in(-13.2,13.2):huelle(0,grau2,[[(-13.8,11.6,q),(13.8,11.6,q),(13.8,13.3,q),(0,14.6,q),(-13.8,13.3,q)] for q in(z-.12,z+.12)],False)
+    for x in(-13.75,13.75):quader(0,grau2,x-.12,x+.12,11.6,13.3,-13.2,13.2,0)
+    stab(0,rot,(-13,11.45,13.25),(13,11.45,13.25),.13,None,6)
+    for x in(-6,5):
+        for z in(-7,0,7):leuchte(x,10.0,z);stab(0,gum,(x,10.3,z),(x,11.8,z),.05,None,4)
+    # Laufkatze mit Haken und Netz
+    stab(0,warn,(-.5,11.2,-12),(-.5,11.2,12),.28,None,6);quader(0,warn,-1.2,.2,9.9,11,4.8,6.6,.08);stab(0,dk,(-.5,10,5.7),(-.5,7.2,5.7),.06,None,4);reif(0,dk,(-.5,6.8,5.7),.4,.45,.1,'z',14,6,-2.2,2.6)
+    for q in range(3):rohr(0,gum,[(-11.5,10.4,-8+q*6),(-9.5,9.4,-7.5+q*6),(-6,10.2,-7+q*6)],.07,5)
+@bau
+def cf_funkwand():
+    # Peilstation: 17.4 breit, vorn Geräte
+    quader(0,grau2,-8.7,8.7,0,7.4,-1.0,1.2,.08);quader(0,dk,-8.8,8.8,7.3,7.7,-1.2,1.3,.05)
+    for i in range(6):
+        x=-7.2+i*2.88;quader(0,grau if i%2 else schw,x-1.3,x+1.3,.5,7,-1.22,-.95,.05)
+        if i in(1,4):
+            quader(0,schw,x-1.05,x+1.05,3.6,5.6,-1.34,-1.2,.05);reif(0,gruen,(x,4.6,-1.36),.75,.75,.035,'z',24,4);reif(0,gruen,(x,4.6,-1.36),.38,.38,.03,'z',18,4);stab(0,gruen,(x,4.6,-1.37),(x+.55,5.1,-1.37),.03,None,4)
+        elif i in(0,3):
+            for j in range(3):quader(0,papier,x-.95,x+.95,5.9-j*.9,6.5-j*.9,-1.3,-1.2,.02);stab(0,rot,(x-.6+j*.5,5.95-j*.9,-1.32),(x-.6+j*.5,6.45-j*.9,-1.32),.03,None,4)
+        else:
+            quader(0,papier,x-1.1,x+1.1,3.4,6.4,-1.26,-1.2,0);rohr(0,wein,[(x-.8,3.8,-1.28),(x-.2,4.6,-1.28),(x+.2,5.0,-1.28),(x+.8,6.1,-1.28)],.03,4)
+            for a,b in((-.8,3.8),(.2,5.0),(.8,6.1)):quader(0,rot,x+a-.08,x+a+.08,b-.08,b+.08,-1.33,-1.25,0)
+        for j in range(5):stab(0,hell,(x-.8+j*.4,2.4,-1.22),(x-.8+j*.4,2.4,-1.4),.11,None,8)
+        for j in range(4):quader(0,(gruen,warm,rot,dk)[(i+j)%4],x-.85+j*.5,x-.65+j*.5,1.6,1.75,-1.27,-1.2,0)
+    for x in(-4.3,1.4,4.4):rohr(0,gum,[(x,.9,-1.2),(x+.5,.2,-1.6),(x+1.4,.08,-1.9),(x+2.4,.08,-1.5)],.07,5)
+@bau
+def cf_mast():
+    # Peilmast, Mitte ist der tragende Kern 2 x 2, 34 hoch
+    zyl(grau2,0,0,0,25.4,1.5,1.45,16);quader(0,beton,-3.4,3.4,0,.7,-3.4,3.4,.1)
+    def w(y):return 3.0-1.9*y/27
+    E=[(-1,-1),(1,-1),(1,1),(-1,1)]
+    for a,b in E:stab(0,wein,(a*3.0,.6,b*3.0),(a*w(27),27,b*w(27)),.2,None,6)
+    Y=[.7,7,12,16.5,20.5,24,27]
+    for y0,y1 in zip(Y,Y[1:]):
+        m=wein if Y.index(y0)%2==0 else papier
+        for k in range(4):
+            a,b=E[k],E[(k+1)%4];p=(a[0]*w(y1),y1,a[1]*w(y1));q=(b[0]*w(y1),y1,b[1]*w(y1));stab(0,m,p,q,.13,None,5)
+            if y0>1:stab(0,m,(a[0]*w(y0),y0,a[1]*w(y0)),q,.09,None,4);stab(0,m,(b[0]*w(y0),y0,b[1]*w(y0)),p,.09,None,4)
+    for y in(14,18,22):
+        for s in(-1,1):
+            stab(0,hell,(s*1.2,y,0),(s*4.6,y,0),.1,None,5)
+            for q in(2.6,3.6,4.6):stab(0,hell,(s*q,y-1.1,0),(s*q,y+1.1,0),.06,None,4)
+    # Relaiskasten, das rote Licht ist der Voxel darin
+    for s in(-1,1):quader(0,dk,s*1.2-.12,s*1.2+.12,2.6,6.4,.95,2.3,.02)
+    quader(0,dk,-1.3,1.3,6.2,6.5,.95,2.4,.03);quader(0,dk,-1.3,1.3,2.5,2.9,.95,2.4,.03);rohr(0,gum,[(0,2.5,1.6),(.4,1.2,2.2),(1.2,.75,2.8),(3.6,.75,3.2)],.12,6)
+    # Schüssel und Leiter
+    huelle(0,papier,[[(-2.2-d*1.1,10+r*sin(2*pi*k/18),1.2+r*cos(2*pi*k/18)) for k in range(18)] for d,r in((0,.2),(.25,1.1),(.7,1.8),(.8,1.8),(.35,1.1),(.1,.2))])
+    for s in(-.3,.3):stab(0,dk,(s,1,-1.75),(s,25,-1.7),.05,None,4)
+    for i in range(24):stab(0,dk,(-.3,1.5+i,-1.75),(.3,1.5+i,-1.75),.04,None,4)
+    quader(0,dk,-2,2,25.4,25.7,-2,2,.03);dreh(rot,1.5,1.5,[(27.1,.15),(27.4,.4),(27.9,.35),(28.1,.1)],10);stab(0,gr,(-1.5,27,1.5),(-1.5,34,1.5),.07,.02,5)
+@bau
+def cf_radar():
+    # Dreht sich, Mitte ist die Achse
+    zyl(dk,0,0,-1.2,.4,.4,None,12);stab(0,grau,(-6,1,0),(6,1,0),.2,None,6);stab(0,grau,(-5.6,2.4,.7),(5.6,2.4,.7),.12,None,5)
+    huelle(0,papier,[[(x,.4+t*2.4,-.5+1.3*(t-.3)**2+.02*x*x) for t in(0,.25,.5,.75,1)]+[(x,.4+t*2.4,-.35+1.3*(t-.3)**2+.02*x*x) for t in(1,.75,.5,.25,0)] for x in(-6,-3,0,3,6)],False)
+    for x in(-5,-2.5,2.5,5):stab(0,dk,(x,1,0),(x,2.6,.5),.08,None,4)
+def rumpfschiff(L,B0,T,H_,m,mu,bug=.42):
+    # Schiffsrumpf, Bug bei -z. y 0 ist die Wasserlinie
+    def br(t):return B0/2*min(1,(max(0,t)/bug)**.62)*(1-.10*max(0,(t-.8)/.2)) if t<1 else B0/2*.9
+    N=16;K=[(-T,.35),(-T*.4,.82),(0,.92),(.35,.93),(H_,1)]
+    def ring(t):
+        z=-L/2+L*t;b=max(.05,br(t));sh=.9*(1-t)**3*1.6
+        return [(-b*k,y+(sh if y==H_ else 0),z+(1-t)**6*(H_-y)*.5) for y,k in reversed(K)]+[(b*k,y+(sh if y==H_ else 0),z+(1-t)**6*(H_-y)*.5) for y,k in K]
+    R_=[ring(i/N) for i in range(N+1)]
+    huelle(0,m,R_,False)
+    huelle(0,mu,[[(x*1.012,y,z) for x,y,z in r if y<=.0] for r in R_],False)
+    return br
+@bau
+def cf_faehre():
+    # Die stumme Fähre. 36 lang, 10 breit, Deck bei 3
+    br=rumpfschiff(36,10,2.6,2.9,schw,wein)
+    N=14
+    huelle(0,deck,[[(-br(i/N)*.97,y,-18+36*i/N) for y in(2.95,3.06)]+[(br(i/N)*.97,y,-18+36*i/N) for y in(3.06,2.95)] for i in range(1,N+1)],False)
+    for s in(-1,1):
+        P=[(s*br(i/20)*.98,5.0+1.2*(1-i/20)**3,-18+36*i/20) for i in range(1,21)]
+        # Lücke für den Steg nur zum Kai hin
+        for Q in((P[:12],P[15:]) if s>0 else (P,)):
+            rohr(0,papier,Q,.12,6);rohr(0,papier,[(x,y-1,z) for x,y,z in Q],.07,5)
+            for x,y,z in Q[::2]:stab(0,papier,(x,2.9,z),(x,y,z),.09,None,5)
+    # Aufbau mit Brücke
+    quader(0,papier,-3.4,3.4,3,9.2,-12.4,-3.2,.25);quader(0,wein,-3.45,3.45,3,4.1,-12.45,-3.15,.2);quader(0,schw,-3.5,3.5,6.6,8.4,-12.5,-5.2,.1)
+    for x in(-2.4,-.8,.8,2.4):quader(0,glasd,x-.7,x+.7,6.75,8.25,-12.56,-12.48,.05)
+    quader(0,papier,-3.8,3.8,9.2,9.6,-12.9,-2.8,.12);zyl(wein,0,-4.6,9.6,13,1.2,1.1,18);zyl(schw,0,-4.6,12.4,13.4,1.24,1.2,18)
+    stab(0,gr,(0,9.6,-10),(0,17,-10),.12,.06,6);stab(0,gr,(-2,14,-10),(2,14,-10),.06,None,4);dreh(warm,0,-10,[(17,.1),(17.2,.3),(17.7,.1)],8)
+    for s,m in((-1,rot),(1,gruen)):quader(0,m,s*3.75-.15,s*3.75+.15,8.4,8.9,-11.4,-10.6,.05)
+    quader(0,dk,-.9,.9,3.05,6.6,-3.2,-3.12,.02);quader(0,warm,-.35,.35,5.2,6.1,-3.13,-3.06,.02)
+    # Achterdeck: Dach, sieben Haken, sieben Westen, die letzte ist schwarz
+    for x in(-3.6,3.6):
+        for z in(2.4,14.4):stab(0,papier,(x,3,z),(x,9,z),.14,None,6)
+    huelle(0,pet,[[(-4.2,9,z),(0,9.7,z),(4.2,9,z),(4.2,9.15,z),(0,9.85,z),(-4.2,9.15,z)] for z in(1.6,15.2)],False);leuchte(0,8.9,8.4,7,'z')
+    stab(0,dk,(-3.6,7.8,2.4),(-3.6,7.8,14.4),.09,None,5)
+    for i in range(7):
+        z=3.2+i*1.75;m=orange if i<6 else schw;stab(0,dk,(-3.6,7.8,z),(-3.3,7.3,z),.05,None,4)
+        kissen(m,-3.65,-3.05,5.1,7.3,z-.62,z+.62,.2);quader(0,papier if i<6 else rot,-3.03,-3.0,6.2,6.5,z-.5,z+.5,0)
+    for z in(.6,12.4):quader(0,deck,.8,3.2,4.3,4.6,z-1.4,z+1.4,.08);quader(0,deck,3.0,3.25,4.6,6.2,z-1.4,z+1.4,.06);[stab(0,dk,(2,3,z+q),(2,4.3,z+q),.12,None,5) for q in(-1,1)]
+    for a,z in((pi/2,-7.5),(-pi/2,-7.5)):txt(wein,'STILLE',(-3.47 if a>0 else 3.47,5.4,z),1.5,a)
+    reif(0,orange,(3.5,5.4,-4.4),.8,.8,.2,'x',18,6)
+    for s in(-1,1):rohr(0,gum,[(s*4.2,3.2,16),(s*5.6,2.6,16.6),(s*8,3.9,17.2)],.1,5)
+@bau
+def cf_patrouille():
+    # Boot der Küstenwache, 26 lang, 7 breit
+    br=rumpfschiff(26,7,1.8,2.4,grau,schw,.5);N=12
+    huelle(0,grau2,[[(-br(i/N)*.97,y,-13+26*i/N) for y in(2.4,2.55)]+[(br(i/N)*.97,y,-13+26*i/N) for y in(2.55,2.4)] for i in range(1,N+1)],False)
+    huelle(0,grau,[[(-2.4,2.5,z0),(2.4,2.5,z0),(2.0,y1,z1),(-2.0,y1,z1)] for z0,z1,y1 in((-4.2,-3.0,5.4),(4.4,4.2,5.4))],False)
+    huelle(0,grau,[[(x*k,y,z) for x,z in((-2.0,za),(2.0,za),(2.0,zb),(-2.0,zb))] for y,k,za,zb in((5.3,1,-2.6,2.6),(7.6,.86,-1.7,2.4))],False)
+    huelle(0,glasd,[[(x*k,y,z) for x,z in((-2.02,za),(2.02,za),(2.02,zb),(-2.02,zb))] for y,k,za,zb in((5.9,.985,-2.42,1.8),(7.1,.92,-1.95,1.7))],False)
+    stab(0,grau2,(0,7.6,1),(0,11.4,1.4),.2,.1,6);stab(0,grau2,(-1.5,9.6,1.2),(1.5,9.6,1.2),.07,None,4);quader(0,papier,-1.3,1.3,10.0,10.4,.9,1.4,.05);dreh(cy,0,-.6,[(7.6,.35),(8.2,.3),(8.3,.1)],10)
+    dreh(grau2,0,-7,[(2.5,1.3),(3.3,1.2),(3.9,.7),(4.1,.1)],14);stab(0,dk,(0,3.6,-7.6),(0,4.2,-11.2),.16,.12,8)
+    for s in(-1,1):
+        stab(0,grau2,(s*1.6,3.1,7),(s*1.6,3.1,11),.42,None,10);P=[(s*br(i/14)*.95,3.9,-13+26*i/14) for i in range(2,14)];rohr(0,hell,P,.05,4);[stab(0,hell,(x,2.5,z),(x,y,z),.05,None,4) for x,y,z in P[::2]]
+        txt(papier,'KW 07',(s*3.33,1.35,3.2),1.4,pi/2 if s<0 else -pi/2)
+@bau
+def cf_geschuetz():
+    # Küstengeschütz, Rohr nach -z
+    dreh(beton,0,0,[(0,3.7),(.8,3.7),(.9,3.3),(1.0,.1)],24);dreh(grau2,0,0,[(1,3.0),(1.5,3.0),(1.6,2.7)],24)
+    huelle(0,grau,[[(-2.5*k,y,zb),(-2.5*k,y,za*.5),(-1.4*k,y,za),(1.4*k,y,za),(2.5*k,y,za*.5),(2.5*k,y,zb)] for y,k,za,zb in((1.6,1,-3.2,2.7),(4.4,.86,-2.2,2.5),(4.9,.6,-1.4,2.0))],False)
+    stab(0,grau2,(0,3.3,-2.4),(0,3.9,-5.4),.62,.5,14);stab(0,grau,(0,3.9,-5.4),(0,5.5,-13.4),.36,.28,14);stab(0,grau2,(0,5.4,-12.9),(0,5.66,-14.2),.46,.46,12)
+    quader(0,schw,-.8,.8,3.6,4.0,-2.75,-2.4,.03);quader(0,dk,-1,1,1.9,4,2.55,2.75,.05);txt(papier,'FERRUM IV',(-2.32,3.1,.6),.62,pi/2)
+    for i in range(3):stab(0,ku,(2.9+i*.2,1.35+i*.55,1-.2*i),(2.9+i*.2,1.35+i*.55,3.2-.2*i),.26,None,10)
+def container(m,name):
+    quader(0,m,-5.9,5.9,.25,4.85,-2.42,2.42,0)
+    for i in range(20):
+        x=-5.5+i*.58
+        for s in(-1,1):quader(0,m,x-.14,x+.14,.5,4.6,s*2.5-.09,s*2.5+.09,0)
+    for x in(-5.95,5.95):
+        for s in(-1,1):quader(0,m,x-.18,x+.18,0,5.05,s*2.45-.18,s*2.45+.18,0)
+        for y in(.18,4.88):quader(0,m,x-.15,x+.15,y-.18,y+.18,-2.45,2.45,0)
+    for s in(-1,1):
+        for y in(.18,4.88):quader(0,m,-5.95,5.95,y-.16,y+.16,s*2.48-.14,s*2.48+.14,0)
+        quader(0,papier,-2.6,2.6,2.0,3.5,s*2.63-.02,s*2.63+.02,0);txt(schw,name,(0,2.75,s*2.66),.95,0 if s<0 else pi)
+    for z in(-1.6,-.6,.6,1.6):stab(0,hell,(6.0,.5,z),(6.0,4.6,z),.07,None,5)
+@bau
+def cf_container1():container(rost,'KAI 9')
+@bau
+def cf_container2():container(pet,'NR. 714')
+@bau
+def cf_kante():
+    # Kaikante mit Reling und Reifen, 11.75 lang, außen ist -z. Der Bordstein umschließt die Voxelreihe
+    quader(0,beton2,-5.87,5.87,-.02,1.08,-.55,.55,.06)
+    for x in(-5.2,-1.7,1.7,5.2):stab(0,warn if x in(-5.2,5.2) else gr,(x,1,0),(x,3.4,0),.13,None,6)
+    for y in(2.1,3.2):rohr(0,papier,[(-5.8+i*.725,y-.12*(1-((i%5)/2.0-1)**2 if i%5<5 else 0),0) for i in range(17)],.06,5)
+    for x in(-3.6,.2,4):reif(0,gum,(x,-1.6,-.95),1.05,1.05,.36,'z',18,8);stab(0,gum,(x,-.6,-.9),(x,.4,-.6),.06,None,4)
+@bau
+def cf_laterne():
+    zyl(grau2,0,0,0,9.5,.22,.15,8);quader(0,beton,-.7,.7,0,.6,-.7,.7,.06);rohr(0,grau2,[(0,9.3,0),(0,10.2,-.4),(0,10.4,-1.6),(0,10.2,-2.4)],.13,6)
+    dreh(dk,0,-2.4,[(10.4,.15),(10.0,.75),(9.8,.8)],14);dreh(natr,0,-2.4,[(9.85,.6),(9.55,.5),(9.4,.15)],12);quader(0,papier,-.5,.5,4.4,5.7,-.3,-.24,.02)
+@bau
+def cf_pumpe():
+    # Dieselpumpe und Fässer
+    quader(0,wein,-1.1,1.1,0,5,-.8,.8,.18);quader(0,papier,-.85,.85,3.1,4.6,-.86,-.78,.05);txt(schw,'DIESEL',(0,4.2,-.89),.42);txt(schw,'KEIN WORT',(0,3.5,-.89),.27);dreh(papier,0,0,[(5,.25),(5.3,.8),(6.3,.8),(6.6,.25)],16)
+    rohr(0,gum,[(1.1,3.4,0),(1.9,3.0,-.2),(1.8,1.0,-.4),(1.3,1.4,-.5),(1.15,2.6,-.4)],.1,6)
+    for x,z,m in((-3.2,.2,rost),(-4.9,.5,pet),(-4.0,-1.3,rost)):
+        dreh(m,x,z,[(0,.8),(.9,.8),(.95,.87),(1.05,.8),(1.8,.8),(1.85,.87),(1.95,.8),(2.8,.8),(2.82,.1)],16)
+    stab(0,oliv,(-6.6,.8,-1.2),(-6.6,.8,1.5),.8,None,16)
+@bau
+def cf_boje():
+    dreh(wein,0,0,[(-1.5,.6),(-.6,1.6),(.6,1.6),(.9,1.2),(1,.2)],16)
+    for k in range(4):a=k*pi/2;stab(0,wein,(1.0*cos(a),.9,1.0*sin(a)),(.3*cos(a),4.6,.3*sin(a)),.1,None,5)
+    dreh(dk,0,0,[(4.5,.5),(4.7,.5)],10);dreh(rot,0,0,[(4.7,.35),(5.3,.35),(5.5,.1)],10)
+@bau
+def cf_poller():
+    dreh(dk,0,0,[(0,1.0),(.2,1.0),(.3,.55),(1.4,.5),(1.6,.85),(2.0,.85),(2.15,.3)],14);rohr(0,papier,[(.6*cos(q*.7),.6+q*.05,.6*sin(q*.7)) for q in range(19)],.11,5)
 arg=sys.argv[sys.argv.index('--')+1:];blend='blend' in arg;arg=[a for a in arg if a!='blend']
 for TYP in(list(B) if arg==['alle'] else arg):
     neu(TYP);B[TYP]();bpy.context.view_layer.update();print('==',TYP)

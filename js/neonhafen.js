@@ -138,21 +138,23 @@ const NH_LICHT=[
  [1277.6,37.5,1499.5,24,[2.0,1.4,.35],.8,[1280,36,1499]],[1274,29,1488.8,30,[2.4,1.3,.5],1,[1273,24,1490]],[1274,32.4,1506,24,[1.9,.85,.34],.8,null],[1260,42.5,1528,30,[.25,.75,1.1],.6,null],
  [1259.5,27.6,1513,17,[1.1,.3,.55],0,[1259,25,1514]],[1258.4,27.2,1520,15,[1.2,.72,.36],0,null],[1262.6,27.4,1498.2,19,[1.45,.92,.48],0,[1262,32,1498]],[1288,29,1515.5,20,[.62,1.05,1.0],0,null],[1287.6,28.5,1497,19,[1.15,.75,.5],0,null]];
 // Drei Orte teilen sich Licht, Dunst und Stimmung: Neonhafen, Gläserne Wüste, Helios (js/orte-neu.js). Es wirkt immer nur der nächste
-let NHO=NH;const nhOrte=()=>[NH,GW,HL];
+let NHO=NH;const nhOrte=()=>[NH,GW,HL,CF];
+// Wo zwei Orte ineinander übergehen, blenden Lampen und Dunst an der Grenze aus. rein ist dort 0
+let nhRein=1,nhDunstF=NH.dunst;
 function nhSicht(p,r){for(let i=0;i<24;i+=4)if(planes[i]*p[0]+planes[i+1]*p[1]+planes[i+2]*p[2]+planes[i+3]<-r*Math.hypot(planes[i],planes[i+1],planes[i+2]))return false;return true}
 const nhAn=l=>l[7]?l[7]():1;
 function nhLampen(q){
   const o=NHO;if(o.k<.02||q>=8)return q;
   const L=[];for(const l of o.licht0)if(!l[6]||V[idx(...l[6])])L.push([Math.hypot(l[0]-cx0,l[1]-cy0,l[2]-cz0),l]);
   L.sort((a,b)=>a[0]-b[0]);const frei=8-q,grenze=L[frei]?L[frei][0]:1e9;
-  for(const[d,l]of L.slice(0,frei)){const k=o.k*nhAn(l)*clamp((grenze-d)/7,0,1);plA.set([l[0],l[1],l[2],l[3]],q*4);pcA.set(l[4].map(c=>c*k),q*3);q++}
+  for(const[d,l]of L.slice(0,frei)){const k=o.k*nhRein*nhAn(l)*clamp((grenze-d)/7,0,1);plA.set([l[0],l[1],l[2],l[3]],q*4);pcA.set(l[4].map(c=>c*k),q*3);q++}
   return q}
 function nhDunst(P){
   const u=P.u,o=NHO;if(!u.uNh)return;let n=0;
   if(o.k>.02&&!GF.an)for(const l of o.licht0){if(!l[5]||n>7||l[6]&&!V[idx(...l[6])])continue;
     const t=performance.now()*.001,f=l[0]===1270.4&&l[2]===1511.5?(Math.sin(t*37)*Math.sin(t*1.7)>.93?.45:1):1;
     NH.licht.set([l[0],l[1],l[2],l[5]*f*nhAn(l)],n*4);NH.farbe.set(l[4],n*3);n++}
-  gl.uniform4f(u.uNh,o.hof,0,n?o.k:0,n);if(u.uNf)gl.uniform4f(u.uNf,...o.dunst);if(n){gl.uniform4fv(u.uNp,NH.licht);gl.uniform3fv(u.uNc,NH.farbe)}
+  gl.uniform4f(u.uNh,o.hof*nhRein,0,n?o.k:0,n);if(u.uNf)gl.uniform4f(u.uNf,...nhDunstF);if(n){gl.uniform4fv(u.uNp,NH.licht);gl.uniform3fv(u.uNc,NH.farbe)}
 }
 NH.licht0=NH_LICHT;
 /* Stimmung am Ort. Der Übergang hängt am Abstand, die Tageszeit der Welt bleibt unberührt */
@@ -160,7 +162,10 @@ MOODS.neon={h:[.23,.13,.27],z:[.03,.04,.115],s:[.32,.30,.50],a:[.075,.065,.10],b
 function nhStimmung(m){
   const aus=KRYO.in||GF.an||moodTo==='asche';NHO=NH;
   for(const o of nhOrte()){o.k=aus?0:1-sstep(o.r0,o.r1,Math.hypot(pl.x-o.x,pl.z-o.z));if(o.k>NHO.k)NHO=o}
-  const K=NHO.k*(NHO.staerke||1);if(K<.004)return m;const o={},n=MOODS[NHO.mood];
+  let S=0,z=0;for(const o of nhOrte()){S+=o.k;if(o!==NHO)z=Math.max(z,o.k)}nhRein=sstep(0,.3,NHO.k-z);
+  if(S>0)nhDunstF=[0,1,2,3].map(i=>nhOrte().reduce((a,o)=>a+o.dunst[i]*o.k,0)/S);
+  const K=NHO.k*(NHO.staerke||1);if(K<.004)return m;const o={},n={},M=nhOrte().filter(a=>a.k>0).map(a=>[MOODS[a.mood],a.k/S]);
+  for(const k in m)if(k!=='d')n[k]=Array.isArray(m[k])?m[k].map((v,i)=>M.reduce((s,[a,w])=>s+a[k][i]*w,0)):M.reduce((s,[a,w])=>s+a[k]*w,0);
   for(const k in m)o[k]=k==='d'?m.d:Array.isArray(m[k])?m[k].map((v,i)=>v+(n[k][i]-v)*K):m[k]+(n[k]-m[k])*K;return o}
 function nhStep(dt){
   orteStep(dt);

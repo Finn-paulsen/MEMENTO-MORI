@@ -91,23 +91,10 @@ function vsPfand(){
 }
 
 function vsCosta(){
-  const y=WL+4;
-  // Der bestehende Kai setzt sich bis zum Ponton fort. Der Frachter im Süden bleibt frei.
-  box(1067,y-4,1535,1116,y-1,1572,RUSSB);
-  box(1068,y-1,1536,1121,y-1,1571,PLANK);
-  for(const z of [1536,1571])box(1068,y,z,1114,y+1,z,STEEL);
-  for(const x of [1069,1091])for(const z of [1538,1559])box(x,y,z,x+1,y+11,z+1,STEEL);
-  box(1068,y+12,1537,1094,y+12,1562,RUSSB);
-  box(1068,y+11,1562,1094,y+11,1562,NEON);
-  vsSchild(1081,y+10,1562.08,'COSTA FERRUM   /   KAI 9',21,1);
-  box(1073,y,1541,1089,y+7,1542,ROST);
+  const y=WL+4;cfBau(); // js/orte-neu.js
   vsStation('funk','Peilsender',1077,y,1544,()=>vsKurs('still'),1);
   vsStation('koeder','Falschmeldung',1087,y,1544,()=>vsKurs('umweg'),1);
   vsStation('lotse','Frachtbrief',1106,y,1550,vsBrief,1);
-  box(1100,y,1540,1101,y+25,1541,STEEL);
-  for(let j=0;j<4;j++)box(1096,y+14+j*3,1540,1105,y+14+j*3,1541,RUSSB);
-  for(let j=0;j<3;j++)box(1100,y+3+j,1542,1101,y+3+j,1542,NEON);
-  for(const x of [1072,1082,1092])box(x,y,1566,x+4,y+3,1569,CRATE);
 }
 function vsKurs(w){
   const d=vsD();if(!d.kai)return say('Frachtbrief aus der Klinik fehlt.',3);
@@ -327,10 +314,6 @@ function vsBild(){
       const ok=d.code||[0,2,1].indexOf(i)<(d.spiegel||0);
       cube(1255.5+i*5,23.1,1489.62,1.1,.14,.1,QT,ok?[.23,.99,.67]:[.96,.28,.48],.8);
     }
-  }
-  if(nah(1100,1550,145)){
-    const a=d.kurs==='still'||V[idx(1100,26,1542)]!==NEON?0:t*.9;
-    for(const k of [-1,1])cube(1101+3*k*Math.cos(a),49,1541-3*k*Math.sin(a),6,.46,1.3,qy(a),[.79,.74,.57]);
   }
   if(nah(1786,772,120)){
     for(let j=0;j<20;j++){
