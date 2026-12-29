@@ -1,6 +1,6 @@
 """Offline-Nachvertonung der bestehenden Dialogbanken. Aufruf siehe docs/WESTFLUEGEL.md."""
 from pathlib import Path
-import base64, json, re, sys, hashlib, subprocess, logging
+import base64, json, os, re, sys, hashlib, subprocess, logging
 from concurrent.futures import ThreadPoolExecutor
 import onnxruntime as ort
 from piper_tts import PiperVoice, SynthesisConfig
@@ -57,7 +57,8 @@ def render(item):
         dest.write_bytes(data)
     return key,base64.b64encode(dest.read_bytes()).decode()
 with ThreadPoolExecutor(max_workers=2) as pool:
-    for file in ['kommentar-ton','stimmen-bunker','stimmen-kalt','stimmen-rat','stimmen-elf','stimmen-funk','stimmen-rede']:
+    for file in ['kommentar-ton','stimmen-bunker','stimmen-kalt','stimmen-rat','stimmen-elf','stimmen-funk','stimmen-rede','stimmen-tal']:
+        if os.environ.get('NUR',file)!=file:continue # NUR=stimmen-tal vertont nur diese Bank
         p=js/(file+'.js')
         a='const ICH_TON=' if file=='kommentar-ton' else 'Object.assign(SPR.ton,'
         b=';' if file=='kommentar-ton' else ');'

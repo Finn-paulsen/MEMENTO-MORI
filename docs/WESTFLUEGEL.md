@@ -56,3 +56,5 @@ Am Nordende von UG 1 öffnet der Dienstausweis das Magazin. Alternativ den westl
 Für die dritte Kernentscheidung die Übergabeliste im Magazin lesen. In Speicher 03 das Band und danach die zweite Spur abrufen. Den Hinweis in Kapsel 19 lesen, Kryo B stabilisieren und die Turbinenreserve aktivieren. Noch einmal Speicher 03 aufrufen und am Kern zweimal bestätigen. Das Drohnenlabor kann die Vorwahl vor der Bestätigung ändern. Im Inselbetrieb ist die Turbinenreserve dauerhaft für die Kapseln gesperrt.
 
 Das Außenschott über dem Förderkorb hat einen Druckhebel. Nach zwei Verriegelungen startet die vorhandene Türfahrt. Die Außensteuerung bleibt unverändert.
+
+Mit der Umgebungsvariable NUR=stimmen-tal wird nur die Bank für Eden, Unterstadt, Thorn und die Posten neu erzeugt.

@@ -254,6 +254,36 @@
       "thorsten",
       0.93,
       0.94
+    ],
+    "ed_vater": [
+      "thorsten",
+      0.95,
+      0.92
+    ],
+    "ed_ines": [
+      "eva_k",
+      1.02,
+      0.93
+    ],
+    "ed_tomas": [
+      "thorsten",
+      0.94,
+      0.88
+    ],
+    "us_vier": [
+      "kerstin",
+      1.05,
+      0.96
+    ],
+    "us_neun": [
+      "karlsson",
+      0.94,
+      0.86
+    ],
+    "us_elf": [
+      "karlsson",
+      1.05,
+      0.97
     ]
   },
   "zeilen": {
@@ -2771,6 +2801,412 @@
         "wraith",
         "nah",
         "Wieder festen Boden unter den Füßen."
+      ]
+    },
+    "stimmen-tal": {
+      "jule|Mach die Tür zu. Auf dem Kanal haben sie eben vor dir gewarnt. WRAITH ist wach, sagen sie. Jetzt zählt da einer die Wachen durch.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Deiner. Er steht seit hundert Jahren im Grundbuch, bezahlt im Voraus. Meine Mutter hat ihn gefegt, jetzt fege ich. Nie ist jemand gekommen. Und dann brennt letzte Nacht im Fenster Licht.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Auf der Quittung steht nur ein Titel. Director. Frag im Dorf den Pfarrer, der hebt alles auf.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Deine Pistole. Sie lag in der Blechdose unter der Diele, geölt und eingewickelt. Auf dem Zettel steht: Für den, der mein Gesicht trägt. Das bist dann wohl du.": [
+        "jule",
+        "nah"
+      ],
+      "anselm|Im Kirchenbuch gibt es ein Bild. Sieben Menschen vor dieser Kapelle, hundertfünfzehn Jahre alt. Sechs Namen stehen darunter. Der siebte hat Ihre Augen.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Da steht nur Hollow. Das ist kein Name, das ist ein Zustand. Was du daraus machst, liegt bei dir.": [
+        "anselm",
+        "nah"
+      ],
+      "kant|Ein Haus muss weg: das alte Kontor an der Ostseite. Der Nachbar darf nichts merken. Bezahlt wird Sauberkeit, nicht Tempo. Lass dir Zeit.": [
+        "kant",
+        "nah"
+      ],
+      "thees|Bitte. Ich habe Familie. Ich habe nur gestempelt, was Thorn mir hingelegt hat. Ein Totenschein, eine Unterschrift. Der Schein ist jedes Jahr neu gekommen, seit hundert Jahren, immer derselbe Tote. Du.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Sechs Unterschriften, jedes Jahr dieselben. Malach, Cross, Voss, Rane, Ward, Kane. Ich dachte, das sei eine Kanzlei.": [
+        "thees",
+        "nah"
+      ],
+      "hinnerk|Dem hat keiner einen Namen gegeben. Er ist bei deinem Hof herumgelaufen, seit dort Licht brennt. Ich glaube, er wartet auf jemanden.": [
+        "hinnerk",
+        "nah"
+      ],
+      "krahl|Jeder hier hat Angst vor Ihnen. Die Sieben haben mir das Tal verpachtet, unter einer Bedingung: Der Berg bleibt zu. Und jetzt stehen Sie hier.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Weil es im Vertrag steht. Wenn Sie aufwachen, endet die Pacht. Das Tal, die Häuser, das Licht in den Häusern. Ich habe achthundert Leute, die am Freitag Lohn wollen.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|… Zeigen Sie mir die Unterschriften. Sechs. Und der siebte Platz … Das ist Ihre Handschrift. Sie haben mich eingestellt. Um auf Sie aufzupassen.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Seit das erste Licht blau ist, hebt im Obelisken keiner mehr ab. Sie lassen mich das hier allein auslöffeln. Was wollen Sie jetzt von mir?": [
+        "krahl",
+        "nah"
+      ],
+      "bv_k12|Bitte nicht bewegen. Ich höre Ihre Stimme, aber Ihre Akte sagt, Sie sind seit 115 Jahren tot.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Ich weiß nur meinen Namen nicht mehr. Die Anlage nennt mich Potenzial. Das klingt wie eine Drohung.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Die Anzeige wird rot, wenn Sie näher kommen. Vielleicht ist das keine Warnung für mich.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Dann lassen Sie mich nicht allein. Nicht wieder.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Die Entscheidung ist getroffen. Die Anlage erinnert sich besser als ich.": [
+        "veyr",
+        "nah"
+      ],
+      "ed_vater|Setz dich nicht, da sitzt schon jemand. Ich komme nur gerade nicht auf den Namen.": [
+        "ed_vater",
+        "nah"
+      ],
+      "ed_ines|Ich habe etwas abgegeben und dafür Brot bekommen. Was es war? Dann hätte ich es ja noch.": [
+        "ed_ines",
+        "nah"
+      ],
+      "ed_tomas|Sechs Gräber hat der Hirte bestellt. Gestorben ist keiner. Ich grabe, ich frage nicht.": [
+        "ed_tomas",
+        "nah"
+      ],
+      "us_vier|Vier. So stand es auf der Kapsel, also heiße ich so. Einen Eimer am Tag haben wir. Für alle.": [
+        "us_vier",
+        "nah"
+      ],
+      "us_neun|Die Zettel an der Koje sind Namen, die mir gefallen. Einer davon könnte meiner sein.": [
+        "us_neun",
+        "nah"
+      ],
+      "us_elf|Ich passe auf die Kapseln auf. In der dritten von links liegt eine Frau. Ich glaube, ich bin wegen ihr hier.": [
+        "us_elf",
+        "nah"
+      ],
+      "hirte|So hat mich seit hundert Jahren niemand genannt. Du hast mir das Tal geschenkt, damit ich schweige. Ich habe geschwiegen. Frag Cross, was sie dafür bekommen hat.": [
+        "hirte",
+        "nah"
+      ],
+      "zero|Leise. Cross ist tot, das steht in den Büchern. Ich habe dein Gedächtnis nicht gestohlen. Du hast es eingezahlt.": [
+        "zero",
+        "nah"
+      ],
+      "lotse|Eine Stimme auf einem Band. Mein Vater hat ihn noch fluchen hören. Seitdem sagt er jeden Morgen denselben Satz: Nichts landet ohne meine Erlaubnis.": [
+        "lotse",
+        "nah"
+      ],
+      "lio|Kann sein. Ich habe ihn weggegeben, zusammen mit eurem. Sag dem, der oben auf dem Stuhl sitzt, es tut mir nicht leid. … Ach so. Du bist das.": [
+        "lio",
+        "nah"
+      ],
+      "archivar|Ein Titel. Wer auf dem Stuhl sitzt, heißt so. Der letzte ist vor hundertfünfzehn Jahren aufgestanden und hat sich schlafen gelegt.": [
+        "archivar",
+        "nah"
+      ],
+      "ed_vater|Emil. Mein Sohn heißt Emil. Ich habe ihn selbst zum Hirten gebracht.": [
+        "ed_vater",
+        "nah"
+      ],
+      "ed_ines|Meine Tochter war vier. Seit heute früh weiß ich das wieder. Frag mich morgen, ob ich dir danke.": [
+        "ed_ines",
+        "nah"
+      ],
+      "ed_tomas|Ich habe sie wieder zugeschüttet. Auf einem Schild stand mein Name.": [
+        "ed_tomas",
+        "nah"
+      ],
+      "ed_vater|Guten Morgen. Es geht uns gut. Drei Teller? Wir waren doch immer nur zwei.": [
+        "ed_vater",
+        "nah"
+      ],
+      "ed_ines|Guten Morgen. Es geht uns gut. Es geht uns allen gut.": [
+        "ed_ines",
+        "nah"
+      ],
+      "ed_tomas|Guten Morgen. Es geht uns gut. Welche Gräber?": [
+        "ed_tomas",
+        "nah"
+      ],
+      "ed_vater|Heute fliegt keiner. Ich habe den Koffer ausgepackt. Es lag ein Kinderschuh darin.": [
+        "ed_vater",
+        "nah"
+      ],
+      "ed_ines|Nimm dir Suppe. Wir sind sechs mehr als gedacht.": [
+        "ed_ines",
+        "nah"
+      ],
+      "ed_tomas|Sechs Löcher, alle wieder zu. Das war die beste Arbeit meines Lebens.": [
+        "ed_tomas",
+        "nah"
+      ],
+      "us_vier|Hörst du das? Das ist Wasser. Ich habe mir das Gesicht gewaschen und gewartet, ob ich es kenne.": [
+        "us_vier",
+        "nah"
+      ],
+      "us_neun|Ich habe mich im Becken gesehen. Ich bin älter, als ich dachte.": [
+        "us_neun",
+        "nah"
+      ],
+      "us_elf|Du hast das Wasser genommen. Ich verstehe es. Ich bleibe trotzdem hier stehen.": [
+        "us_elf",
+        "nah"
+      ],
+      "us_vier|Jetzt sind alle wach, und alle haben Durst. Ich sage nicht, dass es falsch war.": [
+        "us_vier",
+        "nah"
+      ],
+      "us_neun|Meine Koje ist weg. Da liegt jetzt einer und schläft. Richtig schläft, meine ich.": [
+        "us_neun",
+        "nah"
+      ],
+      "us_elf|Sie ist aufgewacht. Sie hat mich angesehen und gefragt, wer ich bin. Ich wusste es auch nicht.": [
+        "us_elf",
+        "nah"
+      ],
+      "us_vier|Wasser für alle, und alle sind da, um es zu trinken. Ich muss mehr Becher finden.": [
+        "us_vier",
+        "nah"
+      ],
+      "us_neun|Ich habe mir einen Namen ausgesucht. Ich sage ihn dir, wenn ich mich daran gewöhnt habe.": [
+        "us_neun",
+        "nah"
+      ],
+      "us_elf|Sie ist wach. Wir haben ausgemacht, uns heute einfach neu kennenzulernen.": [
+        "us_elf",
+        "nah"
+      ],
+      "b0|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b0",
+        "nah"
+      ],
+      "b1|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b1",
+        "nah"
+      ],
+      "b2|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b2",
+        "nah"
+      ],
+      "b3|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b3",
+        "nah"
+      ],
+      "b4|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b4",
+        "nah"
+      ],
+      "b5|Ich weiß wieder, wie meine Großmutter hieß. Und was ich ihr angetan habe. Danke. Glaube ich.": [
+        "b5",
+        "nah"
+      ],
+      "|Der Hebel war hundert Jahre nicht bewegt. … Ölen Sie ihn wenigstens.": [
+        "krahl",
+        "funk"
+      ],
+      "|In meinem Vertrag steht ein einziger Satz. Der Berg bleibt zu. … Bringen Sie ihn zurück ins Bett.": [
+        "krahl",
+        "funk"
+      ],
+      "|Er hat mit Cross gesprochen. Nehmen Sie die Wagen.": [
+        "krahl",
+        "funk"
+      ],
+      "|Voss lebt seit achtzig Jahren nur noch auf Band. Ich nicht. Lassen Sie die Drohnen steigen.": [
+        "krahl",
+        "funk"
+      ],
+      "|Wecken Sie die Nachtschicht. Und schreiben Sie auf, wie viele wiederkommen.": [
+        "krahl",
+        "funk"
+      ],
+      "|Wissen Sie, was sie mir sagen, wenn noch ein Licht umspringt? Nichts. Sie sagen seit Wochen nichts mehr. … Alles, was fährt.": [
+        "krahl",
+        "funk"
+      ],
+      "|Der Bagger ist eine dumme Idee. Ich weiß. Kommen Sie in den neunten Stock. Ich habe die Leute weggeschickt.": [
+        "krahl",
+        "funk"
+      ],
+      "|An alle. Hier Thorn. Der Mann ist wach, und das ist in Ordnung. … Waffen runter.": [
+        "krahl",
+        "funk"
+      ],
+      "|Riedel geht nicht ans Telefon. … Dann hat er Besuch.": [
+        "krahl",
+        "funk"
+      ],
+      "|Im Steinbruch fehlen Lieferscheine. Zählen Sie auch die Schrotflinten.": [
+        "krahl",
+        "funk"
+      ],
+      "|Bei mir flackert das Licht. Das ist also Ihre Art zu klopfen.": [
+        "krahl",
+        "funk"
+      ],
+      "|Alle Wagen, alle Wagen. Er ist auf der Straße.": [
+        "wache3",
+        "funk"
+      ],
+      "|Und wenn du wiederkommst?": [
+        "lio",
+        "nah"
+      ],
+      "|Dann sag mir nicht, wer ich war.": [
+        "lio",
+        "nah"
+      ],
+      "|Ablösung ist unterwegs. Nerven Sie nicht.": [
+        "wache2",
+        "funk"
+      ],
+      "|Losung?": [
+        "wache2",
+        "funk"
+      ],
+      "|Hallo? Losung!": [
+        "wache2",
+        "funk"
+      ],
+      "|Regenpfeifer, verstanden. Drei Mann zum Kühllager.": [
+        "wache2",
+        "funk"
+      ],
+      "|Losung.": [
+        "wache4",
+        "nah"
+      ],
+      "|Danke. Am Telefon fragt Rahn auch jedes Mal.": [
+        "wache4",
+        "nah"
+      ],
+      "|Im Ernst? Wir stehen hier seit vier Stunden.": [
+        "wache1",
+        "nah"
+      ],
+      "|… Regenpfeifer.": [
+        "wache1",
+        "nah"
+      ],
+      "|Befehl von Nullsieben. Der Kai wird geräumt.": [
+        "bahn",
+        "laut"
+      ],
+      "|Da wohnen Leute.": [
+        "lotse",
+        "nah"
+      ],
+      "|Versuch zwölf. Wenn du das hörst, hast du es wieder vergessen.": [
+        "wraith",
+        "band"
+      ],
+      "|Father Malach. Evelyn Cross. Marcus Voss. Viktor Rane. Helena Ward. Elias Kane. Sechs, denen ich vertraut habe.": [
+        "wraith",
+        "band"
+      ],
+      "|Jeder von ihnen hat ein Stück meiner Erinnerung als Pfand. Ich habe es ihnen selbst gegeben. Hol es dir nicht zurück.": [
+        "wraith",
+        "band"
+      ],
+      "|Patient 07-A. Sie gehören ins Bett.": [
+        "anlage",
+        "laut"
+      ],
+      "|Gute … Besse … rung.": [
+        "anlage",
+        "laut"
+      ],
+      "|STIMME ERKANNT. WILLKOMMEN ZURÜCK, DIREKTOR.": [
+        "anlage",
+        "laut"
+      ],
+      "|STIMMABGLEICH. … SUBJEKT 07-A HAT KEINE STIMME. ZUGANG VERWEIGERT.": [
+        "anlage",
+        "laut"
+      ],
+      "|Sie wurde gelöscht. Auf deinen eigenen Wunsch. Die Sicherung liegt in Speicher 03, ganz unten im Westflügel.": [
+        "anlage",
+        "nah"
+      ],
+      "|Ich habe die Westtür geöffnet. Sie ist direkt neben deiner Kapsel.": [
+        "anlage",
+        "nah"
+      ],
+      "|Kontakt. Das ist Nullsieben.": [
+        "wache1",
+        "funk"
+      ],
+      "|WRAITH ist hier. Keiner geht allein!": [
+        "wache3",
+        "funk"
+      ],
+      "|Sollen die Sieben ihn selbst holen!": [
+        "wache3",
+        "funk"
+      ],
+      "|Der steht auf der Totenliste. Seit gestern!": [
+        "wache2",
+        "funk"
+      ],
+      "|Meldet den Sieben, wir verlieren Leute!": [
+        "wache2",
+        "funk"
+      ],
+      "|Der Hof am Hang bleibt stehen, so steht es im Vertrag. Wenn dort Licht brennt, lauft.": [
+        "krahl",
+        "band"
+      ],
+      "|Sechs haben den Pachtvertrag unterschrieben. Der siebte Platz ist leer. Ich habe gefragt, warum. Man hat aufgelegt.": [
+        "krahl",
+        "band"
+      ],
+      "|Ward hat mir den Ofen geschenkt … für Stahl, den keiner sieht. Er ging nach Helios. Alles geht nach Helios.": [
+        "krahl",
+        "band"
+      ],
+      "|Jeden Donnerstag ein Wagen für Voss, Westkai. Ich habe nie gefragt, was darin war.": [
+        "krahl",
+        "band"
+      ],
+      "|Ich lese nur vor, was vom Obelisken kommt. Seit hundert Jahren dieselbe Handschrift. Sie sieht aus wie deine.": [
+        "stimme",
+        "radio"
+      ],
+      "|Subjekt 07-A verbleibt in der Anlage.": [
+        "bahn",
+        "laut"
+      ],
+      "|Förderkorb fährt abwärts. … Hände weg vom Gitter.": [
+        "bahn",
+        "laut"
+      ],
+      "|WRAITH. Subject 07-A lebt.": [
+        "wraith",
+        "band"
+      ],
+      "|Das Protokoll kannte diesen Namen nicht.": [
+        "wraith",
+        "band"
       ]
     }
   }
