@@ -1,0 +1,2647 @@
+{
+  "rollen": {
+    "anlage": [
+      "kerstin",
+      0.88,
+      1.02
+    ],
+    "wraith": [
+      "emo",
+      0.96,
+      0.98
+    ],
+    "veyr": [
+      "karlsson",
+      0.95,
+      0.94
+    ],
+    "jule": [
+      "ramona",
+      1.02,
+      1.02
+    ],
+    "kap_ilse": [
+      "eva_k",
+      1.0,
+      0.92
+    ],
+    "voss": [
+      "eva_k",
+      0.98,
+      0.97
+    ],
+    "krahl": [
+      "thorsten",
+      0.95,
+      0.96
+    ],
+    "bruder": [
+      "karlsson",
+      1.03,
+      1
+    ],
+    "mara": [
+      "kerstin",
+      0.97,
+      0.94
+    ],
+    "bahn": [
+      "kerstin",
+      1.0,
+      0.93
+    ],
+    "wache3": [
+      "thorsten",
+      0.84,
+      1.0
+    ],
+    "wache1": [
+      "thorsten",
+      1,
+      1.01
+    ],
+    "wache4": [
+      "kerstin",
+      0.94,
+      1.08
+    ],
+    "wache2": [
+      "karlsson",
+      1,
+      1.06
+    ],
+    "b1": [
+      "ramona",
+      0.96,
+      1.0
+    ],
+    "b4": [
+      "karlsson",
+      1.18,
+      1.12
+    ],
+    "b0": [
+      "thorsten",
+      1.0,
+      0.98
+    ],
+    "laut": [
+      "kerstin",
+      1.0,
+      0.96
+    ],
+    "geist": [
+      "thorsten",
+      0.8,
+      0.8
+    ],
+    "kap_leser": [
+      "thorsten",
+      0.9,
+      0.84
+    ],
+    "kapitaen": [
+      "karlsson",
+      0.94,
+      0.9
+    ],
+    "olga": [
+      "eva_k",
+      1.08,
+      1.14
+    ],
+    "jette": [
+      "ramona",
+      0.88,
+      1.05
+    ],
+    "azubi": [
+      "karlsson",
+      1.2,
+      1.18
+    ],
+    "nacht": [
+      "thorsten",
+      0.78,
+      1.04
+    ],
+    "stimme": [
+      "thorsten",
+      0.98,
+      0.97
+    ],
+    "koenigin": [
+      "kerstin",
+      0.8,
+      0.92
+    ],
+    "kind": [
+      "ramona",
+      1.07,
+      1.04
+    ],
+    "hinnerk": [
+      "thorsten",
+      0.76,
+      0.9
+    ],
+    "anselm": [
+      "thorsten",
+      0.86,
+      0.86
+    ],
+    "w_behn": [
+      "karlsson",
+      1.06,
+      1.04
+    ],
+    "kant": [
+      "karlsson",
+      0.96,
+      1.04
+    ],
+    "w_ilse": [
+      "eva_k",
+      1.0,
+      0.92
+    ],
+    "kap_behn": [
+      "karlsson",
+      1.06,
+      1.08
+    ],
+    "schalterin": [
+      "ramona",
+      1.04,
+      0.98
+    ],
+    "mechaniker": [
+      "ramona",
+      1.04,
+      1.12
+    ],
+    "nachttor": [
+      "thorsten",
+      0.78,
+      1.02
+    ],
+    "thees": [
+      "karlsson",
+      1.13,
+      1.1
+    ],
+    "b2": [
+      "thorsten",
+      0.88,
+      1.02
+    ],
+    "b3": [
+      "kerstin",
+      0.84,
+      0.84
+    ],
+    "b5": [
+      "eva_k",
+      1.05,
+      1.04
+    ],
+    "sch0": [
+      "eva_k",
+      1.08,
+      1.06
+    ],
+    "sch1": [
+      "thorsten",
+      1.02,
+      1.08
+    ],
+    "erster": [
+      "thorsten",
+      0.7,
+      0.8
+    ],
+    "kurier": [
+      "karlsson",
+      1.12,
+      1.1
+    ]
+  },
+  "zeilen": {
+    "stimmen-bunker": {
+      "|NOTSTROMVERSORGUNG AKTIVIERT.": [
+        "anlage",
+        "laut"
+      ],
+      "|SICHERHEITSPROTOKOLL 07 REAKTIVIERT.": [
+        "anlage",
+        "laut"
+      ],
+      "|NICHT AUTORISIERTE BIOLOGISCHE EINHEIT ERKANNT.": [
+        "anlage",
+        "laut"
+      ],
+      "|WACHEINHEIT 07-D OHNE STROM. STROMKREIS SICHERHEIT ERFORDERLICH.": [
+        "anlage",
+        "laut"
+      ],
+      "|PROTOKOLL 07 AUSGESETZT. TITAN-GATE FREIGEGEBEN.": [
+        "anlage",
+        "laut"
+      ],
+      "|WACHEINHEIT 07-D VERWEIGERT DEN BEFEHL.": [
+        "anlage",
+        "laut"
+      ],
+      "|SICHERHEITSALARM. SUBJEKT 07-A, BLEIBEN SIE STEHEN.": [
+        "anlage",
+        "laut"
+      ],
+      "|KONTAKT VERLOREN. DIE SUCHE WIRD FORTGESETZT.": [
+        "anlage",
+        "laut"
+      ],
+      "|WACHEINHEIT 07-D AUSGEFALLEN. DER VORFALL WIRD IHRER AKTE HINZUGEFÜGT.": [
+        "anlage",
+        "laut"
+      ],
+      "|WARTUNG ANGEFORDERT DURCH: SABLE. … WILLKOMMEN ZURÜCK, SABLE.": [
+        "anlage",
+        "laut"
+      ],
+      "|SUBJEKT 07-A WURDE AN SEINEN PLATZ ZURÜCKGEBRACHT.": [
+        "anlage",
+        "laut"
+      ],
+      "|SUBJEKT 07-A VERLÄSST DIE ANLAGE. … BITTE BLEIBEN SIE.": [
+        "anlage",
+        "laut"
+      ],
+      "|SICHERHEITSSYSTEM VERSORGT. WACHEINHEIT 07-D STARTET.": [
+        "anlage",
+        "laut"
+      ],
+      "|KÜHLDRUCK FÄLLT. STRANG AM KÜHLVERTEILER SCHLIESSEN.": [
+        "anlage",
+        "laut"
+      ],
+      "|Wenn du das hier siehst, hat die Kryostase funktioniert.": [
+        "wraith",
+        "band"
+      ],
+      "|Du erinnerst dich wahrscheinlich an nichts.": [
+        "wraith",
+        "band"
+      ],
+      "|Das war der Plan.": [
+        "wraith",
+        "band"
+      ],
+      "|Hör mir genau zu. Was immer sie dir über den Schwarzen Tag erzählen, glaub es nicht einfach.": [
+        "wraith",
+        "band"
+      ],
+      "|Und wenn du jemanden namens Veyr findest …": [
+        "wraith",
+        "band"
+      ],
+      "|… dann frag ihn, warum wir die anderen zurückgelassen haben.": [
+        "wraith",
+        "band"
+      ],
+      "|Es tut mir leid.": [
+        "wraith",
+        "band"
+      ],
+      "bv_k12|Es wird wärmer. Danke. Jetzt weiß ich auch wieder, wie ich heiße. Veyr. Adrian Veyr.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Die Kapseln, ja. Und den Verstand, der auf sie aufpasst. Er ist älter geworden als wir alle. Glauben Sie ihm nicht jedes Wort.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Die Anweisung trägt meinen Namen. Das heißt nicht, dass sie von mir kam. Der Hebel für Protokoll 07 hängt im Sicherheitsraum.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Fragen Sie mich das, wenn Glas und Eis nicht mehr zwischen uns sind.": [
+        "veyr",
+        "nah"
+      ],
+      "bv_k12|Ich kannte jemanden, der so aussah. Er hat nie so lange gezögert, bevor er etwas fragt.": [
+        "veyr",
+        "nah"
+      ],
+      "|Ich habe die Tür selbst versiegelt. Nicht wegen der Waffen. Wegen der Liste im Schrank.": [
+        "wraith",
+        "band"
+      ],
+      "|Die Stimme hier ist meine. Aber ich liege noch in Kapsel zwölf. Wer von uns darf entscheiden?": [
+        "veyr",
+        "band"
+      ],
+      "|Auftrag bestätigt. Bewusstsein sichern. Körper nachrangig.": [
+        "anlage",
+        "laut"
+      ]
+    },
+    "stimmen-elf": {
+      "jule|Dein Bruder hat mir die Spule in die Hand gedrückt. Die war noch warm. Dann hat er gefragt, ob man bei so einem Ding auch die eigene Stimme löschen kann.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Hör auf den Anfang. Erst kommt die Uhr vom Werk. Dann elf Minuten lang nur dieses Ticken. … Ich hab an der Stelle beinahe drübergespielt.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Weil ich das Geräusch kenne. So klingt ein Relais, das Strom kriegt und trotzdem nicht anzieht. Irgendwer hat es festgehalten.": [
+        "jule",
+        "nah"
+      ],
+      "kap_ilse|Vor dem Eis? … Auf Station hab ich damals einen Jungen beatmet. Mit der Hand. Als das Licht wiederkam, hat er mir in den Finger gebissen. Ich hatte noch nie so gern Schmerzen.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "voss|Ich hatte die Frühschicht. Auf meinem Stuhl saß noch der Mann von der Nacht. Elf Minuten, hat er gesagt. Immer wieder. Dann hat er mir den Schlüssel gegeben.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Die Klinik hing am selben Notstrom wie die Pumpen von Schacht vier. Der Diesel schaffte nur eins von beiden. Im Buch steht, unten sei schon keiner mehr gewesen.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Mein Vater hat seine Grubenlampe nie zurückgegeben. Jeden Monat kam eine Mahnung. … Nach der dritten hab ich die Lampe bezahlt.": [
+        "voss",
+        "nah"
+      ],
+      "krahl|Elf Minuten. … Wissen Sie, wie oft man in elf Minuten den Hörer abheben kann?": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Der Arzt hat mir den Hörer ans Bett eines Kindes gehalten. Ich habe die Pumpen abschalten lassen. Als unten das Wasser kam, hatte das Kind wieder Luft.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Paul. … Mein kleiner Bruder. Er war der Steiger. Er hat die Männer noch mal durchgezählt. Dann bat er mich, Mutter zu sagen, er sei gleich da.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Im Bericht stand, der Schacht sei leer gewesen. Mit meiner Unterschrift. Sonst hätten die Witwen erfahren, dass sie Anspruch auf eine Rente hatten.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Ja. Ich hätte die Renten zahlen können. … Sie möchten, dass ich jetzt wieder von dem Kind anfange. Diesmal lasse ich es.": [
+        "krahl",
+        "nah"
+      ],
+      "bruder|Der Seitenschneider liegt noch in meiner Jacke. … Soll ich die Jacke holen? Oder soll ich gehen?": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Du hast die Aufnahme vom Steinbruch gehört? … Ich hab an dem Tag zwei Kisten besorgt. Eine für deine Bücher. Eine für das Geschirr. Ich dachte wirklich, ich helfe dir beim Umzug.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ilse lebt? … Sie hat mir gezeigt, welche Leitung zu dir führt. Ich hab ihr versprochen, ich hol sie als Erste raus. Dann kamen die Wachen.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ich hab unterschrieben. Sie wollten dich fortbringen. Auf dem Papier stand Umsiedlung. Ich hätte auch unterschrieben, wenn da Gefängnis gestanden hätte.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Weißt du noch, wie du nachts die Stiefel vor meiner Tür ausgezogen hast? Damit ich nicht wach werde. … Ich lag schon wach. Ich hab immer gezählt, mit wie vielen Schritten du zurückkommst.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Im Archiv fand ich die Aufnahme. Im Buch stand, der Schacht war leer. Auf dem Band rief einer nach seiner Mutter. Und dann sah ich deine Karte. … Kapsel eins. Leer.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ich hab den Seitenschneider zweimal angesetzt. Beim ersten Mal bin ich wieder raus. … Das wollte ich dir eigentlich nie erzählen.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Am Ende vom Band sag ich, wer ich bin und wo ich das Original gefunden hab. Ohne den Satz heißt es wieder, die Aufnahme sei gefälscht. Mit ihm wissen sie, wo sie mich finden.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Wenn du es sendest, lass mich den Satz zu Ende sagen. Ich hab lang genug für andere unterschrieben.": [
+        "bruder",
+        "nah"
+      ],
+      "jule|Der Sender ist warm. Ich kann die ganze Spule laufen lassen. Oder ich halte vor der letzten Stimme an. Dein Bruder hat da seine Aussage draufgesprochen.": [
+        "jule",
+        "nah"
+      ],
+      "voss|Die Werksleitung ist frei. Am Ende gibt dein Bruder sich als Zeuge zu erkennen. Soll ich die Spule vorher anhalten?": [
+        "voss",
+        "nah"
+      ],
+      "jule|Läuft. … Siehst du den Zeiger? Der schlägt sogar aus, wenn dein Bruder vor dem ersten Wort Luft holt.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Ich hab vor seinem Atemzug gestoppt. Jetzt ruft einer aus der Siedlung an. Er will wissen, wer das Band gefunden hat.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Gut. Ich wickel es zurück. … Und wenn Frau Voss morgen wieder hier steht, erklärst du es ihr.": [
+        "jule",
+        "nah"
+      ],
+      "voss|Jetzt haben sie einen Zeugen. Ich nehme das Schichtbuch mit aufs Amt. Diesmal warte ich, bis mir einer den Empfang quittiert.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Sein Name ist raus. Ich verstehe das. Aber meinen muss ich jetzt ganz allein unter den Antrag setzen.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Dann machen Sie die Tür hinter sich zu. Ich möchte das Band noch einmal hören. Allein.": [
+        "voss",
+        "nah"
+      ],
+      "bruder|Eben war eine Frau hier. Ich dachte, jetzt holen sie mich. Sie wollte nur wissen, ob ihr Mann auf dem Band was gesagt hat. Wir haben es dreimal angehört.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Du hast mich rausgeschnitten. Früher hast du für mich die Tür zugemacht, wenn es laut wurde. … Ich bin inzwischen groß.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ich hab die ganze Nacht am Radio gesessen. Irgendwann kam der Wetterbericht. Da wusste ich, du hast dich entschieden.": [
+        "bruder",
+        "nah"
+      ],
+      "mara|Dein Bruder hat im Radio gesagt, wer er ist. Hier hat meine Mutter ihren in die Unterseite vom Tisch geritzt. Hilfst du mir, ihn umzudrehen?": [
+        "mara",
+        "nah"
+      ],
+      "mara|Bei euch hört das Band mitten im Atemzug auf. Ich kenne das. Bei uns im Dorf fehlen auf einmal siebzehn Hausnummern.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Frau Voss hat mich gefragt, wie lange man warten muss, bis einer redet. Ich hab ihr einen Stuhl hingestellt.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Da. Lene. Vier Buchstaben. … Wenn du von Hollenbach erzählst, fang mit denen an.": [
+        "mara",
+        "nah"
+      ],
+      "jule|Ich hab gesehen, wie du mit den Leuten umgehst. Deshalb liegt die Spule noch hier.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Leg erst die Hand vom Griff. … Gut. Jetzt können wir reden.": [
+        "jule",
+        "nah"
+      ],
+      "|Schacht vier an die Warte. Wir sind noch unten. Hört ihr uns?": [
+        "bahn",
+        "band"
+      ],
+      "|Paul, bleib dran. Ich hol deinen Bruder.": [
+        "wache3",
+        "band"
+      ],
+      "|Ich bin der Bruder des Mannes aus Kapsel eins. Ich hab das Band im Archiv gefunden. Meine Unterschrift steht im Ausleihbuch.": [
+        "bruder",
+        "band"
+      ],
+      "|Du hast die ganze Nacht das Licht angelassen.": [
+        "jule",
+        "nah"
+      ],
+      "|Wenn ich es ausmache, höre ich wieder das Relais.": [
+        "bruder",
+        "nah"
+      ],
+      "|Dann lass es an. Ich setz Kaffee auf.": [
+        "jule",
+        "nah"
+      ]
+    },
+    "stimmen-funk": {
+      "|Da steht einer. Nein. Da STAND einer.": [
+        "wache1",
+        "funk"
+      ],
+      "|Nur einer. … Zentrale, habt ihr mich gehört? ER ist hier.": [
+        "wache4",
+        "funk"
+      ],
+      "|Licht an! Macht das verdammte Licht an!": [
+        "wache3",
+        "funk"
+      ],
+      "|Der schwarze Mann. Das ist Baba Jaga.": [
+        "wache2",
+        "funk"
+      ],
+      "|Mann am Boden!": [
+        "wache1",
+        "funk"
+      ],
+      "|Er hat Marek erwischt!": [
+        "wache3",
+        "funk"
+      ],
+      "|Wie viele sind das da draußen?": [
+        "wache3",
+        "funk"
+      ],
+      "|Einer.": [
+        "wache2",
+        "funk"
+      ],
+      "|Dafür werde ich nicht bezahlt!": [
+        "wache4",
+        "funk"
+      ],
+      "|Du kannst Thorn selber sagen, warum ich gehe.": [
+        "wache1",
+        "funk"
+      ],
+      "|Ich hab Kinder! Die glauben an dich!": [
+        "wache4",
+        "funk"
+      ],
+      "|Ich war in Hollenbach. Nicht noch mal!": [
+        "wache3",
+        "funk"
+      ],
+      "|Meine Oma hatte recht!": [
+        "wache4",
+        "funk"
+      ],
+      "|Posten vier, melden. … Posten vier?": [
+        "wache2",
+        "funk"
+      ],
+      "|Wer hat das Licht ausgemacht?": [
+        "wache1",
+        "funk"
+      ],
+      "|Zählt noch mal durch. Da fehlt einer.": [
+        "wache1",
+        "funk"
+      ],
+      "|Kanal drei ist still. Schon länger.": [
+        "wache3",
+        "funk"
+      ],
+      "|Er verbrennt uns!": [
+        "wache2",
+        "funk"
+      ],
+      "|Feuer! Raus hier!": [
+        "wache4",
+        "funk"
+      ],
+      "|Kontakt. Eine Person. Kein Name.": [
+        "wache1",
+        "funk"
+      ],
+      "|Ziel bestätigt. Kein Funk von ihm. Nie.": [
+        "wache3",
+        "funk"
+      ],
+      "|Da ist er. Ruhig bleiben. Alle klingen ruhig.": [
+        "wache4",
+        "funk"
+      ],
+      "|Einer weniger. Kragen drei ist dunkel.": [
+        "wache2",
+        "funk"
+      ],
+      "|Nicht hinsehen. Weiter.": [
+        "wache3",
+        "funk"
+      ],
+      "|Kragen vier antwortet nicht.": [
+        "wache1",
+        "funk"
+      ],
+      "|Wir sind doch die Nachtschicht. Wieso ist es so dunkel?": [
+        "wache4",
+        "funk"
+      ],
+      "|Der Kragen lässt mich nicht weg. Er lässt mich nicht weg!": [
+        "wache4",
+        "funk"
+      ],
+      "|Steht in unserem Vertrag etwas von ihm?": [
+        "wache1",
+        "funk"
+      ],
+      "|Das war nur Blech. Davon habe ich mehr als Sie Nächte.": [
+        "krahl",
+        "funk"
+      ],
+      "|Sie machen das mit Absicht. Ich habe Leute, die das zählen.": [
+        "krahl",
+        "funk"
+      ],
+      "|Wissen Sie, was ein Plakat kostet? Nein. Sie wissen ja nicht einmal, was ein Haus kostet.": [
+        "krahl",
+        "funk"
+      ],
+      "|Lassen Sie eins hängen. Nur eins.": [
+        "krahl",
+        "funk"
+      ],
+      "|Der Bildhauer hat zwei Jahre gebraucht. Sie hatten wohl gerade nichts vor.": [
+        "krahl",
+        "funk"
+      ],
+      "|Hier spricht Direktor Th…": [
+        "krahl",
+        "laut"
+      ],
+      "|Das ist keiner von uns!": [
+        "wache2",
+        "funk"
+      ],
+      "|Danke. Das hat länger gedauert als nötig.": [
+        "bruder",
+        "nah"
+      ],
+      "|Ich habe einmal weggesehen, als jemand Häuser angezündet hat. Ein zweites Mal nicht.": [
+        "bruder",
+        "nah"
+      ],
+      "|Weg hier!": [
+        "b1",
+        "nah"
+      ],
+      "|Da kommt was runter!": [
+        "b4",
+        "nah"
+      ],
+      "|Hast du das gefilmt?": [
+        "b0",
+        "nah"
+      ],
+      "|Nicht schon wieder!": [
+        "b1",
+        "nah"
+      ],
+      "|Da haben Leute gewohnt!": [
+        "bruder",
+        "nah"
+      ],
+      "|Thorn hat unter jedem Haus Ladungen. Die Leute wissen es nicht.": [
+        "wache2",
+        "funk"
+      ],
+      "|Warum läuft in der ganzen Stadt Musik? Und warum regnet es drinnen?": [
+        "wache2",
+        "funk"
+      ],
+      "|Das war die Westseite! Wer hat das freigegeben?": [
+        "wache4",
+        "funk"
+      ],
+      "|Der Fahrstuhl! Er hält nicht mehr an!": [
+        "wache3",
+        "funk"
+      ],
+      "|Alle Laternen auf einmal!": [
+        "wache4",
+        "funk"
+      ],
+      "|Er sprengt die ganze Stadt …": [
+        "wache1",
+        "funk"
+      ],
+      "|Rampe drei startet! Wer hat Rampe drei gestartet?": [
+        "wache4",
+        "funk"
+      ],
+      "|Er hat den Damm aufgemacht. ER HAT DEN DAMM AUFGEMACHT!": [
+        "wache4",
+        "funk"
+      ],
+      "|Noch einmal, und das Dach ist weg.": [
+        "krahl",
+        "laut"
+      ],
+      "|Die Leitung ist tot. Da ist nichts mehr, was man noch drücken könnte.": [
+        "wache4",
+        "funk"
+      ],
+      "|… Das Dach. Das Dach zählt runter.": [
+        "wache3",
+        "funk"
+      ],
+      "|Da ist das Signal! Holt euch das Werk zurück!": [
+        "wache1",
+        "funk"
+      ],
+      "|Der Damm! DER DAMM IST GEBROCHEN!": [
+        "wache3",
+        "funk"
+      ],
+      "|Notablass offen! Alle Mann auf die Dächer!": [
+        "laut",
+        "laut"
+      ],
+      "|Wasser im Maschinenhaus! Die Diesel saufen ab!": [
+        "wache3",
+        "funk"
+      ],
+      "|Wer ist in meiner Kabine? … RAUS DA!": [
+        "wache2",
+        "funk"
+      ],
+      "|Antrieb eins ist weg!": [
+        "wache3",
+        "funk"
+      ],
+      "|Wir verlieren Kette zwei!": [
+        "wache3",
+        "funk"
+      ],
+      "|Der fährt nur noch auf einem Bein!": [
+        "wache4",
+        "funk"
+      ],
+      "|Das war der letzte Motor …": [
+        "wache2",
+        "funk"
+      ],
+      "|Letzter Aufruf für alle Sicherheitskräfte. Bitte zur Kantine.": [
+        "laut",
+        "laut"
+      ],
+      "|Tower an alle. Leck am Tanklager. Sofort hin.": [
+        "laut",
+        "laut"
+      ],
+      "|Hydraulik ausgefallen. Bitte keine hastigen Bewegungen.": [
+        "bahn",
+        "laut"
+      ],
+      "|Tragfläche beschädigt. Bitte sehen Sie jetzt nicht aus dem Fenster.": [
+        "bahn",
+        "laut"
+      ],
+      "|Beide Triebwerke ausgefallen. Vielen Dank, dass Sie mit Thorn Air geflogen sind.": [
+        "bahn",
+        "laut"
+      ],
+      "|Triebwerk links ausgefallen.": [
+        "bahn",
+        "laut"
+      ],
+      "|Triebwerk rechts ausgefallen.": [
+        "bahn",
+        "laut"
+      ],
+      "|Die Tragfläche brennt. Bitte bewahren Sie Haltung.": [
+        "bahn",
+        "laut"
+      ],
+      "|Wir durchfliegen leichte Turbulenzen. Bitte bleiben Sie angeschnallt.": [
+        "bahn",
+        "laut"
+      ],
+      "|Kabinendruck fällt. Masken aufsetzen. Rauchen einstellen.": [
+        "bahn",
+        "laut"
+      ],
+      "|Guten Morgen. Hier spricht Direktor Thorn. Sie dachten doch nicht, dass ich dafür einen Körper brauche.": [
+        "geist",
+        "geist"
+      ],
+      "|Ich habe Ihnen beim Schießen zugehört. Sie atmen vorher aus. Immer.": [
+        "geist",
+        "geist"
+      ],
+      "|Die drei, die Sie da suchen, habe ich bezahlt. Suchen Sie ruhig. Ich habe die Quittungen.": [
+        "geist",
+        "geist"
+      ],
+      "|Alle fragen, wann ich schlafe. Fragen Sie doch mal, wann ich aufgewacht bin.": [
+        "geist",
+        "geist"
+      ],
+      "|Es ist sehr aufgeräumt hier drin. Keine Hände. Keine Angst. Nur Strom.": [
+        "geist",
+        "geist"
+      ],
+      "|Das war das Jahr einundsechzig. Das brauche ich noch.": [
+        "geist",
+        "geist"
+      ],
+      "|Hören Sie auf. Ich weiß nicht mehr, wie meine Frau hieß.": [
+        "geist",
+        "geist"
+      ],
+      "|Licht … an. Licht. Das Wort weiß ich noch.": [
+        "geist",
+        "geist"
+      ],
+      "|Guten Morgen. Guten Morgen. Guten …": [
+        "geist",
+        "geist"
+      ],
+      "|Sie haben mir gerade die Heizung wieder angestellt. Das war nicht als Einladung gedacht.": [
+        "geist",
+        "geist"
+      ],
+      "|Ihnen ist kalt? Ich habe die Heizung abgestellt. Mir macht das nichts. Mir macht gar nichts mehr etwas.": [
+        "geist",
+        "geist"
+      ],
+      "|Hier liest der Vorleser. Heute: Der Mann, der zweimal aufwachte. Das Ende habe ich umgeschrieben. Er gewinnt.": [
+        "kap_leser",
+        "radio"
+      ],
+      "|Ich hab ihnen gesagt, sie sollen die Lichter anmachen.": [
+        "bruder",
+        "nah"
+      ],
+      "|Deine Kapsel, das war ich. Ich hab das Kabel durchgeschnitten. Und dann bin ich gerannt.": [
+        "bruder",
+        "nah"
+      ],
+      "|Thorn sitzt ganz oben, 9. Stock. Im Tresor liegt der Vertrag mit deiner gefälschten Unterschrift.": [
+        "wache2",
+        "funk"
+      ],
+      "|Der Steinbruch meldet sich nicht mehr. Wer ist da draußen?": [
+        "wache3",
+        "funk"
+      ],
+      "|Bringt den Bruder in die Zentrale. 5. Stock. Niemand kommt da hoch.": [
+        "wache3",
+        "funk"
+      ],
+      "|Sie haben beide Ausgänge dicht.": [
+        "bruder",
+        "nah"
+      ],
+      "|Vater hat immer gesagt: Ein Haus steht, solange einer zurückkommt.": [
+        "bruder",
+        "nah"
+      ],
+      "|Handgepäck": [
+        "wache2",
+        "funk"
+      ],
+      "|Der mit der Bordkarte! ER sitzt auf Platz vierzehn!": [
+        "wache1",
+        "funk"
+      ],
+      "|Hier spricht Ihr Kapitän. Es fliegt sich viel ruhiger, seit Sie der Chef sind.": [
+        "kapitaen",
+        "laut"
+      ],
+      "|Hier spricht Ihr Kapitän. Flug eins nach Übersee, Rückflug nicht vorgesehen. Bitte anschnallen.": [
+        "kapitaen",
+        "laut"
+      ],
+      "|Das war nicht Thorn. Nur einer, der seinen Mantel trägt.": [
+        "wache1",
+        "funk"
+      ],
+      "|Der hatte nicht einmal eine Waffe!": [
+        "bruder",
+        "nah"
+      ],
+      "|Er hatte die Hände oben.": [
+        "bruder",
+        "nah"
+      ],
+      "|Warum sind meine Füße da oben?": [
+        "wache2",
+        "funk"
+      ],
+      "|Der Stab ist zurück im Becken. Mit Schwung!": [
+        "olga",
+        "funk"
+      ],
+      "|Ich hänge gerade den nächsten an.": [
+        "jette",
+        "funk"
+      ],
+      "|In den Himmel stelle ich nichts.": [
+        "jette",
+        "funk"
+      ],
+      "|Kopf weg.": [
+        "jette",
+        "funk"
+      ],
+      "|Wasser im Generator! Alles aus!": [
+        "olga",
+        "funk"
+      ],
+      "|Die Pumpen saufen ab!": [
+        "olga",
+        "funk"
+      ],
+      "|Entschuldigung! Falscher Hebel! Ich fange gerade erst an!": [
+        "azubi",
+        "funk"
+      ],
+      "|Der Kern ist durch. Gott steh uns bei.": [
+        "olga",
+        "funk"
+      ],
+      "|Kapsel eins hat keinen Strom. Wieso hat Kapsel eins keinen Strom?": [
+        "wache2",
+        "funk"
+      ],
+      "|Die Anzeige sagt, Kapsel eins ist leer. Sag mir, dass die Anzeige kaputt ist.": [
+        "wache3",
+        "funk"
+      ],
+      "|Im Kühlraum ist Licht. Geh du. – Ich war letztes Mal dran.": [
+        "wache1",
+        "funk"
+      ],
+      "|Das Tor geht auf. Hat hier jemand Thorn erwartet?": [
+        "wache2",
+        "funk"
+      ],
+      "|An alle Posten. Er ist draußen. Ich wiederhole nicht, wer.": [
+        "laut",
+        "laut"
+      ],
+      "|Gut. Das war richtig.": [
+        "bruder",
+        "nah"
+      ],
+      "|Danke. Danke! Ich war nie hier.": [
+        "wache2",
+        "nah"
+      ],
+      "|Ich geb dir Deckung!": [
+        "bruder",
+        "nah"
+      ],
+      "|Ich bleib dicht bei dir.": [
+        "bruder",
+        "nah"
+      ],
+      "|Mach ich.": [
+        "bruder",
+        "nah"
+      ],
+      "|Ich warte hier.": [
+        "bruder",
+        "nah"
+      ],
+      "|Bin unterwegs.": [
+        "bruder",
+        "nah"
+      ],
+      "|Die Stromgelder sind da. Vierzig Mark.": [
+        "voss",
+        "funk"
+      ],
+      "|Tower, hier Fracht drei. Sehe die Lichter. Seltsam, die Bahn glitzert.": [
+        "wache2",
+        "funk"
+      ],
+      "|Tower, hier Fracht drei. Sehe die Bahn. Kommen rein.": [
+        "wache1",
+        "funk"
+      ],
+      "|Wer hat den Bären rausgelassen?!": [
+        "wache4",
+        "funk"
+      ],
+      "|Dienststelle vier antwortet nicht. Dienststelle vier ist jetzt ein Loch.": [
+        "nacht",
+        "nacht"
+      ],
+      "|Die Tür klemmt. Drück mal. – Ich drück doch. – Dann drück ruhiger.": [
+        "nacht",
+        "nacht"
+      ],
+      "|Er ist ab. Der Kragen ist ab. Hört ihr das? So klinge ich in echt!": [
+        "wache2",
+        "funk"
+      ],
+      "|Wieso piept das? Wieso piept das bei allen?": [
+        "nacht",
+        "nacht"
+      ],
+      "|Hier Dienststelle vier. Der Werkschutz ist gekauft. Feuer frei auf alles in Grau.": [
+        "nacht",
+        "nacht"
+      ],
+      "|Zentrale, die Schwarzen schießen auf uns! – Dann schießt zurück!": [
+        "wache1",
+        "funk"
+      ],
+      "|Dienststelle vier. Alles ruhig. Alle klingen gleich.": [
+        "nacht",
+        "nacht"
+      ],
+      "|Das Rad! DAS RAD!": [
+        "wache4",
+        "funk"
+      ],
+      "|Hier Thorn. Alle Mann nach Hause. Bezahlt wird morgen.": [
+        "krahl",
+        "laut"
+      ],
+      "|In der ganzen Stadt ist das Licht weg!": [
+        "wache4",
+        "funk"
+      ],
+      "|Wer hat da oben die Musik angemacht?": [
+        "wache1",
+        "funk"
+      ],
+      "|Licht ist weg! Ich seh nichts!": [
+        "wache1",
+        "funk"
+      ],
+      "|An alle: sofort auf den Platz vor der Zentrale!": [
+        "laut",
+        "laut"
+      ],
+      "|Wachschicht ans Kesselhaus!": [
+        "laut",
+        "laut"
+      ],
+      "|Am Zahlenfeld hat sich einer dreimal vertippt. Sieh mal nach.": [
+        "wache2",
+        "funk"
+      ],
+      "|Wer hat den Deckel aufgemacht? Wer ist da unten?!": [
+        "wache1",
+        "funk"
+      ],
+      "|Spürt ihr das? Unter uns. Es kommt näher.": [
+        "wache2",
+        "funk"
+      ],
+      "|Du bist es. Du bist es wirklich.": [
+        "wache1",
+        "nah"
+      ],
+      "|Die Brücken gehen auf. Wer sitzt da im Truck?": [
+        "wache1",
+        "funk"
+      ],
+      "|Er hat die Sprengkiste. Macht die Tore am Turm zu! – Die sind zu. – Dann macht sie dicker!": [
+        "wache1",
+        "funk"
+      ],
+      "|Die Stadtsperre ist weg. Wer hat das befohlen? Hallo?": [
+        "wache3",
+        "funk"
+      ],
+      "|Grenztore offen. Der geht jetzt überallhin.": [
+        "wache2",
+        "funk"
+      ],
+      "|Er kommt. Macht die Lichter an.": [
+        "bruder",
+        "funk"
+      ],
+      "|Was brummt da unter …": [
+        "wache4",
+        "funk"
+      ],
+      "|Brennt das Haus ab, wenn er nicht drin ist. Wenn er drin ist, lauft.": [
+        "krahl",
+        "band"
+      ],
+      "|Der Bruder hat unterschrieben. Er denkt, es geht um eine Umsiedlung. Lasst ihn das denken.": [
+        "wache3",
+        "band"
+      ],
+      "|Winter siebenundachtzig. Zwölf Mann in der Mühle, alle am Funk. Er hat sie durchzählen lassen, bis keiner mehr antwortete. Am Morgen war Hollenbach weg. Und so einer wohnt jetzt neben meinem Sägewerk.": [
+        "krahl",
+        "band"
+      ],
+      "|Mein Name steht auf dem Turm. Aber im Vertrag steht Pächter. Pächter!": [
+        "krahl",
+        "band"
+      ],
+      "|Im Keller ist ein Schalter ohne Beschriftung. Der Strom geht auf den Berg. Fragen Sie nicht.": [
+        "voss",
+        "band"
+      ],
+      "|Wir senden, was wir wollen. Ein Toter kann sich schlecht beschweren.": [
+        "stimme",
+        "band"
+      ],
+      "|Seine Rüstung passt mir. Sag ihm das, falls er doch noch lebt.": [
+        "koenigin",
+        "band"
+      ],
+      "|Der Zug nach Hollenbach fällt aus. Hollenbach fällt aus.": [
+        "bahn",
+        "band"
+      ],
+      "|Türen sind was für Leute mit Schlüssel!": [
+        "wache4",
+        "funk"
+      ],
+      "|Das ist MEIN Haus. Ich darf das.": [
+        "wache1",
+        "funk"
+      ],
+      "|Feuerwehr! Wasser marsch!": [
+        "wache3",
+        "funk"
+      ],
+      "|Wer verstellt hier dauernd alles?": [
+        "wache1",
+        "funk"
+      ],
+      "|So. Wieder richtig.": [
+        "wache1",
+        "funk"
+      ],
+      "|Finger weg von meinen Hebeln!": [
+        "wache1",
+        "funk"
+      ],
+      "|Du hast sie beide geholt. Dann heize ich dir jetzt ein.": [
+        "koenigin",
+        "laut"
+      ],
+      "|Der Fahrplan ist tot? Endlich Ruhe auf dem Gleis. Ich habe den Ofen für dich vorgeheizt.": [
+        "koenigin",
+        "laut"
+      ],
+      "|Im Radio rauscht es nur noch. Das warst du. Der Magnet läuft, schwarzer Mann.": [
+        "koenigin",
+        "laut"
+      ],
+      "|Der schwarze Mann! Deine Rüstung sitzt wie angegossen. Hol sie dir doch.": [
+        "koenigin",
+        "laut"
+      ],
+      "|Achtung, Gleis eins. Der schwarze Mann hat Verspätung. Wir haben inzwischen die Türen zugemauert.": [
+        "bahn",
+        "laut"
+      ],
+      "|Achtung, Gleis eins. Ein Zug fährt durch. Bitte bleiben Sie stehen.": [
+        "bahn",
+        "laut"
+      ],
+      "|Und hier, liebe Hörer, ein Märchen für Erwachsene. Es trägt einen Hammer.": [
+        "stimme",
+        "radio"
+      ],
+      "|Vorsicht an der Bahnsteigkante.": [
+        "bahn",
+        "laut"
+      ],
+      "|Dieser Zug hält nicht.": [
+        "bahn",
+        "laut"
+      ],
+      "|Nächster Halt: du.": [
+        "bahn",
+        "laut"
+      ],
+      "|Regie, Rakete ab.": [
+        "stimme",
+        "funk"
+      ],
+      "|Dein Bruder … hat nicht gewusst, dass es brennen würde. Er kam zu mir und wollte es zurücknehmen. Ich habe gelacht.": [
+        "koenigin",
+        "nah"
+      ],
+      "|Dein Bruder hat dreimal versucht, dir zu schreiben. Ich habe die Post umgeleitet.": [
+        "bahn",
+        "laut"
+      ],
+      "|Er hat hier angerufen. In der Nacht. Er wollte über den Sender sagen, dass du lebst. Ich habe Musik gespielt.": [
+        "stimme",
+        "radio"
+      ],
+      "|Neues vom schwarzen Mann.": [
+        "stimme",
+        "radio"
+      ],
+      "|Die Bevölkerung wird gebeten, das nicht nachzumachen.": [
+        "stimme",
+        "radio"
+      ],
+      "|Zeugen sprechen von Absicht.": [
+        "stimme",
+        "radio"
+      ],
+      "|Thorn Bergbau bedauert.": [
+        "stimme",
+        "radio"
+      ],
+      "|Der Täter ist offiziell ein Märchen.": [
+        "stimme",
+        "radio"
+      ],
+      "|Ich sage nur, was war.": [
+        "stimme",
+        "radio"
+      ],
+      "|Halt an. Es reicht. Es hat gereicht.": [
+        "mara",
+        "laut"
+      ],
+      "|Der hat unseren Einsatzwagen! Hinterher!": [
+        "wache2",
+        "funk"
+      ],
+      "|He! Mein Auto!": [
+        "b0",
+        "nah"
+      ],
+      "|Nehmen Sie es! Nehmen Sie es!": [
+        "b4",
+        "nah"
+      ],
+      "|Das ist nicht mal abbezahlt!": [
+        "b0",
+        "nah"
+      ],
+      "|Zentrale! Da sitzt einer im Wagen vom Chef! Alle Mann hinterher!": [
+        "wache3",
+        "funk"
+      ],
+      "|Zentrale, wir haben ihn verloren. Wiederhole: verloren.": [
+        "wache3",
+        "funk"
+      ],
+      "|Zentrale? Hier fährt keiner mehr. Schickt einen Abschlepper. Schickt fünf.": [
+        "wache2",
+        "funk"
+      ],
+      "|Wagen drei ist dran. Schneidet ihm den Weg ab!": [
+        "wache4",
+        "funk"
+      ],
+      "|Ziel markiert. Kopf runter.": [
+        "wache2",
+        "funk"
+      ],
+      "|Schnellabschaltung! Stäbe fallen!": [
+        "olga",
+        "funk"
+      ],
+      "|Hier Zentrale. Strom weg, Fahrstuhl steht. Wer hat das Werk?": [
+        "wache1",
+        "funk"
+      ],
+      "|Achtung, Anlage sofort räumen. Das ist keine Übung.": [
+        "laut",
+        "laut"
+      ],
+      "|Die Turbine! Deckung!": [
+        "olga",
+        "funk"
+      ],
+      "|Rohrbruch! Heißdampf in der Halle!": [
+        "olga",
+        "funk"
+      ],
+      "|Kern über 400 Grad! Mehr Wasser oder Stäbe runter!": [
+        "olga",
+        "funk"
+      ],
+      "|Der Kern liegt frei!": [
+        "olga",
+        "funk"
+      ],
+      "|Turbine über 4500! Die fliegt uns um die Ohren!": [
+        "olga",
+        "funk"
+      ],
+      "|2 … 4 … 0 … 6. Bitte. Mach nur das Licht nicht aus.": [
+        "wache2",
+        "nah",
+        "zwei … vier … null … sechs. Bitte! Mach nur das Licht nicht aus!"
+      ],
+      "|8 … 0 … 5 … 2. Bitte. Mach nur das Licht nicht aus.": [
+        "wache2",
+        "nah",
+        "acht … null … fünf … zwei. Bitte! Mach nur das Licht nicht aus!"
+      ],
+      "|Meine Oma hat jeden Abend ein Glas Milch vor die Tür gestellt. Für ihn.": [
+        "wache3",
+        "nah"
+      ],
+      "|Und? Hat er sie getrunken?": [
+        "wache2",
+        "nah"
+      ],
+      "|Das Glas war morgens weg. Die Tür auch.": [
+        "wache3",
+        "nah"
+      ],
+      "|Warum stehen wir eigentlich zu viert hier?": [
+        "wache3",
+        "nah"
+      ],
+      "|Weil drei nicht gereicht haben.": [
+        "wache2",
+        "nah"
+      ],
+      "|Hast du das Licht im Lager ausgemacht?": [
+        "wache1",
+        "nah"
+      ],
+      "|Ich war nie im Lager.": [
+        "wache3",
+        "nah"
+      ],
+      "|Dann mach es bitte wieder an.": [
+        "wache1",
+        "nah"
+      ],
+      "|Thorn zahlt doppelt für die Nachtschicht.": [
+        "wache3",
+        "nah"
+      ],
+      "|Der Letzte hat gesagt, er nimmt lieber halb und schläft.": [
+        "wache2",
+        "nah"
+      ],
+      "|Er klopft nicht, sagen sie.": [
+        "wache1",
+        "nah"
+      ],
+      "|Wieso sollte er klopfen? Er kommt ja nicht durch die Tür.": [
+        "wache3",
+        "nah"
+      ],
+      "|In Hollenbach standen siebzehn Häuser.": [
+        "wache3",
+        "nah"
+      ],
+      "|Und heute?": [
+        "wache2",
+        "nah"
+      ],
+      "|Heute steht da ein Schild.": [
+        "wache3",
+        "nah"
+      ],
+      "|Ich hab den Bruder gefragt, wie er so ist.": [
+        "wache1",
+        "nah"
+      ],
+      "|Und?": [
+        "wache3",
+        "nah"
+      ],
+      "|Er hat gefragt, ob die Lampe an bleiben darf.": [
+        "wache1",
+        "nah"
+      ],
+      "|Ist doch nur ein Mann mit einem Hammer.": [
+        "wache3",
+        "nah"
+      ],
+      "|Sag das noch mal lauter. Ich geh so lange da rüber.": [
+        "wache2",
+        "nah"
+      ],
+      "|Bei drei drehen wir uns um. Eins. Zwei.": [
+        "wache3",
+        "nah"
+      ],
+      "|Zähl langsamer.": [
+        "wache2",
+        "nah"
+      ],
+      "|Was macht Thorn im Bunker?": [
+        "wache3",
+        "nah"
+      ],
+      "|Er wartet, dass es hell wird.": [
+        "wache2",
+        "nah"
+      ],
+      "|Es ist Mittag.": [
+        "wache3",
+        "nah"
+      ],
+      "|Baba Jaga hat im Märchen ein Haus auf Hühnerbeinen.": [
+        "wache3",
+        "nah"
+      ],
+      "|Unserer hat gar kein Haus mehr. Das haben wir angezündet.": [
+        "wache2",
+        "nah"
+      ],
+      "|Genau das macht mir Sorgen.": [
+        "wache3",
+        "nah"
+      ],
+      "|Wenn er kommt, ergebe ich mich.": [
+        "wache1",
+        "nah"
+      ],
+      "|Und wenn er das nicht sieht?": [
+        "wache3",
+        "nah"
+      ],
+      "|Ich ergebe mich sehr laut.": [
+        "wache1",
+        "nah"
+      ],
+      "|Thorn Bergbau wünscht einen ruhigen Abend. Es gibt keinen schwarzen Mann. Bitte lassen Sie trotzdem das Licht an.": [
+        "stimme",
+        "laut"
+      ],
+      "|Eine Durchsage. Das Betreten der Bunker ist verboten. Es gibt keine Bunker.": [
+        "stimme",
+        "laut"
+      ],
+      "|Bürger, die nachts Schritte hören, bleiben im Bett. Bürger, die keine Schritte mehr hören, melden sich bitte im Rathaus.": [
+        "stimme",
+        "laut"
+      ],
+      "|Die Märchenstunde für Kinder entfällt. Der Vorleser ist verzogen.": [
+        "stimme",
+        "laut"
+      ],
+      "|Thorn Bergbau sucht Wachleute für die Nacht. Erfahrung ist nicht nötig. Es hat niemand welche.": [
+        "stimme",
+        "laut"
+      ],
+      "|Eins, zwei, drei, das Licht geht aus. Vier, fünf, sechs, er steht im Haus. Sieben, acht, er klopft nicht an. Neun und zehn, der schwarze Mann.": [
+        "kind",
+        "reim"
+      ],
+      "|Thorn hat Türen, dick wie Stein. Baba Jaga kommt doch rein.": [
+        "kind",
+        "reim"
+      ],
+      "|Guten Morgen. Hier spricht Direktor Thorn. Ihr Licht brennt, weil ich es will.": [
+        "krahl",
+        "laut"
+      ],
+      "|Direktor Thorn erinnert: Türen verriegeln, Fenster zählen, Kinder zählen.": [
+        "krahl",
+        "laut"
+      ],
+      "|Es gibt ihn nicht. Wer ihn sieht, meldet sich bitte trotzdem.": [
+        "krahl",
+        "laut"
+      ],
+      "|Der neue Zaun ist nicht wegen jemandem. Der neue Zaun ist einfach schön.": [
+        "krahl",
+        "laut"
+      ],
+      "|Heute ist ein ruhiger Tag. Gestern war auch ruhig. Bitte fragen Sie nicht nach vorgestern.": [
+        "krahl",
+        "laut"
+      ]
+    },
+    "stimmen-kalt": {
+      "|Die Eins lebt noch.": [
+        "wache1",
+        "funk"
+      ],
+      "|Dann sag das Thorn.": [
+        "wache3",
+        "funk"
+      ],
+      "|Stollen drei. … Druckausgleich. … Gelbe Linie freihalten.": [
+        "bahn",
+        "laut"
+      ],
+      "|Förderkorb fährt aufwärts. … Hände weg vom Gitter.": [
+        "bahn",
+        "laut"
+      ],
+      "|Wir haben euch eine Zukunft geschenkt. … Vergesst niemals, was sie uns gekostet hat.": [
+        "krahl",
+        "laut"
+      ],
+      "hinnerk|Die Hechte sind heute drüben am Pumpenhaus.": [
+        "hinnerk",
+        "nah"
+      ],
+      "hinnerk|Leise. Da beißt gerade einer.": [
+        "hinnerk",
+        "nah"
+      ],
+      "anselm|Was liegt dir noch auf dem Herzen?": [
+        "anselm",
+        "nah"
+      ],
+      "voss|Ich muss die Anzeigen im Auge behalten. Was gibt’s?": [
+        "voss",
+        "nah"
+      ],
+      "kapitaen|Noch eine Frage vor dem Start?": [
+        "kapitaen",
+        "nah"
+      ],
+      "w_behn|Ich habe kurz Zeit. Was gibt’s?": [
+        "w_behn",
+        "nah"
+      ],
+      "kant|Wieder da? Was brauchst du?": [
+        "kant",
+        "nah"
+      ],
+      "w_ilse|Sie haben mich damals aus dem Eis geholt. Das vergesse ich Ihnen nicht.": [
+        "w_ilse",
+        "nah"
+      ],
+      "jule|Noch etwas?": [
+        "jule",
+        "nah"
+      ],
+      "w_ilse|Noch etwas?": [
+        "w_ilse",
+        "nah"
+      ],
+      "kap_ilse|Noch etwas?": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_behn|Noch etwas?": [
+        "kap_behn",
+        "nah"
+      ],
+      "kap_leser|Noch etwas?": [
+        "kap_leser",
+        "nah"
+      ],
+      "schalterin|Noch etwas?": [
+        "schalterin",
+        "nah"
+      ],
+      "mechaniker|Noch etwas?": [
+        "mechaniker",
+        "nah"
+      ]
+    },
+    "stimmen-rat": {
+      "|Die Schicht hat die Wohnhäuser direkt angeschlossen. Für dich bleiben zwanzig Mark.": [
+        "voss",
+        "funk"
+      ],
+      "|Die Stromgelder sind da. Vierzig Mark.": [
+        "voss",
+        "funk"
+      ],
+      "|Kant hat die Lieferung für die Direktion bezahlt. Sechzig Mark, wie vereinbart.": [
+        "voss",
+        "funk"
+      ],
+      "voss|Der alte Vertrag läuft aus. Die Schicht braucht Geld für Kupfer. Kant zahlt, wenn er die Namen aus den Kapseln kriegt. Jule will lieber selber Leitungen ziehen.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Jule bringt die Leitungen. Meine Leute machen die Nachtschicht. Zum ersten Mal hängen Werk und Siedlung am selben Sicherungskasten.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Das Kupfer ist schon da. Und vor Ilses Wohnung steht seit heute früh ein grauer Wagen. Den Mann darin kenne ich von der Dienststelle.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Die Namen sind weg. Die Leute im Werk werden mich fragen, wovon ich jetzt das Kupfer zahle. Ich sag ihnen, sie sollen dich fragen.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Achtzig Mark. Dafür kriegen wir wenigstens die Leitung zur Küche hin. Jule sagt, sie schickt zwei Leute mit Werkzeug.": [
+        "voss",
+        "nah"
+      ],
+      "kant|Die Direktion hat dir ein Konto eröffnet. Sechzig Mark. Unterschreib mit dem Namen, der dir gerade passt.": [
+        "kant",
+        "nah"
+      ],
+      "jule|Voss hat die Kiste durch die Kontrolle gebracht. Ich hab sie trocken gelagert. Fünfundvierzig Schuss. Zähl ruhig nach.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Ilse hat mir gezeigt, wie das geht. Halt still. Und wenn du sie siehst, sag ihr, wir brauchen wieder Mull.": [
+        "jule",
+        "nah"
+      ],
+      "nachttor|Ihr Name steht auf der Lieferliste. Gehen Sie durch. Und lassen Sie die Hände da, wo ich sie sehen kann.": [
+        "nachttor",
+        "nacht"
+      ],
+      "voss|Ilse hat die alten Beitragsbücher gefunden. Die Schicht hat für euch weiter eingezahlt. Achtzig Mark davon gehören dir.": [
+        "voss",
+        "nah"
+      ],
+      "jule|Du hast ihnen die Namen gegeben. Wir bringen die Leute jetzt jede Nacht woanders unter. Gestern war mein Bett dran.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Ilse ist heute mit der Straßenbahn gefahren. Zum ersten Mal ohne vorher nachzusehen, wer an der Haltestelle steht.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Mit den Leuten vom Werk rede ich erst wieder, wenn sie den Strom auch bei denen anlassen, die nicht zahlen können.": [
+        "jule",
+        "nah"
+      ]
+    },
+    "stimmen-rede": {
+      "jule|Mach die Tür zu. Dein Bruder war eben auf dem Kanal. Er hat sie vor dir gewarnt. Jetzt zählt da einer die Wachen durch.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Bei vierundzwanzig hab ich aufgehört. Einer hat gefragt, ob es dich wirklich gibt. Danach hat keiner mehr etwas gesagt. Meine Großmutter hat Baba Jaga gesagt und das Licht angelassen.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Er wusste, dass du an dem Abend nicht im Haus bist. Das hat ihm jemand gesagt. Jemand, der dich kennt. Ich war’s nicht. Aber denk darüber nach.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Frag im Dorf den Pfarrer. Bei dem reden sie alle.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Deine Pistole. Die Blechdose unter der Diele hat den Brand überstanden. Dein Bruder hat alle paar Monate nachgesehen, ob sie noch da liegt. Er hat schlecht geschlafen, wenn du nachts draußen warst.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Im Sägewerk stehen Benzinkanister. Und wenn du im Steinbruch bist: Im Schweißerlager liegt eine Brennerdüse. Bring sie mir, dann baue ich dir etwas, das man von Weitem riecht. Und nimm dein kleines Gerät mit, das mit den Klemmen. Thorn hat vier Türen mit Zahlenfeld. Eine davon kennst du von innen.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Ist das die Düse? Her damit.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Er läuft auf Benzin. Du füllst ihn am Truck oder hier am Hof auf. Und halt ihn nie gegen den Wind.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Und? Hast du die Brennerdüse aus dem Steinbruch?": [
+        "jule",
+        "nah"
+      ],
+      "jule|Zwei Schläuche, ein alter Tank, eine schlechte Idee. Ein Flammenwerfer. Holz brennt, Dächer brennen, Gras auch. Steh nicht drin.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Ich hab gehört, was du getan hast. Das waren keine von Thorns Leuten. Geh.": [
+        "jule",
+        "nah"
+      ],
+      "jule|Sag das denen, nicht mir. … Komm wieder, wenn du es ernst meinst.": [
+        "jule",
+        "nah"
+      ],
+      "anselm|Ein Mann mit so viel Asche am Mantel kommt entweder zur Beichte oder zur Beerdigung.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Er hat mich gefragt, ob es Sünde ist, den schwarzen Mann zu verraten. Er hatte sein Leben lang Angst vor ihm. Er hat im Zimmer nebenan geschlafen. Ihr habt dieselben Augen.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Sie haben ihn trotzdem eingesperrt. Verrat zahlt sich bei Thorn für niemanden aus. Was du daraus machst, liegt bei dir.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Ich wünschte, es wäre so.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Ich höre.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Im Winter siebenundachtzig. Ich habe danach die Kerzen aufgestellt. Eine brennt heute noch, für eine Frau am Küchenfenster. Bitte blas sie nicht aus.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Dann bete ich für die, die dir im Weg stehen.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Meine Schwester arbeitet dort in der Warte, Selma Voss. Nimm ihre Karte. Die Stahltür an der Westseite, zum See hin. Und bitte: Sie kann nichts dafür.": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Der Himmel ist gelb. Warst du das?": [
+        "anselm",
+        "nah"
+      ],
+      "anselm|Die Karte öffnet die Westtür. Pass auf meine Schwester auf.": [
+        "anselm",
+        "nah"
+      ],
+      "kant|Im Laden wird nicht geschossen, das ist die einzige Regel. Du hast": [
+        "kant",
+        "nah"
+      ],
+      "kant|Und einen Namen, bei dem meine Kunden die Straßenseite wechseln.": [
+        "kant",
+        "nah"
+      ],
+      "kant|Was darf es sein?": [
+        "kant",
+        "nah"
+      ],
+      "kant|Sitzt wie angegossen. Noch etwas?": [
+        "kant",
+        "nah"
+      ],
+      "kant|Anzug 300, damit steckst du doppelt so viel ein. Große Magazine 200. Strahlenschutz 120. Geld tragen Thorns Leute bei sich, und die brauchen es ja bald nicht mehr.": [
+        "kant",
+        "nah"
+      ],
+      "kant|Neunter Stock. Im siebten ist der Schaltraum: Musik, Licht, Fahrstuhl, Durchsagen. Und ein roter Knopf, über den hier niemand gern spricht. Unter manchen Häusern liegt mehr als ein Keller.": [
+        "kant",
+        "nah"
+      ],
+      "kant|Dafür kenne ich jemanden hinter dem Pass. Achthundert. Und du fragst nie, wo sie hingeht.": [
+        "kant",
+        "nah"
+      ],
+      "thees|Bitte. Ich habe Familie. Ich habe nur gestempelt, was Thorn mir hingelegt hat. Ein Totenschein, eine Unterschrift. Du standest schon auf der Liste, bevor es gebrannt hat.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Dein Bruder. Als Erbe. Er hat gezittert. Ich glaube, er wusste nicht, was danach kommt.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Was willst du? Ich gebe dir alles, was in der Gemeindekasse liegt.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Das … ja. Ja, das mache ich. Danke. Danke.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Hier. Vierhundert. Sie sehen mich nie wieder.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Für dich. Natürlich. So wie vorher für ihn.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Die Stempel liegen bereit. Sag nur, wessen Haus.": [
+        "thees",
+        "nah"
+      ],
+      "thees|Im Rathaus hängt es jetzt aus: Du lebst.": [
+        "thees",
+        "nah"
+      ],
+      "hinnerk|Pscht. Du verscheuchst mir die Hechte. Seit das Seewerk läuft, ist der See warm, da beißen sie auch im Winter.": [
+        "hinnerk",
+        "nah"
+      ],
+      "hinnerk|Im Moment gar nicht. Thorn hat eine Stahlwand quer durchs Wasser gezogen. Sogar die Hechte müssen außen herum. Das Tor will seine Karte.": [
+        "hinnerk",
+        "nah"
+      ],
+      "hinnerk|Vom Wasser. Die Stahlwand im See ist wieder weg, wer schwimmt schon rüber. Am Pumpenhaus vorbei, dann bist du an der Westtür. Nachts sehen die gar nichts.": [
+        "hinnerk",
+        "nah"
+      ],
+      "hinnerk|Dann wird’s heiß, dann wird’s heller, dann wird’s dunkel. Zwei Pumpen, mein Freund. Fällt eine aus, geht es noch. Fallen beide aus, geh angeln, und zwar weit weg.": [
+        "hinnerk",
+        "nah"
+      ],
+      "hinnerk|Dem hat keiner einen Namen gegeben. Er ist bei deinem Hof herumgelaufen, seit es gebrannt hat. Ich glaube, er wartet auf jemanden.": [
+        "hinnerk",
+        "nah"
+      ],
+      "voss|Nicht schießen! Wenn hier eine Kugel ins falsche Pult geht, hat das ganze Tal ein Problem. Das ist ein Kernkraftwerk und keine Kneipe.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Anselm? Dann hör mir zu. Zwei Schlüssel, zwei Räume. Einer hier an der Westwand, der andere in der Turbinenhalle. Danach sperrt sich das Pult nicht mehr.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Zwei Schlüsselschalter. A ist hier an der Westwand, B unten in der Turbinenhalle an der Nordwand. Stehen beide, gehört die Anlage dir.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Schon gut. Schlüsselschalter A hier an der Westwand, B in der Turbinenhalle. Und dann fass bitte nichts an.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Drei Regeln. Erstens: Stäbe hoch heißt mehr Leistung. Zweitens: Leistung ohne Wasser heißt Hitze. Drittens: Der Dampf muss weg, also Ventil auf, sonst platzt etwas. Unter 400 Grad schläft das Tal ruhig.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Generator vom Netz und Stäbe hoch: Die Turbine dreht durch und verlässt das Gebäude. Pumpen aus: Der Kern kocht. Über 800 Grad schmilzt er. Drück vorher den roten Knopf.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Ich halte den Kern bei 100 Prozent. Was brauchst du?": [
+        "voss",
+        "nah"
+      ],
+      "voss|Du hast jetzt den Schalter für das ganze Tal in der Hand. Thorn hat genau so angefangen.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Einverstanden. Ich fahre die Stäbe nach. Pumpen und Ventil lässt du bitte an.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Das hat hier noch nie jemand gesagt. Ich schreibe es an die Tafel, bevor du es dir anders überlegst.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Dann ändert sich also nur der Name am Tor.": [
+        "voss",
+        "nah"
+      ],
+      "voss|Ich habe es dir gesagt. Ich habe es dir doch gesagt.": [
+        "voss",
+        "nah"
+      ],
+      "bruder|Du hast die zweite Unterschrift gesehen, oder? … Ich wusste immer, was du bist. Ich dachte, Thorn sperrt dich ein, und dann kann ich schlafen. Vom Feuer hat keiner etwas gesagt.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|… Ich mache das wieder gut. Was brauchst du?": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Sag mir nur, wo ich stehen soll.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ich wollte nie … Leb wohl.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Was steht an?": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Ich bin bei dir.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|B ruft mich oder lässt mich warten. N, und ich gebe dir Deckung. Sieh einen Schalter an und drück B, dann bediene ich ihn.": [
+        "bruder",
+        "nah"
+      ],
+      "bruder|Woher … Dann haben sie es dir gesagt. Ich habe jeden Tag an die Nacht gedacht. Jeden.": [
+        "bruder",
+        "nah"
+      ],
+      "krahl|Ich habe neun Stockwerke lang zugehört, wie einer nach dem anderen still wurde. Setzen Sie sich. Es ist ja bald Ihr Stuhl.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Wer hat … Das steht nur in einem einzigen Vertrag. Sie waren in meinem Schaltraum. Und niemand hat Sie gehört.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Ich habe Häuser verbrannt, weil es sich lohnte. Sie würden es umsonst tun. Ich habe Bunker gebaut, und keinen davon gegen Bomben.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|Jeder hier hat Angst vor Ihnen. Ihr Bruder hat mir gesagt, an welchen Abenden Sie weg sind. Er hat dabei die ganze Zeit zur Tür gesehen.": [
+        "krahl",
+        "nah"
+      ],
+      "krahl|… Der Schlüssel zum Tresor. Und für den Keller mein Geburtstag, siebzehnter elfter. Sagen Sie den Leuten, ich bin gesprungen. Oder sagen Sie ihnen gar nichts.": [
+        "krahl",
+        "nah"
+      ],
+      "mara|Hier gibt es nichts mehr abzureißen. Das hat schon jemand erledigt.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Er kam wegen zwölf Männern. Am Morgen stand hier kein Haus mehr. Die Alten sagen Baba Jaga. Ich habe ihn gesehen. Er war so groß wie du.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Da bist du. Ich habe auf dich gewartet. Du hast dir dein Gewehr zurückgeholt, deinen Truck, dein Haus. Schön. Weißt du, wo du stehst?": [
+        "mara",
+        "nah"
+      ],
+      "mara|Siebzehn Häuser. Das da war unsere Küche. Meine Mutter stand am Fenster, und du hast hochgeschaut. Dann hast du weitergemacht.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Ja. So hat man dich beschrieben.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Die Gesellschaft schickt den Bagger. Zweihundert Meter Stahl. Ich habe ihr den Weg zu deinem Hof gezeigt. Heute Nacht liegst du im Bett, und draußen kommt etwas, das nicht klopft. Du hörst ihn schon.": [
+        "mara",
+        "nah"
+      ],
+      "mara|… Das sagst du nur, weil er schon rollt. Nein? Gut. Ich rufe ihn zurück, sobald er mich hört. Halt ihn auf, wenn er mich nicht hört.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Vier Motoren. Zwei an den Ketten, einer hinten, einer im Turm. Ich sage dir das, weil ich sehen will, ob du überhaupt etwas anderes kannst.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Natürlich. Die Leiter ist hinten. Du hast noch nie etwas gesehen, das du nicht benutzen wolltest.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Wir haben mit der Küche angefangen. Komm nicht zu oft vorbei. Aber komm.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Entscheide, was aus dem Tal wird. Ich schaue zu.": [
+        "mara",
+        "nah"
+      ],
+      "mara|Und? Hat es geholfen?": [
+        "mara",
+        "nah"
+      ],
+      "kapitaen|Die Maschine ist betankt und Thorn lässt mich seit drei Tagen warten. Fracht, sagt er. Ich frage nicht.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Die Treppe steht. Die Wache hinten in der Kabine gehört nicht zu mir.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Die zwei Hebel in der Mitte sind Schub. Rote Griffe löschen, einmal je Seite. Und den orangen Hebel lässt du am Boden in Ruhe.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Weil das Fahrwerk nicht fragt, ob es gerade gebraucht wird.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Der orange Hebel. Ich hatte genau einen Hebel genannt.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Der Werkschutz schickt sonst immer Vorschriften und nie Leute. Gut. Platz vierzehn, vorn an der Wand. Anschnallen, dann rolle ich.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Es ist jetzt Ihre Maschine. Setzen Sie sich, wohin Sie wollen. Nur nicht auf die Landeklappen.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Alles ruhig. Wohin?": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Sie dürften hier vorn nicht … oh. Oh nein. Meine Frau hat gesagt, ich soll bei der Bahn bleiben.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Hinter Ihnen sitzen zwei Männer mit Gewehren. Solange die da sitzen, fliege ich, wohin die wollen. Danach können wir reden.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Umdrehen. Sehr gern. Ich habe nie etwas lieber getan.": [
+        "kapitaen",
+        "nah"
+      ],
+      "kapitaen|Die Hebel in der Mitte sind Schub. Rote Griffe löschen. Die Treibstoffhähne sitzen hinter Ihnen an der Wand. Und bitte: der orange Hebel.": [
+        "kapitaen",
+        "nah"
+      ],
+      "schalterin|Willkommen bei Thorn Air. Alle Flüge sind gestrichen, außer dem von Herrn Thorn.": [
+        "schalterin",
+        "nah"
+      ],
+      "schalterin|Ausland. Einfach. Ein Koffer reist im hinteren Frachtraum mit, den darf nicht einmal ich anfassen.": [
+        "schalterin",
+        "nah"
+      ],
+      "schalterin|Ein Kurier, zweite Kabine. Er lässt einen zweiten Koffer nicht los, einen kleinen. Akten Hollenbach steht drauf. Und ein Foto soll drin sein, sagt die Putzfrau. Eins von … Ihnen wissen schon.": [
+        "schalterin",
+        "nah"
+      ],
+      "schalterin|Ich habe nichts gesagt. Und Sie haben nicht gefragt.": [
+        "schalterin",
+        "nah"
+      ],
+      "schalterin|Es gibt genau einen freien Platz. Vierzehn. Der ist immer frei, weil dreizehn keiner haben wollte und wir uns verzählt haben.": [
+        "schalterin",
+        "nah"
+      ],
+      "schalterin|Platz vierzehn, am Gang. Bitte hinsetzen, bevor Sie jemandem Angst machen. Die Bordkarte zeigt keiner vor, der so aussieht wie Sie. Man lässt Sie durch.": [
+        "schalterin",
+        "nah"
+      ],
+      "mechaniker|Der Prüfstand draußen läuft. Wer vor dem Einlass steht, kommt hinten nicht am Stück raus. Hinter dem Strahl liegt der Schrott, der war mal weiter vorn.": [
+        "mechaniker",
+        "nah"
+      ],
+      "mechaniker|Löcher im Rumpf: viele. Ein Hauptfahrwerk weniger: nein. Und schieß nicht in die Flügel, da ist der Sprit.": [
+        "mechaniker",
+        "nah"
+      ],
+      "b0|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Ich hatte hier ein Haus.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b0",
+        "nah"
+      ],
+      "b0|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b0",
+        "nah"
+      ],
+      "b1|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Ich hatte hier ein Haus.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b1",
+        "nah"
+      ],
+      "b1|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b1",
+        "nah"
+      ],
+      "b2|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Ich hatte hier ein Haus.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b2",
+        "nah"
+      ],
+      "b2|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b2",
+        "nah"
+      ],
+      "b3|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Ich hatte hier ein Haus.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b3",
+        "nah"
+      ],
+      "b3|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b3",
+        "nah"
+      ],
+      "b4|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Ich hatte hier ein Haus.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b4",
+        "nah"
+      ],
+      "b4|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b4",
+        "nah"
+      ],
+      "b5|Der Turm ist weg. Man sieht jetzt die Berge. Ich hatte vergessen, dass da Berge sind.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Bitte. Ich habe nichts gesehen. Ich sehe nie etwas.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Du bist der vom Hof, oder? Meine Tochter malt dich. Ohne Gesicht.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Ich hatte hier ein Haus.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Im Radio sagen sie, du wärst ein Geist. Geister zahlen aber selten im Laden.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Seit du in der Stadt bist, schlafen meine Kinder mit Licht. Nichts für ungut.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Unter der Zentrale soll noch ein Keller sein. Mit einer Treppe an der Ostseite.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Der Bäcker sagt, unter der Stadt brummt es. Der Bäcker trinkt aber auch.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Thorn hat zwei, die aussehen wie er. Falls mal einer schießt.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Am siebzehnten November müssen alle Fahnen raus. Thorns Geburtstag.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Thorn hat Bunker gebaut, einen nach dem anderen. Gegen wen, hat er nie gesagt. Da war er blass.": [
+        "b5",
+        "nah"
+      ],
+      "b5|Hinter dem Pass gab es ein Dorf. Hollenbach. Da fährt kein Zug mehr hin.": [
+        "b5",
+        "nah"
+      ],
+      "jette|Zwanzig Jahre Containerkran. Ich habe noch nie daneben gesetzt. Außer mit Absicht.": [
+        "jette",
+        "nah"
+      ],
+      "jette|Den Lohn vom letzten Jahr. Also den vom letzten Jahr, der noch kommt.": [
+        "jette",
+        "nah"
+      ],
+      "jette|Zeig mir, wohin. Drück P, und ich setze dir einen Container genau dahin, wo du hinsiehst. Ob da jemand steht, ist nicht mein Problem.": [
+        "jette",
+        "nah"
+      ],
+      "jette|P drücken, hinsehen, Kopf einziehen. In der Reihenfolge.": [
+        "jette",
+        "nah"
+      ],
+      "sch0|Bitte nicht so nah. Dann zittern mir die Finger, und das hier sind keine Lichtschalter.": [
+        "sch0",
+        "nah"
+      ],
+      "sch0|Alles im grünen Bereich. Fast alles. Das meiste.": [
+        "sch0",
+        "nah"
+      ],
+      "sch1|Bitte nicht so nah. Dann zittern mir die Finger, und das hier sind keine Lichtschalter.": [
+        "sch1",
+        "nah"
+      ],
+      "sch1|Alles im grünen Bereich. Fast alles. Das meiste.": [
+        "sch1",
+        "nah"
+      ],
+      "kap_ilse|Kalt. So kalt. … Moment. Ich kenne Ihre Akte. Da stand kein Name, nur ein Strich.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_ilse|Thorn. Sterben wollten Sie ja nicht. Er hat es zweimal versucht. Dann hat er gesagt: Stellt ihn kalt und macht nie das Licht aus.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_ilse|Jemand hat Ihre Leitung gekappt. Von außen. Nur Ihre. Das war kein Unfall.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_ilse|Nehmen Sie das Verbandszeug. Sie werden es brauchen. Die anderen da draußen mehr.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_ilse|Nehmen Sie alles. Nur nicht so gucken.": [
+        "kap_ilse",
+        "nah"
+      ],
+      "kap_behn|Ist Feierabend? Ich sollte nur die Sicherung wechseln. Dann hat einer die Tür zugemacht.": [
+        "kap_behn",
+        "nah"
+      ],
+      "kap_behn|Angeschlossen, nicht gebaut. Der Strom kommt aus dem Seewerk. Die haben es zugesperrt, Thorns Karte öffnet das Tor. Und auf alles, was fliegt, wird geschossen.": [
+        "kap_behn",
+        "nah"
+      ],
+      "kap_behn|Hier, der Akku passt in Ihr Gerät. Ich brauche ihn nicht mehr. Ich werde Gärtner.": [
+        "kap_behn",
+        "nah"
+      ],
+      "kap_behn|Ein Akku. Mehr habe ich nicht. Ehrlich.": [
+        "kap_behn",
+        "nah"
+      ],
+      "kap_leser|Und wenn sie nicht gestorben sind … Oh. Sie sind es. Ich habe Sie mir größer vorgestellt.": [
+        "kap_leser",
+        "nah"
+      ],
+      "kap_leser|Jeden Abend. Sie wollten immer wissen, wie er in die Häuser kommt. Ich habe gesagt: Er war schon drin.": [
+        "kap_leser",
+        "nah"
+      ],
+      "kap_leser|Dann nehmen Sie das Buch. Ich kann es auswendig. Das Ende schreibe ich morgen um.": [
+        "kap_leser",
+        "nah"
+      ],
+      "kap_leser|Aufhören? Die Kinder schlafen schon seit Jahren nicht mehr ohne Sie. Nehmen Sie das Buch.": [
+        "kap_leser",
+        "nah"
+      ],
+      "geist|Da sind Sie ja. Ich habe die Schritte gezählt. Setzen Sie sich, es gibt keinen Stuhl. Mein Sohn hat Stühle geliebt.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Sie sind noch da. Oder schon wieder. Das unterscheide ich nicht mehr so gut.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Thorn. Der echte. Der Junge hatte das Gesicht, ich hatte die Stimme. Er durfte unterschreiben, was ich ihm vorgelesen habe.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Von mir. Alles, was er hatte, war gemietet. Der Turm, die Leute, sogar der Name. … Er hat nie gefragt, bis wann.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Das ist mein Buchhalter. Einer musste ja darin liegen. Mein Sohn hat ihn jeden Sonntag besucht und mit ihm geredet. Ich habe ihn gelassen.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Reuter. Lohse. Kamp. Und … da war noch einer. Ich hatte eine Liste. Wer hat die Liste? Ich vergesse nichts. Ich vergesse nie etwas.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Das ist meine Schrift. Das habe ich geschrieben, als ich noch Hände hatte. Dann wusste ich es also. Von Anfang an.": [
+        "geist",
+        "geist"
+      ],
+      "geist|Er ist nicht tot. Er meldet sich nur nicht. Ich rufe ihn jeden Abend an. … Seit wann meldet er sich nicht?": [
+        "geist",
+        "geist"
+      ],
+      "geist|Es wird also dunkel. Wissen Sie, was komisch ist? Ich habe dem ganzen Tal beigebracht, davor Angst zu haben. Und selbst habe ich keine. Gute Nacht.": [
+        "geist",
+        "geist"
+      ],
+      "erster|Setz dich. Ich habe lange keinen gesehen, der so geht wie ich. Du hast alle Zeichen gelesen?": [
+        "erster",
+        "nah"
+      ],
+      "erster|Der Erste. Bevor es dich gab, hatten sie Angst vor mir. Dann haben sie mich eingefroren und gemerkt, dass die Angst bleibt. Also brauchten sie einen Neuen.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Einen Schritt voraus, ja. Ich hätte dir helfen können. Ich wollte wissen, ob du es genauso machst wie ich.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Doch. Jede Nacht. Ich auch. Das ist das Einzige, was uns gehört.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Du bist schlimmer. Und gründlicher. Zwei von uns sind für ein Tal zu viel. Sag du, wie es weitergeht.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Daran habe ich auch gedacht. Mach diesmal das Licht aus, wenn du gehst. Das hat mich am meisten gestört.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Ein anderes Tal. Irgendwo zählen sie abends noch keine Türen. Schade eigentlich.": [
+        "erster",
+        "nah"
+      ],
+      "erster|Endlich sagt es mal einer.": [
+        "erster",
+        "nah"
+      ],
+      "w_ilse|Sie! Ich habe wieder Dienst. Nachts. Sie glauben gar nicht, wie viele Leute hier nicht schlafen können.": [
+        "w_ilse",
+        "nah"
+      ],
+      "w_ilse|Früher wegen Ihnen. Jetzt, weil es so still ist. Ich sage ihnen immer: Wenn er käme, hätten Sie es nicht gehört.": [
+        "w_ilse",
+        "nah"
+      ],
+      "w_ilse|Manchen schon. Unter ihm war es ruhig. Licht, Lohn, keiner bricht ein. Dass dafür neun Leute im Eis lagen, wollen sie nicht hören.": [
+        "w_ilse",
+        "nah"
+      ],
+      "w_ilse|Ich bin hier zu Hause. Kommen Sie her, Sie bluten ja schon wieder.": [
+        "w_ilse",
+        "nah"
+      ],
+      "w_behn|Gärtner wollte ich werden. Jetzt gieße ich Transformatoren. Das Seewerk braucht einen, der weiß, welches Kabel was tut.": [
+        "w_behn",
+        "nah"
+      ],
+      "w_behn|Redete. Seit gestern zieht der Bunker am Turm keinen Strom mehr. Ich frage nicht.": [
+        "w_behn",
+        "nah"
+      ],
+      "w_behn|Der tote Thorn, ja. Von hier geht ein Kabel zum Turm. Nicht zum Turm. Daneben. Südlich, unter die Erde. Es zieht so viel wie die halbe Stadt.": [
+        "w_behn",
+        "nah"
+      ],
+      "w_behn|Fässer, ja. Wenn eins aufgeht, friert alles in der Nähe fest. Auch Leute. Ich sage das nur, damit Sie Abstand halten.": [
+        "w_behn",
+        "nah"
+      ],
+      "nachttor|Losung.": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|Passt. Klingst müde, Kollege. Klingen wir alle. Tür ist offen.": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|Das Wort stimmt. Die Stimme nicht. Kontakt an der Tür!": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|Das war letzte Woche. Und letzte Woche waren wir noch gar nicht da. Kontakt an der Tür!": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|… Sehr witzig. … Das war nicht witzig, oder?": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|Zwei Tage nach seinem … Moment. Er hat gestern noch angerufen. Er hat nach meiner Mutter gefragt.": [
+        "nachttor",
+        "nacht"
+      ],
+      "nachttor|Jungs? Wer von euch hat ihn mal gesehen? Irgendwer?": [
+        "nachttor",
+        "nacht"
+      ],
+      "kurier|Besetzt. Der Platz neben mir auch. Und der Koffer hat ein eigenes Ticket.": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Akten Hollenbach. Siebzehn Häuser, zwölf Mann, ein Foto. Es gibt nur ein einziges Bild von ihm. Wer es in der Zeitung sieht, wird nie wieder das Licht anlassen. So sagt es Herr Thorn.": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Ganz normal. Das ist ja das … Drehen Sie sich mal ins Licht?": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Wir fliegen eine Runde, bis drüben jemand die Landung erlaubt. Kann dauern. Setzen Sie sich wieder.": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Sie … Sie sind … Nehmen Sie ihn. Nehmen Sie den Koffer. Ich habe das Bild nie richtig angesehen.": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Wache! WACHE! Der hier will an den Koffer!": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Ich … ja. Ja, natürlich. Hier. Er war mir sowieso zu schwer.": [
+        "kurier",
+        "nah"
+      ],
+      "kurier|Ich habe nichts mehr, was Sie wollen. Bitte lassen Sie das Fenster zu.": [
+        "kurier",
+        "nah"
+      ]
+    },
+    "kommentar-ton": {
+      "weg": [
+        "wraith",
+        "nah",
+        "Den Weg zum Sägewerk kenn ich noch im Schlaf."
+      ],
+      "werk": [
+        "wraith",
+        "nah",
+        "Da hinten. Das Seewerk läuft also noch."
+      ],
+      "still": [
+        "wraith",
+        "nah",
+        "Verdammt. Das ganze Werk steht still."
+      ],
+      "auto": [
+        "wraith",
+        "nah",
+        "Na, immerhin fährt er noch."
+      ],
+      "leer": [
+        "wraith",
+        "nah",
+        "Das war die letzte. Ich brauch Nachschub."
+      ],
+      "schluessel": [
+        "wraith",
+        "nah",
+        "Die hätten den Schlüssel besser verstecken sollen."
+      ],
+      "bruch": [
+        "wraith",
+        "nah",
+        "Wenn das so knackt, geh ich lieber einen Schritt zurück."
+      ],
+      "baum": [
+        "wraith",
+        "nah",
+        "Vorsicht, der Baum fällt!"
+      ],
+      "knapp": [
+        "wraith",
+        "nah",
+        "Das war knapp. Viel zu knapp."
+      ],
+      "hoch": [
+        "wraith",
+        "nah",
+        "Hier oben zieht’s ganz schön."
+      ],
+      "fall": [
+        "wraith",
+        "nah",
+        "Zeit für den Fallschirm."
+      ],
+      "boden": [
+        "wraith",
+        "nah",
+        "Wieder festen Boden unter den Füßen."
+      ]
+    }
+  }
+}

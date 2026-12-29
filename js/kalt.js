@@ -19,7 +19,7 @@ function kaltBau(){
  pult('knopf','kaltHand','TITAN-Druckschleuse',KX+19.98,KY+4.4,KZ-8,'w',{kurz:'TITAN-Gate',c:[1,.35,.1],sperr:()=>bvTorAuf()?'Druckausgleich abgeschlossen.':HABE.kryo?HABE.bv_frei?'':'„Subjekt 07-A verbleibt in der Anlage.“ Protokoll 07 hält das Tor zu. Aufheben kann man es im Sicherheitsraum.':'Die Druckschleuse wartet auf Notstrom.',f:bvTor});
  LICHTM.push([KX+15,KY+6,KZ,12,.87,.61,.35])
 }
-function kaltReset(){Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:pl.y>KY+12,y:pl.y>KY+12?18:0})}
+function kaltReset(){KALT.schleuse=0;setz("bunkerraus",HABE.auf_stollen?1:0);Object.assign(KALT,{tor:bvTorAuf()?10:0,fahrt:0,oben:pl.y>KY+12,y:pl.y>KY+12?18:0})}
 function kaltKlopfen(){
  for(const d of [.48,.73,1.25])spaeter(d,()=>{if(!HABE.bv_capsule12)ton('schlag_metall',BV.k12.x,KY+6,BV.k12.z,{v:.75,r:.55,ref:23,min:.08})})
 }
@@ -36,6 +36,7 @@ function kaltFahrt(nach){
  ton('bunkertuer',KFX,KY+a.y+4,KFZ,{v:.7,r:.74,ref:30})
 }
 function kaltStep(dt){
+ kaltAussenStep(dt);
  const a=KALT;a.u+=dt;
  if(a.eis!==KRYO.in){a.eis=KRYO.in;document.body.classList.toggle('imEis',a.eis)}
  if(a.tor>0&&a.tor<10){
@@ -65,6 +66,7 @@ function kaltStep(dt){
  a.oben=a.y>17&&!a.fahrt
 }
 function kaltBild(){
+ kaltAussenBild();
  if(kryoFern(cx0,cz0)>60||cy0>43)return;
  const a=KALT,T=a.u,stahl=[.21,.29,.34],frost=[.5,.67,.71],g=[.042,.065,.08],kupfer=[.51,.21,.08],licht=[.44,.89,1],gelb=[.93,.48,.06];
  const teil=(x,y,z,w,h,d,c,q=QT,e=0,r=false)=>(r?kugel:cube)(KX+.5+x,KY+y,KZ+.5+z,w,h,d,q,c,e);
@@ -166,4 +168,41 @@ function kaltHand(){
   }
   b(-.295,.025,.02,.165,.39,.18,haut,.7)
  }
+}
+
+// Außenabschluss des Förderkorbs. Das Schloss bleibt auch von außen bedienbar.
+function kaltAussenStart(){
+  KALT.schleuse=.001;
+  const {x,h,z}=BUNKER.stollen;
+  ton('zischen',x,h+5,z+12,{v:.88,ref:24});
+  say('Druckausgleich. Hinter der Markierung bleiben.',3);
+}
+function kaltAussenStep(dt){
+  if(!KALT.schleuse)return;
+  if(HABE.auf_stollen){KALT.schleuse=0;return}
+  const {x,h,z}=BUNKER.stollen,alt=KALT.schleuse;
+  KALT.schleuse+=dt;
+  for(const a of [-1,1]){
+    const beat=a<0?.65:1.55;
+    if(alt<beat&&KALT.schleuse>=beat){
+      ton('west_schott',x+a*3,h+4,z+12,{v:.56,r:1+a*.09,ref:24});
+      if(Math.hypot(pl.x-x,pl.y-h,pl.z-z-12)<18)ruck=Math.max(ruck,.17);
+      for(let j=0;j<7;j++)puff(x+a*3,h+3+j*.56,z+12,0,.5,-2,1.3,1,2,[.57,.65,.68],.15);
+    }
+  }
+  if(KALT.schleuse>=2.6){KALT.schleuse=0;tuerAuf(schl('stollen'))}
+}
+function kaltAussenBild(){
+  const {x,h,z}=BUNKER.stollen;
+  if(Math.hypot(cx0-x,cy0-h-5,cz0-z-12)>32)return;
+  const t=KALT.schleuse||0;
+  for(const a of [-1,1]){
+    const k=HABE.auf_stollen?1:clamp((t-(a<0?.2:1.1))/.45,0,1);
+    const col=k===1?[.21,.86,.72]:[1,.33,.06];
+    for(const j of [2,7]){
+      cube(x+.5+a*(3.28+k*1.6),h+j,z+12.71,2.4,.63,.48,QT,[.25,.28,.3]);
+      cube(x+.5+a*(3.28+k*1.6),h+j,z+12.44,1.35,.17,.1,QT,col,t?.8+.35*Math.sin(t*16):.36);
+    }
+  }
+  for(let j=-3;j<=3;j++)cube(x+.5+j,h+.035,z+7,.56,.06,.65,qy(.35),[.86,.52,.11],.24);
 }

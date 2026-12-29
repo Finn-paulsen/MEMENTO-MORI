@@ -12,7 +12,7 @@ const EL_AUGEN=[[KX-63.5,KY+10,KZ+.5],[KX-39.5,KY+10,KZ+.5],[KX+3,KY+11,KZ-5],[K
 /* ----------------------------------------------------------- Gemeinsamer Zustand */
 // Misstrauen ergibt sich allein aus dem, was du getan hast
 function elMiss(){const H=HABE;return(H.bv_sich==='nische'?1:0)+({schuss:2,falle:2,konsole:1}[H.bv_los]||0)+(H.bv_video?1:0)+({gestemmt:2,ausweis:2}[H.el_schott]||0)+(H.el_nein?1:0)+(H.el_19?1:0)+(tkBlind()?1:0)+(tkBlind()>3?1:0)+(tkHyd()?1:0)-(H.el_hand?3:0)-(H.bv_med&&H.kryo?1:0)}
-const elHaltung=()=>{const m=elMiss();return m>=4?'feindlich':m>=2?'misstrauisch':'hilfsbereit'};
+const elHaltung=()=>{const m=elMiss()+(HABE.tief?.blind?1:0)-(HABE.tief?.rettung?2:0);return m>=4?'feindlich':m>=2?'misstrauisch':'hilfsbereit'};
 function bzLesen(){const H=HABE,an=k=>H.kryo&&H[k]?'an':'aus';return{
   generator:H.kryo?'aktiv':H.bv_drin&&H.bv_kuehl?'bereit':'beschädigt',
   sicherheit:!enSecu()?'aus':BW.alarm?'alarm':H.bv_frei?'ausgesetzt':'wacht',
